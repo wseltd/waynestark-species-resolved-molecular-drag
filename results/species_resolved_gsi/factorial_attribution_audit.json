@@ -1,0 +1,42 @@
+{
+  "convention": "Yates +/-1 effects coding; effect = mean(F|+1) - mean(F|-1) = (1/4) * signed sum over the eight corners",
+  "corner_forces_n": {
+    "D+1_C+1_A+1": 0.15246536987286774,
+    "D+1_C+1_A-1": 0.15246633890172287,
+    "D+1_C-1_A+1": 0.15255736301309453,
+    "D+1_C-1_A-1": 0.1525583212210182,
+    "D-1_C+1_A+1": 0.1338297325568739,
+    "D-1_C+1_A-1": 0.13383058314263396,
+    "D-1_C-1_A+1": 0.13391048149916737,
+    "D-1_C-1_A-1": 0.13391132258662392
+  },
+  "delta_F_definition": "F(storm,storm,storm) - F(quiet,quiet,quiet), computed from the two stored corner forces, NOT from the sum of shares",
+  "delta_F_n": 0.018554047286243824,
+  "effects_n": {
+    "A": -9.047274988557841e-07,
+    "C": -8.63659614513887e-05,
+    "CA": -5.079808747254777e-09,
+    "D": 0.01864131830585105,
+    "DA": -5.889089054605945e-08,
+    "DC": -5.62176830967015e-06,
+    "DCA": -3.3065698096246265e-10
+  },
+  "grand_mean_n": 0.1431911890992503,
+  "mains_only_note": "D+C+A alone is NOT exactly 100 % of delta_F; it exceeds it by -DCA/delta_F",
+  "mains_only_share": 1.0000000178212858,
+  "reconstruction_identity": "delta_F = D + C + A + DCA exactly; two-way terms cancel because x_i*x_j = +1 at both opposite corners",
+  "reconstruction_n": 0.018554047286243824,
+  "reconstruction_relative_residual": 0.0,
+  "reconstruction_residual_n": 0.0,
+  "reconstruction_tolerance_relative": 1e-12,
+  "signed_shares_of_delta_F": {
+    "A": -4.876173294688965e-05,
+    "C": -0.004654831375546907,
+    "CA": -2.7378440234013004e-07,
+    "D": 1.0047036109297798,
+    "DA": -3.1740185651958433e-06,
+    "DC": -0.00030299417819411247,
+    "DCA": -1.782128588233228e-08
+  },
+  "status": "MODEL COUNTERFACTUAL ATTRIBUTION, not measured causal fractions for the actual satellites"
+}

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software or manuscript, please cite the v1.0.0 release (Zenodo DOI minted upon public release tag v1.0.0)."
+type: software
+title: "Species-Resolved Free-Molecular Forces on a Faceted Spacecraft Proxy: Incidence, Cavity Shadowing and Surface Sensitivities"
+version: "1.0.0"
+date-released: "2026-11-24"
+license: Apache-2.0
+repository-code: "https://github.com/wseltd/species-resolved-molecular-drag"
+authors:
+  - family-names: "Aydogan"
+    given-names: "Onur A. W."
+    affiliation: "Waynestark Enterprises Limited"
+    email: "onur@wselimited.com"
+abstract: "Standalone open-source code, derived evidence, manuscript source/PDF, and independent verification suite for species-resolved free-molecular forces, exact 3D Gaussian kinetic parallel-cavity shadowing (V3-pair), deterministic 2D Gauss-Legendre and 5D importance-sampled polyhedral occlusion (V3-full), Yates factorial composition decomposition, and Walker-Mehta-Koller CLL sensitivities."
+keywords:
+  - free-molecular-flow
+  - rarefied-gas-dynamics
+  - gas-surface-interaction
+  - satellite-aerodynamics
+  - cavity-shadowing

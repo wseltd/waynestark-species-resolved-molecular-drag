@@ -1,0 +1,9 @@
+branch,alpha,cd_a_over_m_m2_kg,drag_force_n,note
+A_pilinski_solar_maximum,0.998,0.09372769864926017,0.15189106402813093,"orbit-effective prior, solar-maximum column"
+A_pilinski_solar_minimum,0.986,0.09510069306954642,0.15411607954016615,"orbit-effective prior, solar-minimum column"
+stress_alpha_0.85,0.85,0.10219048490903859,0.1656054902667457,"stress envelope value; 0.85 is a stress bound, not a Starlink measurement"
+stress_alpha_0.93,0.93,0.09882357080822635,0.1601492145592046,"stress envelope value; 0.85 is a stress bound, not a Starlink measurement"
+stress_alpha_1.0,1.0,0.09342586184463626,0.15140192032698513,"stress envelope value; 0.85 is a stress bound, not a Starlink measurement"
+B_langmuir_kx0.333,0.9861937020717679,0.09508211786030014,0.15408597735759236,historical_coefficient_transfer_sensitivity - K' historical x 0.333; never the nominal
+B_langmuir_kx1,0.9953551485553377,0.09408208661469063,0.15246536987286768,historical_coefficient_transfer_sensitivity - K' historical x 1; never the nominal
+B_langmuir_kx3,0.9984469069273778,0.09366321894299791,0.15178657099849788,historical_coefficient_transfer_sensitivity - K' historical x 3; never the nominal

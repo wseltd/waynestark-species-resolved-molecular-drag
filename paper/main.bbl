@@ -1,0 +1,157 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{ADBSat contributors}(2021)]{adbsatcode}
+{ADBSat contributors}.
+\newblock {ADBSat}: Aerodynamic database for satellites --- {MATLAB} source
+  repository (\texttt{coeff\_sentman.m}, \texttt{coeff\_CLL.m},
+  \texttt{mainCoeff.m}), 2021.
+\newblock URL \url{https://github.com/nhcrisp/ADBSat}.
+
+\bibitem[Anton et~al.(2024)Anton, Sousa~Alves, Siemes, van~den IJssel, and
+  Visser]{anton2024roughness}
+Sabin~Viorel Anton, Bernardo Sousa~Alves, Christian Siemes, Jose van~den
+  IJssel, and Pieter N. A.~M. Visser.
+\newblock A wave scattering approach to modelling surface roughness in orbital
+  aerodynamics.
+\newblock Preprint, arXiv:2411.10874, 2024.
+
+\bibitem[{CelesTrak}(2026)]{celestrak}
+{CelesTrak}.
+\newblock Daily space-weather data file (\texttt{SW-Last5Years.csv}), 2026.
+\newblock URL \url{https://celestrak.org/SpaceData/SW-Last5Years.csv}.
+
+\bibitem[Cercignani and Lampis(1971)]{cercignani1971}
+C.~Cercignani and M.~Lampis.
+\newblock Kinetic models for gas--surface interactions.
+\newblock \emph{Transport Theory and Statistical Physics}, 1\penalty0
+  (2):\penalty0 101--114, 1971.
+\newblock \doi{10.1080/00411457108231440}.
+
+\bibitem[Emmert et~al.(2021)]{emmert2021}
+J.~T. Emmert, D.~P. Drob, J.~M. Picone, D.~E. Siskind, M.~Jones~Jr., M.~G.
+  Mlynczak, et~al.
+\newblock {NRLMSIS} 2.0: A whole-atmosphere empirical model of temperature and
+  neutral species densities.
+\newblock \emph{Earth and Space Science}, 8\penalty0 (3):\penalty0
+  e2020EA001321, 2021.
+\newblock \doi{10.1029/2020EA001321}.
+
+\bibitem[Emmert et~al.(2022)]{emmert2022}
+J.~T. Emmert, M.~Jones~Jr., D.~P. Drob, J.~M. Picone, D.~E. Siskind, M.~G.
+  Mlynczak, et~al.
+\newblock {NRLMSIS} 2.1: Empirical model of nitric oxide incorporated into
+  {MSIS}.
+\newblock \emph{Journal of Geophysical Research: Space Physics}, 127\penalty0
+  (10):\penalty0 e2022JA030896, 2022.
+\newblock \doi{10.1029/2022JA030896}.
+
+\bibitem[{GFZ German Research Centre for Geosciences}(2026)]{gfzkp}
+{GFZ German Research Centre for Geosciences}.
+\newblock {$K_p$} and $ap$ geomagnetic indices (CC~BY~4.0), 2026.
+\newblock URL \url{https://kp.gfz.de/}.
+
+\bibitem[Lord(1991)]{lord1991}
+R.~G. Lord.
+\newblock Some extensions to the {Cercignani--Lampis} gas--surface scattering
+  kernel.
+\newblock \emph{Physics of Fluids A}, 3\penalty0 (4):\penalty0 706--710, 1991.
+\newblock \doi{10.1063/1.858076}.
+
+\bibitem[Macario-Rojas et~al.(2018)Macario-Rojas, Smith, Crisp, and Roberts]{macariorojas}
+A.~Macario-Rojas, K.~L. Smith, N.~H. Crisp, and P.~C.~E. Roberts.
+\newblock Atmospheric interaction with nanosatellites from observed orbital decay.
+\newblock \emph{Advances in Space Research}, 61\penalty0 (12):\penalty0 2972--2982, 2018.
+\newblock \doi{10.1016/j.asr.2018.02.022}.
+
+\bibitem[Moe and Moe(2005)]{moe2005}
+Kenneth Moe and Mildred~M. Moe.
+\newblock Gas--surface interactions and satellite drag coefficients.
+\newblock \emph{Planetary and Space Science}, 53\penalty0 (8):\penalty0 793--801,
+  2005.
+\newblock \doi{10.1016/j.pss.2005.03.005}.
+
+\bibitem[Owen(1998)]{owen1998}
+Art~B. Owen.
+\newblock Scrambling {Sobol'} and {Niederreiter--Xing} points.
+\newblock \emph{Journal of Complexity}, 14\penalty0 (4):\penalty0 466--489,
+  1998.
+\newblock \doi{10.1006/jcom.1998.0487}.
+
+\bibitem[Picone et~al.(2002)Picone, Hedin, Drob, and Aikin]{picone2002}
+J.~M. Picone, A.~E. Hedin, D.~P. Drob, and A.~C. Aikin.
+\newblock {NRLMSISE-00} empirical model of the atmosphere: Statistical
+  comparisons and scientific issues.
+\newblock \emph{Journal of Geophysical Research: Space Physics}, 107\penalty0
+  (A12):\penalty0 1468, 2002.
+\newblock \doi{10.1029/2002JA009430}.
+
+\bibitem[Pilinski et~al.(2010)Pilinski, Argrow, and Palo]{pilinski2010}
+Marcin~D. Pilinski, Brian~M. Argrow, and Scott~E. Palo.
+\newblock Semiempirical model for satellite energy-accommodation coefficients.
+\newblock \emph{Journal of Spacecraft and Rockets}, 47\penalty0 (6):\penalty0
+  951--956, 2010.
+\newblock \doi{10.2514/1.49330}.
+
+\bibitem[Schaaf and Chambr{\'e}(1961)]{schaaf1961}
+S.~A. Schaaf and P.~L. Chambr{\'e}.
+\newblock \emph{Flow of Rarefied Gases}.
+\newblock Princeton University Press, 1961.
+
+\bibitem[Sentman(1961)]{sentman1961}
+L.~H. Sentman.
+\newblock Free molecule flow theory and its application to the determination of
+  aerodynamic forces.
+\newblock Technical Report LMSC-448514 (DTIC AD0265409), Lockheed Missiles and Space Company,
+  1961.
+\newblock \doi{10.21236/ad0265409}.
+
+\bibitem[Shambaugh(2024)]{shambaugh2024}
+W.~Scott Shambaugh.
+\newblock Doing battle with the sun: Lessons from {LEO} and operating a
+  satellite constellation in the elevated atmospheric drag environment of solar
+  cycle 25.
+\newblock Preprint, arXiv:2406.08342v1 (4S Symposium 2024), 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.08342}.
+
+\bibitem[Sinpetru et~al.(2022{\natexlab{a}})Sinpetru, Crisp, Mostaza-Prieto, Livadiotti, and
+  Roberts]{sinpetru2021method}
+L.~A. Sinpetru, N.~H. Crisp, D.~Mostaza-Prieto, S.~Livadiotti, and P.~C.~E.
+  Roberts.
+\newblock {ADBSat}: Methodology of a novel panel method tool for aerodynamic
+  analysis of satellites.
+\newblock \emph{Computer Physics Communications}, 275:\penalty0 108326 (preprint arXiv:2104.05543v2, 22 February 2022), 2022{\natexlab{a}}.
+\newblock \doi{10.1016/j.cpc.2022.108326}.
+
+\bibitem[Sinpetru et~al.(2022{\natexlab{b}})]{sinpetru2021vandv}
+L.~A. Sinpetru, N.~H. Crisp, P.~C.~E. Roberts, V.~Sulliotti-Linner,
+V.~Hanessian, G.~Herdrich, F.~Romano, D.~Garcia-Alminana,
+S.~Rodriguez-Donaire, and S.~Seminari.
+\newblock {ADBSat}: Verification and validation of a novel panel method for
+  quick aerodynamic analysis of satellites.
+\newblock \emph{Computer Physics Communications}, 275:\penalty0 108327 (preprint arXiv:2110.06118v2, 22 February 2022), 2022{\natexlab{b}}.
+\newblock \doi{10.1016/j.cpc.2022.108327}.
+
+\bibitem[Virtanen et~al.(2020)Virtanen, Gommers, Oliphant, Haberland, Reddy,
+  et~al.]{virtanen2020}
+Pauli Virtanen, Ralf Gommers, Travis~E. Oliphant, Matt Haberland, Tyler Reddy,
+  et~al.
+\newblock {SciPy} 1.0: Fundamental algorithms for scientific computing in
+  {Python} (executed with \texttt{scipy==1.18.1} \texttt{scipy.stats.qmc.Sobol}
+  and \texttt{scipy.stats.t}).
+\newblock \emph{Nature Methods}, 17:\penalty0 261--272, 2020.
+\newblock \doi{10.1038/s41592-019-0686-2}.
+
+\bibitem[Walker et~al.(2014)Walker, Mehta, and Koller]{walker2014}
+Andrew Walker, Piyush Mehta, and Josef Koller.
+\newblock Drag coefficient model using the {Cercignani--Lampis--Lord}
+  gas--surface interaction model.
+\newblock \emph{Journal of Spacecraft and Rockets}, 51\penalty0 (5):\penalty0
+  1544--1563, 2014.
+\newblock \doi{10.2514/1.A32677}.
+
+\end{thebibliography}
