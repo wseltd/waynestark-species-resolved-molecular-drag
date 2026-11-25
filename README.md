@@ -9,7 +9,7 @@ Standalone open-source reproducibility repository for **Paper III**:
 ## Scope
 This repository isolates the molecular physics, gas–surface interaction kernels, kinetic cavity shadowing, and deterministic/Monte Carlo occlusion quadrature of Paper III:
 - Compiled manuscript PDF and LaTeX source (`paper/Paper3_Species_Resolved_Free_Molecular_Forces.pdf`, `paper/main.tex`, `paper/main.bbl`, `paper/figures/factorial_decomposition.pdf`).
-- Shared Apache-2.0 aerodynamic kernel, geometry, and quadrature library (`src/thermosphere_consequence/`, byte-identical kernel provenance pinned in `KERNEL_PROVENANCE.json` against baseline `08c8b86` and commit `02ee76091d28`).
+- Shared Apache-2.0 aerodynamic kernel, geometry, and quadrature library (`src/thermosphere_consequence/`, byte-identical kernel provenance pinned in `KERNEL_PROVENANCE.json` against baseline `08c8b86` and commit `3c412fd1c724`).
 - Deterministic diagnostic & sensitivity scripts (`scripts/`).
 - Frozen derived scientific evidence (`evidence/`, `results/species_resolved_gsi/`), preserving archived numerical records and SHA-256 digests untouched.
 - Independent offline + live verification suite (`verify_all_claims.py`, `tests/test_standalone_paper3.py`) and clean-install receipt (`CLEAN_INSTALL_RECEIPT.json`).
