@@ -11,7 +11,7 @@ authors:
     given-names: "Onur A. W."
     affiliation: "Waynestark Enterprises Limited"
     email: "onur@wselimited.com"
-abstract: "Standalone open-source code, derived evidence, manuscript source/PDF, and independent verification suite for species-resolved free-molecular forces, exact 3D Gaussian kinetic parallel-cavity shadowing (V3-pair), deterministic 2D Gauss-Legendre and 5D importance-sampled polyhedral occlusion (V3-full), Yates factorial composition decomposition, and Walker-Mehta-Koller CLL sensitivities."
+abstract: "Standalone open-source code, derived evidence, manuscript source/PDF, and independent verification suite for species-resolved free-molecular forces, exact 3D Gaussian kinetic parallel-cavity shadowing, deterministic 2D Gauss-Legendre and 5D importance-sampled polyhedral occlusion, Yates factorial composition decomposition, and Walker-Mehta-Koller CLL sensitivities."
 keywords:
   - free-molecular-flow
   - rarefied-gas-dynamics

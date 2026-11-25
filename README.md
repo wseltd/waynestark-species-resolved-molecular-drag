@@ -9,7 +9,7 @@ Standalone open-source reproducibility repository for **Paper III**:
 ## Scope
 This repository isolates the molecular physics, gas–surface interaction kernels, kinetic cavity shadowing, and deterministic/Monte Carlo occlusion quadrature of Paper III:
 - Compiled manuscript PDF and LaTeX source (`paper/Paper3_Species_Resolved_Free_Molecular_Forces.pdf`, `paper/main.tex`, `paper/main.bbl`, `paper/figures/factorial_decomposition.pdf`).
-- Shared Apache-2.0 aerodynamic kernel, geometry, and quadrature library (`src/thermosphere_consequence/`, byte-identical kernel provenance pinned in `KERNEL_PROVENANCE.json` against baseline `08c8b86` and commit `3c412fd1c724`).
+- Shared Apache-2.0 aerodynamic kernel, geometry, and quadrature library (`src/thermosphere_consequence/`, byte-identical kernel provenance pinned in `KERNEL_PROVENANCE.json` against baseline `08c8b86` and commit `882e68f0eb8d`).
 - Deterministic diagnostic & sensitivity scripts (`scripts/`).
 - Frozen derived scientific evidence (`evidence/`, `results/species_resolved_gsi/`), preserving archived numerical records and SHA-256 digests untouched.
 - Independent offline + live verification suite (`verify_all_claims.py`, `tests/test_standalone_paper3.py`) and clean-install receipt (`CLEAN_INSTALL_RECEIPT.json`).
@@ -30,7 +30,7 @@ pytest -q
 
 ## Scientific Limitations
 - The eight-facet flat-panel-plus-bus geometry is a public-data proxy (`2.8×1.4×0.2 m` bus, `8.0×2.8 m` array at `z = +1.0 m`, `m = 297 kg`), not proprietary spacecraft CAD.
-- Secondary inter-panel molecular reflections inside concave cavities are not modelled; single-impact free-streaming occlusion (`V3-pair`, `V3-full`) is evaluated directly.
+- Secondary inter-panel molecular reflections inside concave cavities are not modelled; single-impact free-streaming occlusion (parallel-plate kinetic cavity shadowing and full eight-facet polyhedral occlusion) is evaluated directly.
 - Walker–Mehta–Koller CLL sensitivity (`-36.1%` to `+6.8%`) is an empirical DSMC-fitted model evaluated on a deterministic nine-point grid, not a validated uncertainty distribution.
 
 ## Acknowledgements & Licence
