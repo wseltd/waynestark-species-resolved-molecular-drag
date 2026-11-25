@@ -1,4 +1,4 @@
-# species-resolved-molecular-drag
+# waynestark-species-resolved-molecular-drag
 
 Standalone open-source reproducibility repository for **Paper III**:
 

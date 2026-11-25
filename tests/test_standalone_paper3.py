@@ -1,4 +1,4 @@
-"""Standalone unit & verification tests for species-resolved-molecular-drag (Paper III)."""
+"""Standalone unit & verification tests for waynestark-species-resolved-molecular-drag (Paper III)."""
 from __future__ import annotations
 
 import math

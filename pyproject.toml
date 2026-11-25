@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "species-resolved-molecular-drag"
+name = "waynestark-species-resolved-molecular-drag"
 version = "1.0.0"
 description = "Standalone reproducibility package for Paper III: Species-Resolved Free-Molecular Forces on a Faceted Spacecraft Proxy"
 readme = "README.md"
@@ -33,7 +33,7 @@ dependencies = [
 test = ["pytest>=8.0"]
 
 [project.urls]
-Repository = "https://github.com/wseltd/species-resolved-molecular-drag"
+Repository = "https://github.com/wseltd/waynestark-species-resolved-molecular-drag"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,6 +1,6 @@
 {
   "schema": "waynestark-standalone-clean-install-receipt/1",
-  "repository": "species-resolved-molecular-drag",
+  "repository": "waynestark-species-resolved-molecular-drag",
   "release_version": "1.0.0",
   "status": "PASS",
   "non_git_extraction_verified": true,

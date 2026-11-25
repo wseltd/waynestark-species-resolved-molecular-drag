@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent standalone verification runner for species-resolved-molecular-drag (Paper III, v1.0.0)."""
+"""Independent standalone verification runner for waynestark-species-resolved-molecular-drag (Paper III, v1.0.0)."""
 from __future__ import annotations
 
 import csv

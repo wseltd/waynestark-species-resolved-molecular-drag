@@ -5,7 +5,7 @@ title: "Species-Resolved Free-Molecular Forces on a Faceted Spacecraft Proxy: In
 version: "1.0.0"
 date-released: "2026-11-24"
 license: Apache-2.0
-repository-code: "https://github.com/wseltd/species-resolved-molecular-drag"
+repository-code: "https://github.com/wseltd/waynestark-species-resolved-molecular-drag"
 authors:
   - family-names: "Aydogan"
     given-names: "Onur A. W."

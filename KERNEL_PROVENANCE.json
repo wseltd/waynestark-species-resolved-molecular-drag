@@ -1,6 +1,6 @@
 {
   "schema": "waynestark-shared-kernel-provenance/1",
-  "repository": "species-resolved-molecular-drag",
+  "repository": "waynestark-species-resolved-molecular-drag",
   "paper": "Paper III: Species-Resolved Free-Molecular Forces on a Faceted Spacecraft Proxy",
   "release_version": "1.0.0",
   "shared_library_name": "thermosphere_consequence",
