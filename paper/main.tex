@@ -1,98 +1,110 @@
 \pdfoutput=1
-\documentclass[12pt]{article}
+\documentclass[10pt,twocolumn]{article}
 
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{longtable}
-\usepackage[margin=1in]{geometry}
-\linespread{1.15}
+\usepackage{array}
+\usepackage[margin=0.72in,columnsep=0.25in]{geometry}
+\linespread{1.05}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{microtype}
 \usepackage{natbib}
 \usepackage[hyphens]{url}
 \Urlmuskip=0mu plus 1mu\relax
 \usepackage[hidelinks,breaklinks]{hyperref}
-\emergencystretch=1.5em
+\usepackage{enumitem}
+\setlist{leftmargin=*,itemsep=2pt,topsep=3pt}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt}
+\usepackage{balance}
+\emergencystretch=2em
 
 \newtheorem{proposition}{Proposition}
 
 \newcommand{\unit}[1]{\,\mathrm{#1}}
 \newcommand{\degree}{\ensuremath{{}^\circ}}
 
-\title{Species-Resolved Free-Molecular Forces on a Faceted Spacecraft Proxy: Incidence, Cavity Shadowing and Surface Sensitivities}
+\title{\vspace{-1.2em}\LARGE\bfseries Species-Resolved Free-Molecular Forces on a Faceted Spacecraft Proxy: Incidence, Cavity Shadowing and Surface Sensitivities}
 \author{Onur A. W. Aydogan\\\small Waynestark Enterprises Limited}
 \date{1 December 2026}
 
 \begin{document}
+
+\twocolumn[
+\begin{@twocolumnfalse}
 \maketitle
-
+\vspace{-0.8em}
 \begin{abstract}
-Scalar satellite drag models compress species kinetics, panel geometry, attitude, cavity self-shadowing, and surface scattering into one area-to-mass parameter, obscuring which physical mechanisms control rarefied drag. Here we formulate and verify a species-resolved free-molecular force model on an idealised eight-facet spacecraft proxy at $210\unit{km}$ during the February 2022 geomagnetic storm, deriving exact spatial-overlap and 3D Gaussian velocity-space kinetic shadowing for the parallel bus--array cavity and cross-checking against full-eight-facet polyhedral occlusion. Retaining diffuse grazing shear avoids a $5.7\times$ edge-on drag collapse. Replacing this study's legacy centroid-shadowing implementation eliminates both an artificial $+14.5\,\%$ jump immediately above exact grazing ($0\degree$) and a $-12.3\,\%$ interior shadow step ($32\degree$--$33\degree$), revising the smooth $90\degree/0\degree$ attitude span from $13.9\times$ to $12.0\times$ ($0.0135$--$0.1623\unit{m^2\,kg^{-1}}$). Full polyhedral occlusion across lateral bus faces and finite bus height shifts total drag by at most $-0.14\,\%$ across cardinal pitches, confirming that parallel-cavity and continuous-area models capture the leading shadowing physics. At $30\degree$ pitch, $\mathrm{N_2}$ ($52.1\,\%$) and $\mathrm{O}$ ($42.6\,\%$) supply $94.6\,\%$ of drag; opposing hourly temperature and composition shifts keep the $145\unit{h}$ molecular-to-scalar ratio within $0.14\,\%$, and a fixed-temperature Yates decomposition confirms that density dominates the storm increment while $\mathrm{N_2}$ enrichment slightly opposes it ($-0.47\,\%$). Among tested local inputs, empirical Cercignani--Lampis--Lord scattering spans the widest deterministic range ($-36.1\,\%$ to $+6.8\,\%$). All results apply to an idealised proxy at prescribed attitudes without proprietary spacecraft geometry or coupled rotational dynamics.
+\noindent Scalar satellite drag models compress species kinetics, panel geometry, attitude, cavity self-shadowing, and surface scattering into one area-to-mass parameter, obscuring which physical mechanisms control rarefied drag. Here we formulate and verify a species-resolved free-molecular force model on an idealised eight-facet spacecraft proxy at $210\unit{km}$ during the February 2022 geomagnetic storm, deriving exact spatial-overlap and 3D Gaussian velocity-space kinetic shadowing for the parallel bus--array cavity and cross-checking against full-eight-facet polyhedral occlusion. Retaining diffuse grazing shear avoids a $5.7\times$ edge-on drag collapse. Replacing this study's legacy centroid-shadowing implementation eliminates both an artificial $+14.5\,\%$ jump immediately above exact grazing ($0\degree$) and a $-12.3\,\%$ interior shadow step ($32\degree$--$33\degree$), revising the smooth $90\degree/0\degree$ attitude span from $13.9\times$ to $12.0\times$ ($0.0135$--$0.1623\unit{m^2\,kg^{-1}}$). Full polyhedral occlusion across lateral bus faces and finite bus height shifts total drag by at most $-0.14\,\%$ across cardinal pitches, confirming that parallel-cavity and continuous-area models capture the leading shadowing physics. At $30\degree$ pitch, $\mathrm{N_2}$ ($52.1\,\%$) and $\mathrm{O}$ ($42.6\,\%$) supply $94.6\,\%$ of drag; opposing hourly temperature and composition shifts keep the $145\unit{h}$ molecular-to-scalar ratio within $0.14\,\%$, and a fixed-temperature Yates decomposition confirms that density dominates the storm increment while $\mathrm{N_2}$ enrichment slightly opposes it ($-0.47\,\%$). Among tested local inputs, empirical Cercignani--Lampis--Lord scattering spans the widest deterministic range ($-36.1\,\%$ to $+6.8\,\%$). All results apply to an idealised proxy at prescribed attitudes without proprietary spacecraft geometry or coupled rotational dynamics.
 \end{abstract}
-
+\vspace{0.5em}
 \noindent\textbf{Keywords:} free-molecular aerodynamics, gas--surface interaction, kinetic cavity shadowing, Sentman diffuse kernel, Cercignani--Lampis--Lord scattering, spacecraft drag decomposition
+\vspace{1.0em}
+\hrule
+\vspace{1.0em}
+\end{@twocolumnfalse}
+]
 
 \section{Introduction}
 \label{sec:intro}
 
-In low-Earth-orbit flight mechanics, aerodynamic drag is commonly represented through a scalar parameter $C_D A/m$ multiplying total mass density and dynamic pressure. While computationally convenient, a scalar coefficient conceals four distinct rarefied-flow mechanisms in the lower thermosphere: each neutral species $j$ carries its own mass $m_j$ and thermal speed ratio $s_j$; individual facets meet the co-rotating stream at distinct incidence cosines $\mu_f$ generating both drag and lift; surface energy and momentum accommodation govern molecular recoil; and non-convex panel cavities couple spatial and thermal-velocity self-shadowing to flight attitude. Resolving those mechanisms requires a species-resolved, facet-resolved free-molecular formulation whose kinetic identities, shadowing approximations and surface-parameter sensitivities are audited explicitly.
+In low-Earth-orbit flight mechanics, aerodynamic drag is commonly represented through a scalar parameter $C_D A/m$ multiplying total mass density and dynamic pressure. While computationally convenient, a scalar coefficient conceals four rarefied-flow mechanisms in the lower thermosphere: each neutral species $j$ carries distinct mass $m_j$ and speed ratio $s_j$; individual facets meet the stream at distinct incidence cosines $\mu_f$ generating drag and lift; surface energy and momentum accommodation govern molecular recoil; and non-convex panel cavities couple spatial and thermal-velocity self-shadowing to flight attitude.
 
-This third article of a three-paper portfolio develops the microscopic gas--surface and non-convex cavity-shadowing mechanics underlying our study of the February 2022 Starlink Group~4-7 deployment. Companion Paper~I propagates both the historical centroid-masked force model and the continuous/kinetic visibility repairs derived here across paired quiet-versus-storm orbital trajectories alongside MSIS and WAM-IPE thermospheric comparisons. Companion Paper~II establishes structural non-identifiability, $J_2$ phase sensitivity and restricted per-object catalogue bounds for inverse scalar drag calibrations. All three articles share one frozen research archive and address distinct scientific questions rather than claiming independent replications.
+This third article of a three-paper portfolio develops the microscopic gas--surface and non-convex cavity-shadowing mechanics underlying our study of the February 2022 Starlink Group~4-7 deployment. Companion Paper~I propagates both the legacy centroid-shadowing implementation and the continuous/kinetic visibility repairs derived here across paired quiet-versus-storm trajectories alongside MSIS and WAM-IPE comparisons; Companion Paper~II establishes structural non-identifiability, $J_2$ phase sensitivity, and restricted per-object catalogue bounds for inverse scalar calibrations. All three articles share one frozen archive and address distinct scientific questions.
 
-Within this article's aerodynamic scope at staging altitude ($210\unit{km}$, $53.22\degree$\,N, $0\degree$\,E), we address three questions. First, how can mutual free-molecular shadowing across a finite gap between parallel offset plates (an overhanging solar array above a rectangular bus) be formulated exactly in shifted-Maxwellian velocity space so that artificial centroid-ray discontinuities at both exact grazing ($0\degree$) and interior umbra transitions ($32\degree$--$33\degree$) are eliminated smoothly? Second, how is modelled drag partitioned across atmospheric species, across prescribed pitch attitudes ($0\degree$ to $90\degree$) under centroid, collimated-area and kinetic-cavity visibility, across compensating hourly temperature and composition variations relative to a scalar model, and across density, composition and Langmuir accommodation in a signed $2^3$ Yates design? Third, how strongly do surface assumptions --- wall temperature ($200$--$450\unit{K}$), energy accommodation ($0.986$--$0.998$ and $0.85$--$1.00$), explicit Walker--Mehta--Koller Cercignani--Lampis--Lord (CLL) closed forms, parametric winds ($\pm100, \pm400\unit{m\,s^{-1}}$) and leeward thermal-tail retention --- shift single-state drag?
+At staging altitude ($210\unit{km}$, $53.22\degree$\,N, $0\degree$\,E), we address three questions. First, how can mutual free-molecular shadowing across a finite gap between parallel offset plates be formulated exactly in shifted-Maxwellian velocity space to eliminate both grazing and interior discontinuities? Second, how does modelled drag partition across species, prescribed pitch attitudes ($0\degree$--$90\degree$), compensating hourly temperature and composition shifts, and a signed $2^3$ Yates design? Third, how strongly do wall temperature, energy accommodation, Walker--Mehta--Koller Cercignani--Lampis--Lord (CLL) closed forms, winds, and leeward thermal tails shift single-state drag?
 
-We separate exact mathematical properties (Propositions~\ref{prop:energy}--\ref{prop:cavity}) from numerical evaluations on an idealized eight-facet proxy ($297\unit{kg}$). Neither proprietary SpaceX geometry, surface material measurements nor coupled rotational dynamics is claimed; aerodynamic torque norms are logged in stored outputs solely as unvalidated diagnostics without solving attitude equilibria. Section~\ref{sec:literature} reviews kinetic scattering kernels and accommodation models. Section~\ref{sec:methods} defines the thermospheric state, density closure, energy-rate identity and proxy geometry. Section~\ref{sec:theory} states the diffuse Sentman kernel, the full coded CLL equations and constant table, the Yates factorial algebra, and our new exact kinetic cavity-shadowing formulation (Proposition~\ref{prop:cavity}). Section~\ref{sec:results} presents all numerical decompositions and six verification/boundary diagnostics, followed by Discussion, Conclusion and Data/Software Availability.
+We separate exact mathematical properties (Propositions~\ref{prop:energy}--\ref{prop:cavity}) from numerical evaluations on an idealised eight-facet proxy ($297\unit{kg}$). Neither proprietary SpaceX geometry, surface-material measurements, nor coupled rotational dynamics is claimed. Section~\ref{sec:literature} reviews kinetic kernels and accommodation, and Section~\ref{sec:methods} defines the thermospheric state, density closure, and proxy geometry. Section~\ref{sec:theory} states the coded kernels, Yates algebra, and exact kinetic cavity shadowing, followed by numerical results (Section~\ref{sec:results}), discussion, conclusions, and availability (Sections~\ref{sec:discussion}--\ref{sec:availability}). The complete coded CLL species-constant table and full six-part quadrature and 5D Monte Carlo verification audit appear in the companion Supplementary Material (\nolinkurl{paper/Paper3_Supplementary_Material.pdf}).
 
 \section{Literature and Free-Molecular Gas--Surface Theory}
 \label{sec:literature}
 
-\subsection{Kinetic scattering kernels and panel-method formulations}
+\subsection{Kinetic scattering kernels and panel methods}
 \label{sec:lit-kernels}
 
-Analytical free-molecular aerodynamics for faceted spacecraft integrates incident and re-emitted molecular momentum fluxes over shifted Maxwellian velocity distributions (Schaaf and Chambr\'e, 1961; Sentman, 1961)\nocite{schaaf1961,sentman1961}. Because the standalone 1961 monograph of Schaaf and Chambr\'e (1961) and the primary Lockheed report of Sentman (1961) were not retrieved into our offline archive, implemented closed forms are stated directly as coded and cross-checked against Equations~(4)--(15) of the ADBSat panel-method methodology paper (\c{S}inpetru et~al., 2022a)\nocite{sinpetru2021method} alongside the ADBSat validation paper (\c{S}inpetru et~al., 2022b)\nocite{sinpetru2021vandv}.
+Analytical free-molecular aerodynamics integrates incident and re-emitted molecular momentum fluxes over shifted Maxwellians \citep{schaaf1961,sentman1961}. Because those 1961 primary reports were not retrieved into our offline archive, implemented closed forms are stated directly as coded and cross-checked against Equations~(4)--(15) of the ADBSat methodology \citep{sinpetru2021method} and validation papers \citep{sinpetru2021vandv}.
 
-Distinguishing momentum-accommodation definitions from diffuse energy-accommodation models prevents sign and limiting-case errors. In the Schaaf--Chambr\'e formulation, let $\tau_i$ and $\tau_r$ denote incident and reflected tangential momentum fluxes measured along the same in-plane flow direction, with zero tangential equilibrium flux ($\tau_w = 0$), and let $p_i, p_r, p_w$ denote inward normal momentum magnitudes. Tangential and normal momentum accommodation are $\sigma_T = (\tau_i - \tau_r)/(\tau_i - \tau_w) = 1 - \tau_r/\tau_i$ and $\sigma_N = (p_i - p_r)/(p_i - p_w)$. Specular elastic reflection preserves tangential molecular momentum ($\tau_r = +\tau_i$ in this convention, or opposite sign if defined via outward surface traction, giving net shear $\tau_i - \tau_r = 0$) and reverses normal momentum ($p_r = p_i$), recovering $(\sigma_N, \sigma_T) = (0, 0)$ and zero grazing drag. Complete thermal diffuse reflection gives $\tau_r = 0$ and $p_r = p_w$, recovering $(\sigma_N, \sigma_T) = (1, 1)$. By contrast, Sentman's incomplete-accommodation model enforces diffuse Knudsen cosine re-emission ($\tau_r = 0$ identically) while varying scalar energy accommodation $\alpha = (E_i - E_r)/(E_i - E_w)$ to set re-emitted thermal speed $V_{\mathrm{re}}$, so $\alpha \to 0$ yields energetic diffuse recoil rather than specular reflection.
+Distinguishing momentum-accommodation from diffuse energy-accommodation models prevents limiting-case errors. In Schaaf--Chambr\'e, tangential and normal momentum accommodation are $\sigma_T = (\tau_i - \tau_r)/(\tau_i - \tau_w) = 1 - \tau_r/\tau_i$ and $\sigma_N = (p_i - p_r)/(p_i - p_w)$: specular reflection gives $(\sigma_N, \sigma_T) = (0, 0)$ and zero grazing drag, whereas complete thermal diffuse reflection gives $(1, 1)$. By contrast, Sentman's incomplete-accommodation kernel enforces diffuse Knudsen cosine re-emission ($\tau_r = 0$) while varying scalar energy accommodation $\alpha = (E_i - E_r)/(E_i - E_w)$ to set re-emitted speed $V_{\mathrm{re}}$, so $\alpha \to 0$ yields energetic diffuse recoil rather than specular reflection.
 
-Beyond diffuse reflection, the two-parameter scattering kernel of Cercignani and Lampis (1971)\nocite{cercignani1971}, extended by Lord (1991)\nocite{lord1991}, separates normal energy accommodation $\alpha_N$ from tangential momentum accommodation $\sigma_T$. Rather than integrating the two-parameter CLL scattering kernel directly by Monte Carlo quadrature, Walker, Mehta and Koller (2014)\nocite{walker2014} fitted empirical closed-form expressions to Direct Simulation Monte Carlo (DSMC) flat-plate outputs across individual thermospheric species. Those empirical species constants were cross-checked here against two published reproductions --- \c{S}inpetru et~al.\ (2022a) (who explicitly caution that the closed forms approximate DSMC results and recommend comparison against CLL DSMC cases rather than standalone exact use) and Table~1 of Macario-Rojas et~al.\ (2018)\nocite{macariorojas} --- together with inspection of the GPL-3.0 ADBSat MATLAB implementation (ADBSat contributors, 2021)\nocite{adbsatcode}.
+Beyond diffuse reflection, the two-parameter kernel of \citet{cercignani1971} and \citet{lord1991} separates normal energy accommodation $\alpha_N$ from tangential momentum accommodation $\sigma_T$. \citet{walker2014} fitted empirical closed forms to Direct Simulation Monte Carlo (DSMC) outputs per species, cross-checked here against \citet{sinpetru2021method}, \citet[Table~1]{macariorojas}, and the GPL-3.0 ADBSat MATLAB implementation \citep{adbsatcode}.
 
-\subsection{Surface energy accommodation and external scalar reference}
+\subsection{Energy accommodation and external reference}
 \label{sec:lit-accommodation}
 
-Below $300\unit{km}$ under moderate-to-high solar activity, adsorbed atomic oxygen drives energy accommodation $\alpha$ close to unity (Moe and Moe, 2005; Pilinski, Argrow and Palo, 2010)\nocite{moe2005,pilinski2010}. Table~2 (p.~953) of Pilinski, Argrow and Palo (2010) tabulates Semi-Empirical Satellite Accommodation Model (SESAM) knots of $\alpha = 1.00, 0.99, 0.98$ at $200, 250, 300\unit{km}$ under solar maximum and $0.99, 0.97, 0.93$ under solar minimum, from which linear interpolation gives our nominal $\alpha = 0.998$ (and solar-minimum prior $0.986$) at $210\unit{km}$ (cf.\ $\alpha = 1.0$ at $200\unit{km}$ and $0.97$ at $300\unit{km}$ in Table~1 of \c{S}inpetru et~al., 2022b). In our $2^3$ factorial design alone, $\alpha = L/(1+L)$ follows a Langmuir isotherm in atomic-oxygen partial pressure transferred from Anton et~al.\ (2024)\nocite{anton2024roughness} ($K' = 7.5\times10^{-17}\unit{m^3\,K^{-1}}$, originally calibrated conditionally against NRLMSISE-00 rather than NRLMSIS~2.1). For time-series normalisation against constant scalar practice, we use $\gamma_{\mathrm{eff}} = 0.085\unit{m^2\,kg^{-1}}$ from Shambaugh (2024, pp.~4--6)\nocite{shambaugh2024} strictly as an external scaling constant.
+Below $300\unit{km}$, adsorbed atomic oxygen drives energy accommodation $\alpha$ near unity \citep{moe2005,pilinski2010}. Linearly interpolating the Semi-Empirical Satellite Accommodation Model (SESAM) knots in \citet[Table~2, p.~953]{pilinski2010} gives our nominal $\alpha = 0.998$ (solar-minimum prior $0.986$) at $210\unit{km}$. In our $2^3$ factorial design alone, $\alpha = L/(1+L)$ follows a Langmuir isotherm in atomic-oxygen partial pressure transferred from \citet{anton2024roughness} ($K' = 7.5\times10^{-17}\unit{m^3\,K^{-1}}$, originally calibrated conditionally against NRLMSISE-00). For time-series normalisation against scalar practice, we use $\gamma_{\mathrm{eff}} = 0.085\unit{m^2\,kg^{-1}}$ \citep[pp.~4--6]{shambaugh2024} strictly as an external scaling constant.
 
 \section{Definitions, Reference Frames and Faceted Force Assembly}
 \label{sec:methods}
 
-\subsection{Atmospheric state and four density conventions}
+\subsection{Atmospheric state and density closure}
 \label{sec:quiet}
 \label{sec:densities}
 
-Fixed-point time-series evaluations span 145 hourly samples ($144\unit{h}$, 2022-02-02 00:00~UTC to 2022-02-08 00:00~UTC) at $210\unit{km}$ geodetic altitude, $53.22\degree$\,N, $0\degree$\,E; single-state analyses evaluate NRLMSIS~2.1 at the peak mass-density instant 2022-02-04 14:00~UTC ($T_\infty = 923.9803\unit{K}$, printed as $924\unit{K}$; spherical diagnostic speed $V_{\mathrm{rel}} = 7495.2346\unit{m\,s^{-1}}$, printed as $7495.2\unit{m\,s^{-1}}$, $+0.044\,\%$ above WGS-84, $ap=4$ quiet counterfactual). Geomagnetic $ap$ comes from the GFZ $K_p/ap$ series \citep{gfzkp} and solar
-$F_{10.7}$ and $F_{10.7a}$ from the CelesTrak daily space-weather file
-\citep{celestrak}. NRLMSISE-00 \citep{picone2002} is evaluated through the \texttt{pymsis} package;
-NRLMSIS~2.0 \citep{emmert2021} and~2.1 through a Fortran driver built against the
-official NRL source, which is not redistributed with this work. Emmert et~al.\ (2022)\nocite{emmert2022} document the nitric-oxide addition in NRLMSIS~2.1.
+Fixed-point evaluations span 145 hourly samples ($144\unit{h}$, 2022-02-02 to 2022-02-08 00:00~UTC) at $210\unit{km}$, $53.22\degree$\,N, $0\degree$\,E; single-state analyses evaluate NRLMSIS~2.1 at peak mass density (2022-02-04 14:00~UTC; $T_\infty = 923.9803\unit{K}$, spherical $V_{\mathrm{rel}} = 7495.2346\unit{m\,s^{-1}}$, $+0.044\,\%$ above WGS-84, $ap=4$ quiet counterfactual). Drivers come from GFZ \citep{gfzkp} and CelesTrak \citep{celestrak}; NRLMSISE-00 \citep{picone2002} runs via \texttt{pymsis}, and NRLMSIS~2.0/2.1 \citep{emmert2021,emmert2022} via a non-redistributed Fortran driver.
 
-Four density quantities govern bookkeeping: (1) \emph{native model total} $\rho_{\mathrm{native}}$, which sets nitric oxide weight to zero (\texttt{masswgt(10) = 0.0\_rp}) in NRLMSIS~2.1; (2) \emph{species sum} $\rho = \sum_j m_j n_j$ over all active constituents including NO ($4.61\times10^{-2}\,\%$ of mass) and anomalous oxygen ($0.033\unit{m^{-3}}$) using integer mass numbers times $1.6605390666\times10^{-27}\unit{kg}$; (3) \emph{coefficient normalisation density}, equal to~(2) in $C_D = D/(\tfrac12 \rho V_{\mathrm{rel}}^2 A_{\mathrm{ref}})$; and (4) the $+2.27\times10^{-2}\,\%$ closure gap $(\rho - \rho_{\mathrm{native}})/\rho$:
+Four density conventions govern bookkeeping: (1) \emph{native model total} $\rho_{\mathrm{native}}$ (setting NO weight \texttt{masswgt(10) = 0.0\_rp} in NRLMSIS~2.1); (2) \emph{species sum} $\rho = \sum_j m_j n_j$ over all constituents including NO ($4.61\times10^{-2}\,\%$ mass) and anomalous oxygen ($0.033\unit{m^{-3}}$) with integer mass numbers times $1.6605390666\times10^{-27}\unit{kg}$; (3) \emph{coefficient normalisation density}, equal to~(2) in $C_D = D/(\tfrac12 \rho V_{\mathrm{rel}}^2 A_{\mathrm{ref}})$; and (4) the $+2.27\times10^{-2}\,\%$ closure gap $(\rho - \rho_{\mathrm{native}})/\rho$:
 \begin{equation}
-\underbrace{4.61\times10^{-2}\,\%}_{\text{NO: in (2), not in (1)}}
-\;+\;\underbrace{\left(-2.34\times10^{-2}\right)\,\%}_{\text{integer vs CIPM 2007 mass}}
+\underbrace{4.61\times10^{-2}\,\%}_{\text{NO: in (2), not (1)}}
+\;+\;\underbrace{(-2.34\times10^{-2})\,\%}_{\text{integer vs CIPM 2007}}
 \;=\;2.27\times10^{-2}\,\%.
 \label{eq:closure}
 \end{equation}
-Switching from CIPM~2007 molar masses ($28.0134$ vs $28$ for $\mathrm{N_2}$, $-4.78\times10^{-4}$) to integer mass numbers shifts unshadowed $\rho$ by $-2.34\times10^{-2}\,\%$ and drag by $-2.29\times10^{-2}\,\%$ (ratio $0.979 = 1 + \tfrac12\partial\ln C_{D,j}/\partial\ln s_j \approx 0.98$ since $s_j \propto m_j^{1/2}$ yields $\eta_{\mathrm{N_2}} \approx -0.04$ at $s_{\mathrm{N_2}} = 10.12$).
+Switching from CIPM~2007 molar masses to integer mass numbers shifts unshadowed $\rho$ by $-2.34\times10^{-2}\,\%$ and drag by $-2.29\times10^{-2}\,\%$ (ratio $0.979$).
 
-\subsection{Reference frames and orbital--dissipative energy-rate identity}
+\subsection{Reference frames and energy-rate identity}
 \label{sec:frames}
 
-With ECI state $(\mathbf{r},\mathbf{v})$, co-rotating relative velocity is $\mathbf{v}_{\mathrm{rel}} = \mathbf{v} - \boldsymbol{\omega}_\oplus\times\mathbf{r}$ and wind-axis drag is $D = -\mathbf{F}_{\mathrm{aero}}\cdot\hat{\mathbf{u}}$ ($\hat{\mathbf{u}} = \mathbf{v}_{\mathrm{rel}}/|\mathbf{v}_{\mathrm{rel}}|$).
+With ECI state $(\mathbf{r},\mathbf{v})$, co-rotating relative velocity is $\mathbf{v}_{\mathrm{rel}} = \mathbf{v} - \boldsymbol{\omega}_\oplus\times\mathbf{r}$ and drag is $D = -\mathbf{F}_{\mathrm{aero}}\cdot\hat{\mathbf{u}}$ ($\hat{\mathbf{u}} = \mathbf{v}_{\mathrm{rel}}/|\mathbf{v}_{\mathrm{rel}}|$).
 
-\begin{proposition}[Orbital--Dissipative Energy-Rate Identity for Vector Forces]
+\begin{proposition}[Orbital--Dissipative Energy-Rate Identity]
 \label{prop:energy}
-For any spacecraft of mass $m > 0$ under vector aerodynamic acceleration $\mathbf{a}_D = \mathbf{F}_{\mathrm{aero}}/m$ in a co-rotating atmosphere $\mathbf{v}_{\mathrm{rel}} = \mathbf{v} - \boldsymbol{\omega}_\oplus\times\mathbf{r}$, the aerodynamic work rate on inertial mechanical energy $\dot{E}_{\mathrm{orb}} \equiv \mathbf{a}_D\cdot\mathbf{v}$ and co-rotating dissipation rate $\dot{E}_{\mathrm{diss}} \equiv -\mathbf{a}_D\cdot\mathbf{v}_{\mathrm{rel}}$ satisfy
+For any spacecraft of mass $m > 0$ under aerodynamic acceleration $\mathbf{a}_D = \mathbf{F}_{\mathrm{aero}}/m$ in a co-rotating atmosphere $\mathbf{v}_{\mathrm{rel}} = \mathbf{v} - \boldsymbol{\omega}_\oplus\times\mathbf{r}$, inertial energy rate $\dot{E}_{\mathrm{orb}} \equiv \mathbf{a}_D\cdot\mathbf{v}$ and co-rotating dissipation $\dot{E}_{\mathrm{diss}} \equiv -\mathbf{a}_D\cdot\mathbf{v}_{\mathrm{rel}}$ satisfy
 \begin{equation}
 \dot{E}_{\mathrm{orb}} + \dot{E}_{\mathrm{diss}}
   = \mathbf{a}_D\cdot(\boldsymbol{\omega}_\oplus\times\mathbf{r}),
@@ -105,28 +117,30 @@ and for $|\mathbf{v}_{\mathrm{rel}}| > 0$, $\dot{E}_{\mathrm{diss}} \ge 0$ holds
 Substituting $\mathbf{v} = \mathbf{v}_{\mathrm{rel}} + \boldsymbol{\omega}_\oplus\times\mathbf{r}$ into $\dot{E}_{\mathrm{orb}} = \mathbf{a}_D\cdot\mathbf{v}$ gives $\dot{E}_{\mathrm{orb}} = -\dot{E}_{\mathrm{diss}} + \mathbf{a}_D\cdot(\boldsymbol{\omega}_\oplus\times\mathbf{r})$, and $m\dot{E}_{\mathrm{diss}} = |\mathbf{v}_{\mathrm{rel}}|\,D$.
 \end{proof}
 
-\subsection{Vector facet assembly and eight-facet proxy geometry}
+\subsection{Facet assembly and eight-facet proxy geometry}
 \label{sec:assembly}
 \label{sec:proxy}
 
-Each facet $f \in \{1,\dots,8\}$ has area $A_f$, centroid $\mathbf{r}_f$ and outward normal $\hat{\mathbf{n}}_f$. With spacecraft velocity relative to the gas along $+\hat{\mathbf{u}}$ (incident stream along $-\hat{\mathbf{u}}$), $\mu_f = \hat{\mathbf{n}}_f\cdot\hat{\mathbf{u}}$, $\ell_f = \sqrt{1-\mu_f^2}$, $\hat{\mathbf{w}}_f = (\hat{\mathbf{n}}_f - \mu_f\hat{\mathbf{u}})/\ell_f$ ($\ell_f > 10^{-12}$), dynamic pressure $q_j = \tfrac12 m_j n_j V_{\mathrm{rel}}^2$, and collimated/centroid factor $\chi_f$:
+Each facet $f \in \{1,\dots,8\}$ has area $A_f$, centroid $\mathbf{r}_f$, and outward normal $\hat{\mathbf{n}}_f$. With $\mu_f = \hat{\mathbf{n}}_f\cdot\hat{\mathbf{u}}$, $\ell_f = \sqrt{1-\mu_f^2}$, $\hat{\mathbf{w}}_f = (\hat{\mathbf{n}}_f - \mu_f\hat{\mathbf{u}})/\ell_f$ ($\ell_f > 10^{-12}$), dynamic pressure $q_j = \tfrac12 m_j n_j V_{\mathrm{rel}}^2$, and visibility factor $\chi_f$:
 \begin{equation}
-\mathbf F_f=\chi_f A_f\sum_jq_j\bigl(-C_{D,jf}\hat{\mathbf u}-C_{L,jf}\hat{\mathbf w}_f\bigr),\qquad
-\mathbf F=\sum_f\mathbf F_f,\qquad
-\mathbf M_{\rm CM}=\sum_f(\mathbf r_f-\mathbf r_{\rm CM})\times\mathbf F_f.
+\begin{aligned}
+\mathbf F_f &= \chi_f A_f\sum_j q_j\bigl(-C_{D,jf}\hat{\mathbf u}-C_{L,jf}\hat{\mathbf w}_f\bigr), \\
+\mathbf F &= \sum_f\mathbf F_f,\qquad
+\mathbf M_{\rm CM} = \sum_f(\mathbf r_f-\mathbf r_{\rm CM})\times\mathbf F_f.
+\end{aligned}
 \label{eq:facetforce}
 \end{equation}
-The proxy comprises a rectangular bus centred at $\mathbf{r}_{\mathrm{CM}} = (0,0,0)\unit{m}$ with side lengths $(L_x, W_b, H_b) = (2.8, 1.4, 0.2)\unit{m}$ ($x \in [-1.4,1.4]$, $y \in [-0.7,0.7]$, $z \in [-0.1,0.1]\unit{m}$). Its six faces are $\pm\hat{\mathbf{x}}$ caps of $0.28\unit{m^2}$, $\pm\hat{\mathbf{y}}$ sides of $0.56\unit{m^2}$, and $\pm\hat{\mathbf{z}}$ top/bottom faces of $3.92\unit{m^2}$. A zero-thickness two-sided solar array $(L_x, W_a) = (2.8, 8.0)\unit{m}$ ($x \in [-1.4,1.4]$, $y \in [-4.0,4.0]\unit{m}$, two $\pm\hat{\mathbf{z}}$ faces of $22.40\unit{m^2}$ each) sits at $z_{\mathrm{arr}} = +1.0\unit{m}$ ($\Delta z = 0.9\unit{m}$ above $z_{\mathrm{bus}} = +0.1\unit{m}$). Mass is $m=297\unit{kg}$, $A_{\mathrm{ref}} = 26.32\unit{m^2}$, $T_w = 300\unit{K}$ and $\alpha = 0.998$. For pitch $\theta \in [0\degree, 90\degree]$ setting $\hat{\mathbf{u}}(\theta) = \cos\theta\,\hat{\mathbf{x}} + \sin\theta\,\hat{\mathbf{z}}$, the overlap-counting positive projection sum is $A_{\mathrm{sum}}(\theta) = 0.28\cos\theta + 26.32\sin\theta$ ($0.28, 7.08, 13.40, 18.81, 22.93, 25.50, 26.32\unit{m^2}$ across $0\degree$--$90\degree$).
+The proxy comprises a rectangular bus centred at $(0,0,0)\unit{m}$ with dimensions $(L_x, W_b, H_b) = (2.8, 1.4, 0.2)\unit{m}$ ($\pm\hat{\mathbf{x}}$ caps $0.28\unit{m^2}$, $\pm\hat{\mathbf{y}}$ sides $0.56\unit{m^2}$, $\pm\hat{\mathbf{z}}$ top/bottom $3.92\unit{m^2}$) plus a zero-thickness two-sided solar array $(L_x, W_a) = (2.8, 8.0)\unit{m}$ ($22.40\unit{m^2}$ per side) at $z_{\mathrm{arr}} = +1.0\unit{m}$ ($\Delta z = 0.9\unit{m}$ above $z_{\mathrm{bus}} = +0.1\unit{m}$), with $m=297\unit{kg}$, $A_{\mathrm{ref}} = 26.32\unit{m^2}$, $T_w = 300\unit{K}$, and $\alpha = 0.998$. For pitch $\theta \in [0\degree, 90\degree]$ setting $\hat{\mathbf{u}}(\theta) = \cos\theta\,\hat{\mathbf{x}} + \sin\theta\,\hat{\mathbf{z}}$, $A_{\mathrm{sum}}(\theta) = 0.28\cos\theta + 26.32\sin\theta$.
 
-Visibility treatment distinguishes four successive models on this geometry. Under legacy centroid ray casting (\texttt{V1}), shifting ray origins upstream along $+\hat{\mathbf{u}}$ causes both lateral $\pm\hat{\mathbf{y}}$ bus faces ($\mu_f = 0$) to intersect the perimeter edge of the $+\hat{\mathbf{x}}$ cap across the entire pitch sweep, masking them completely. Under collimated area weighting (\texttt{V2}) and parallel-plate kinetic cavity shadowing (\texttt{V3-pair}, Proposition~\ref{prop:cavity}), the lateral $\pm\hat{\mathbf{y}}$ bus sides are left unoccluded by construction. In full 3D polyhedral geometry, however, the overhanging solar array at $z = +1.0\unit{m}$ partially occludes incoming thermal rays arriving from above onto the $\pm\hat{\mathbf{y}}$ bus sides, and the finite-height $0.2\unit{m}$ bus box casts a slightly thicker shadow onto the array underside than its top face alone. Both effects are quantified directly by exact deterministic 2D Gauss--Legendre quadrature cross-checked against an independent defensive-mixture importance-sampled 5D polyhedral ray-tracing Monte Carlo diagnostic (\texttt{V3-full}, Section~\ref{sec:validation}). Although aerodynamic torque norms about $(0,0,0)\unit{m}$ are recorded in stored CSV outputs from $\mathbf{M}_{\mathrm{CM}}$, moments are not interpreted physically because true centre-of-mass offsets, panel pressure centres and control torques are unmodelled.
+Four visibility models are compared: this study's legacy centroid-shadowing implementation (\texttt{V1}, where upstream-shifted rays mask both lateral $\pm\hat{\mathbf{y}}$ bus faces across the pitch sweep and mask $\pm\hat{\mathbf{z}}$ at exact $0\degree$); continuous collimated area (\texttt{V2}); exact parallel-plate kinetic cavity shadowing (\texttt{V3-pair}, Proposition~\ref{prop:cavity}); and full-eight-facet 3D polyhedral occlusion (\texttt{V3-full}, adding overhanging-array occlusion of lateral bus walls and finite-$0.2\unit{m}$ bus-height shadowing of the array underside). Aerodynamic moments $\mathbf{M}_{\mathrm{CM}}$ are not interpreted physically because centre-of-mass offsets and control torques are unmodelled.
 
 \section{Mathematical Development: Kernels, Factorials and Kinetic Cavity Shadowing}
 \label{sec:theory}
 
-\subsection{Diffuse Sentman kernel, grazing limit, recoil asymptotics and ratio invariance}
+\subsection{Diffuse Sentman kernel, grazing limit and ratio invariance}
 \label{sec:sentman}
 
-The implementation names this kernel after a 1961 Lockheed report \citep{sentman1961}, which this work did not retrieve; the kernel is stated below as coded, and neither that it originates in that report nor that it agrees with it is claimed. With $s_j = |\mathbf{v}_{\mathrm{rel}}|\sqrt{m_j/(2k_B T_\infty)}$, $\mu_f = \cos\theta = \hat{\mathbf{n}}_f\cdot\hat{\mathbf{u}}$, $P_j = e^{-(\mu_f s_j)^2}/s_j$, $G_j = (2s_j^2)^{-1}$, $Q_j = 1 + G_j$, $Z_j = 1 + \operatorname{erf}(\mu_f s_j)$ and hyperthermal beam-approximated diffuse recoil ratio
+The implementation names this kernel after \citet{sentman1961} (not retrieved; stated directly as coded). With $s_j = |\mathbf{v}_{\mathrm{rel}}|\sqrt{m_j/(2k_B T_\infty)}$, $P_j = e^{-(\mu_f s_j)^2}/s_j$, $G_j = (2s_j^2)^{-1}$, $Q_j = 1 + G_j$, $Z_j = 1 + \operatorname{erf}(\mu_f s_j)$, and recoil ratio
 \begin{equation}
 r_j = \frac{V_{\mathrm{re},j}}{V_{\mathrm{rel}}}
   = \sqrt{c\,(1-\alpha) + \alpha\,\frac{T_w}{T_\infty s_j^{2}}},
@@ -135,128 +149,107 @@ r_j = \frac{V_{\mathrm{re},j}}{V_{\mathrm{rel}}}
 \end{equation}
 the coded diffuse facet coefficients are
 \begin{equation}
-C_{D,jf}=\frac{P_j}{\sqrt\pi}+\mu_f Q_j Z_j+\frac{\mu_f r_j}{2}(\mu_f\sqrt\pi Z_j+P_j),\qquad
-C_{L,jf}=\ell_f G_j Z_j+\frac{\ell_f r_j}{2}(\mu_f\sqrt\pi Z_j+P_j).
+\begin{aligned}
+C_{D,jf} &= \frac{P_j}{\sqrt\pi}+\mu_f Q_j Z_j+\frac{\mu_f r_j}{2}(\mu_f\sqrt\pi Z_j+P_j), \\
+C_{L,jf} &= \ell_f G_j Z_j+\frac{\ell_f r_j}{2}(\mu_f\sqrt\pi Z_j+P_j).
+\end{aligned}
 \label{eq:sentman-drag}
 \end{equation}
 
-\begin{proposition}[Finite Diffuse Grazing Limit and Specific-Acceleration Ratio Invariance]
+\begin{proposition}[Grazing Limit and Specific-Acceleration Ratio Invariance]
 \label{prop:grazing}
 Under Equations~\eqref{eq:reemission}--\eqref{eq:sentman-drag} for any $s_j > 0$:
 \begin{enumerate}
-\item[(a)] At exact grazing incidence ($\mu_f = 0$), normal Maxwellian thermal flux $\Gamma_j = n_j\sqrt{k_B T_\infty/(2\pi m_j)} > 0$ yields strictly positive diffuse shear drag:
+\item[(a)] At exact grazing ($\mu_f = 0$), normal Maxwellian flux $\Gamma_j = n_j\sqrt{k_B T_\infty/(2\pi m_j)} > 0$ yields strictly positive diffuse shear drag:
 \begin{equation}
 C_{D,jf}\big|_{\mu_f = 0} = \frac{1}{\sqrt{\pi}\,s_j} > 0.
 \label{eq:grazing}
 \end{equation}
-\item[(b)] For any positive specific drag acceleration series $a_{\mathrm{mol}}(t) = D_{\mathrm{mol}}(t)/m > 0$ ($\mathrm{m\,s^{-2}}$) compared against a scalar specific drag acceleration $a_{\mathrm{scalar}}(t; \gamma_{\mathrm{eff}}) = \tfrac12 \rho(t) \gamma_{\mathrm{eff}} V_{\mathrm{rel}}^2$ ($\mathrm{m\,s^{-2}}$) via $R(t) = a_{\mathrm{mol}}(t)/a_{\mathrm{scalar}}(t; \gamma_{\mathrm{eff}})$ and percentage offset $O(t) = 100(R(t)-1)$, rescaling $\gamma_{\mathrm{eff}} \mapsto c\,\gamma_{\mathrm{eff}}$ ($c>0$) maps $O(t) \mapsto (O(t)+100)/c - 100$ and scales $\max O - \min O$ by $1/c$, leaving $R(t)/\operatorname{median}(R)$ and $(\max R - \min R)/\operatorname{median}(R)$ identically invariant.
+\item[(b)] For any positive specific drag series $a_{\mathrm{mol}}(t) = D_{\mathrm{mol}}(t)/m > 0$ compared against $a_{\mathrm{scalar}}(t; \gamma_{\mathrm{eff}}) = \tfrac12 \rho(t) \gamma_{\mathrm{eff}} V_{\mathrm{rel}}^2$ via $R(t) = a_{\mathrm{mol}}/a_{\mathrm{scalar}}$ and $O(t) = 100(R(t)-1)$, rescaling $\gamma_{\mathrm{eff}} \mapsto c\,\gamma_{\mathrm{eff}}$ ($c>0$) leaves $R(t)/\operatorname{median}(R)$ and $(\max R - \min R)/\operatorname{median}(R)$ identically invariant.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Setting $\mu_f = 0$ in~\eqref{eq:sentman-drag} sets the second and third terms to zero and leaves $P_j/\sqrt{\pi} = (\sqrt{\pi}\,s_j)^{-1}$, proving~(a). In~(b), both $a_{\mathrm{mol}}$ and $a_{\mathrm{scalar}}$ have dimensions $\mathrm{m\,s^{-2}}$; $\gamma_{\mathrm{eff}} \mapsto c\gamma_{\mathrm{eff}}$ sends $R(t) \mapsto R(t)/c$, which cancels identically in $R(t)/\operatorname{median}(R)$.
+Setting $\mu_f = 0$ in~\eqref{eq:sentman-drag} leaves $P_j/\sqrt{\pi} = (\sqrt{\pi}\,s_j)^{-1}$, proving~(a). In~(b), $\gamma_{\mathrm{eff}} \mapsto c\gamma_{\mathrm{eff}}$ sends $R(t) \mapsto R(t)/c$, which cancels identically in $R(t)/\operatorname{median}(R)$.
 \end{proof}
 
-Suppressing~\eqref{eq:grazing} via a naive zero-cosine guard understates legacy edge-on $C_D A/m$ by $5.7\times$ ($0.0020$ vs $0.011572\unit{m^2\,kg^{-1}}$). Conversely, on windward facets with $\mu_f s_j \gg 1$ ($\mu_f s_j \approx 3.8$--$5.1$ at $30\degree$ for $\mathrm{O}$ and $\mathrm{N_2}$), $P_j$ is exponentially small and $Z_j \to 2$, giving $C_{D,jf} \approx 2\mu_f[1 + (2s_j^2)^{-1} + \tfrac{\sqrt{\pi}}{2}\mu_f r_j]$. Care is required with the high-$s_j$ limit of $r_j$ in Equation~\eqref{eq:reemission}: for any fixed incomplete accommodation $\alpha < 1$, $\lim_{s_j \to \infty} r_j = \sqrt{c(1-\alpha)} > 0$ ($\sqrt{0.001} = 0.03162$ at $\alpha = 0.998$), so $C_{D,jf} \to 2\mu_f[1 + \tfrac{\sqrt{\pi}}{2}\mu_f\sqrt{c(1-\alpha)}]$. Only at exact $\alpha = 1$, or in the restricted regime $c(1-\alpha) \ll \alpha(T_w/T_\infty)s_j^{-2}$, does $r_j$ decay as $\sqrt{\alpha T_w/T_\infty}\,s_j^{-1}$ (at $\alpha = 0.998$, $T_w/T_\infty = 300/924$ and $s_{\mathrm{N_2}} = 10.12$, $c(1-\alpha) = 0.001$ already accounts for $24\,\%$ of $r_j^2 = 0.00416$). Nevertheless, because both $(2s_j^2)^{-1}$ and $\alpha(T_w/T_\infty)s_j^{-2}$ are small at hypersonic $s_j$, $C_{D,jf}$ varies weakly across major species. Similarly, under along-track wind $\pm w$ ($\epsilon = |w|/V_{\mathrm{rel}}$), dynamic pressure scales as $(1 \mp \epsilon)^2 = 1 \mp 2\epsilon + \epsilon^2$, whose positive $+\epsilon^2$ term ($+0.018\,\%$ at $100\unit{m\,s^{-1}}$, $+0.285\,\%$ at $400\unit{m\,s^{-1}}$) makes headwind drag gains exceed tailwind reductions.
+Suppressing~\eqref{eq:grazing} via a naive zero-cosine guard understates legacy edge-on $C_D A/m$ by $5.7\times$ ($0.0020$ vs.\ $0.011572\unit{m^2\,kg^{-1}}$). For fixed $\alpha < 1$, $\lim_{s_j \to \infty} r_j = \sqrt{c(1-\alpha)} > 0$ ($0.03162$ at $\alpha = 0.998$), so $c(1-\alpha) = 0.001$ already supplies $24\,\%$ of $r_j^2$ for $\mathrm{N_2}$ ($s_{\mathrm{N_2}} = 10.12$). Under along-track winds $\pm w$ ($\epsilon = |w|/V_{\mathrm{rel}}$), dynamic pressure scales as $(1 \mp \epsilon)^2 = 1 \mp 2\epsilon + \epsilon^2$, causing headwind drag gains to exceed tailwind reductions.
 
-\subsection{Explicit Walker--Mehta--Koller CLL equations, species constants and Langmuir branch}
+\subsection{Explicit Walker--Mehta--Koller CLL equations and Langmuir branch}
 \label{sec:cll}
 
-To make the CLL sensitivity branch self-contained and auditable, we state the exact modified Walker--Mehta--Koller DSMC-fitted equations implemented in \texttt{aerodynamics/kernels.py}. For species $j \in \{\mathrm{He, O, N_2, O_2, H, N}\}$ ($99.89745\,\%$ of mixture mass at peak state; $\mathrm{Ar}$, $\mathrm{NO}$ and anomalous $\mathrm{O}$ lack published constants and are explicitly excluded rather than invented), define $E_j = e^{-(\mu_f s_j)^2}$, $Z_j = 1 + \operatorname{erf}(\mu_f s_j)$, and
+For the six species with published constants $j \in \{\mathrm{He, O, N_2, O_2, H, N}\}$ ($99.89745\,\%$ of peak-state mass; $\mathrm{Ar}$, $\mathrm{NO}$, and anomalous $\mathrm{O}$ are excluded rather than invented), define $E_j = e^{-(\mu_f s_j)^2}$, $Z_j = 1 + \operatorname{erf}(\mu_f s_j)$, and
 \begin{equation}
-G_{1,j} = \frac{1}{\sqrt{\pi}}\left[\mu_f s_j E_j + \frac{\sqrt{\pi}}{2}\bigl(1 + 2\mu_f^2 s_j^2\bigr)Z_j\right],\qquad
-G_{2,j} = \frac{1}{\sqrt{\pi}}\bigl[E_j + \sqrt{\pi}\,\mu_f s_j Z_j\bigr].
+\begin{aligned}
+G_{1,j} &= \frac{1}{\sqrt{\pi}}\!\left[\mu_f s_j E_j + \frac{\sqrt{\pi}}{2}\bigl(1 + 2\mu_f^2 s_j^2\bigr)Z_j\right], \\
+G_{2,j} &= \frac{1}{\sqrt{\pi}}\bigl[E_j + \sqrt{\pi}\,\mu_f s_j Z_j\bigr].
+\end{aligned}
 \label{eq:cll-g}
 \end{equation}
-For $\alpha_N \in [0, 1)$, normal pressure coefficient $C_{p,j}$ uses the species-fitted constants $(\beta_j, \gamma_j, \delta_j, \zeta_j)$ listed in full in Table~\ref{tab:cll-constants} (with interval boundaries for $\mathrm{He}$ and $\mathrm{H}$ assigned right-continuously to $[\alpha_{\min}, \alpha_{\max})$), switching at exact $\alpha_N = 1$ to the Schaaf--Chambr\'e $\sigma_N = 1$ pressure form, while tangential shear $C_{\tau,j}$ applies across all $\alpha_N \in [0, 1]$:
+For $\alpha_N \in [0, 1)$, normal pressure $C_{p,j}$ uses species-fitted constants $(\beta_j, \gamma_j, \delta_j, \zeta_j)$ (tabulated in full in Supplementary Material~Table~S1), switching at $\alpha_N = 1$ to Schaaf--Chambr\'e ($\sigma_N = 1$):
 \begin{align}
-C_{p,j} &= \begin{cases}
-\dfrac{1}{s_j^2}\left[\bigl(1 + \sqrt{1-\alpha_N}\bigr)G_{1,j}
-  + \dfrac{\sqrt{\pi}\,\zeta_j}{2s_j}\,e^{-\beta_j(1-\alpha_N)^{\gamma_j}}
-    \left(\dfrac{T_w}{T_\infty}\right)^{\!\delta_j + 1/2} G_{2,j}\right], & 0 \le \alpha_N < 1,\\[10pt]
-\dfrac{1}{s_j^2}\left[\left(\dfrac{\mu_f s_j}{\sqrt{\pi}} + \dfrac{1}{2}\sqrt{\dfrac{T_w}{T_\infty}}\right)E_j
-  + \left(\mu_f^2 s_j^2 + \dfrac{1}{2} + \dfrac{\sqrt{\pi}}{2}\sqrt{\dfrac{T_w}{T_\infty}}\,\mu_f s_j\right)Z_j\right], & \alpha_N = 1,
-\end{cases}\label{eq:cll-cp}\\
+C_{p,j} &= \frac{1}{s_j^2}\Bigl[\bigl(1 + \sqrt{1-\alpha_N}\bigr)G_{1,j} \nonumber\\
+&\quad + \frac{\sqrt{\pi}\,\zeta_j}{2s_j}e^{-\beta_j(1-\alpha_N)^{\gamma_j}}\!\left(\frac{T_w}{T_\infty}\right)^{\!\delta_j+\frac{1}{2}}\!G_{2,j}\Bigr], \label{eq:cll-cp}\\
+C_{p,j}\big|_{\alpha_N=1} &= \frac{1}{s_j^2}\Bigl[\Bigl(\frac{\mu_f s_j}{\sqrt{\pi}} + \frac{1}{2}\sqrt{\frac{T_w}{T_\infty}}\Bigr)E_j \nonumber\\
+&\quad + \Bigl(\mu_f^2 s_j^2 + \frac{1}{2} + \frac{\sqrt{\pi}}{2}\sqrt{\frac{T_w}{T_\infty}}\mu_f s_j\Bigr)Z_j\Bigr], \label{eq:cll-cp1}\\
 C_{\tau,j} &= \frac{\sigma_T\,\ell_f\,G_{2,j}}{s_j},\qquad
-C_{D,jf}^{\mathrm{CLL}} = \mu_f C_{p,j} + \ell_f C_{\tau,j},\qquad
-C_{L,jf}^{\mathrm{CLL}} = \ell_f C_{p,j} - \mu_f C_{\tau,j}.\label{eq:cll-cdcl}
+C_{D,jf}^{\mathrm{CLL}} = \mu_f C_{p,j} + \ell_f C_{\tau,j}, \nonumber\\
+C_{L,jf}^{\mathrm{CLL}} &= \ell_f C_{p,j} - \mu_f C_{\tau,j}.\label{eq:cll-cdcl}
 \end{align}
-Whereas the exact Schaaf--Chambr\'e pressure law recovers exact specular reflection ($C_{p,j} = 2G_{1,j}/s_j^2$, $C_{\tau,j} = 0$) at $(\sigma_N, \sigma_T) = (0, 0)$, the empirical DSMC-fitted expression~\eqref{eq:cll-cp} carries no special-case switch at $\alpha_N = 0$: evaluating~\eqref{eq:cll-cp} at $(\alpha_N, \sigma_T) = (0, 0)$ yields $C_{\tau,j} = 0$ but retains a strictly positive fitted residual $\Delta C_{p,j} = \frac{\sqrt{\pi}\,\zeta_j}{2s_j^3}e^{-\beta_j}(T_w/T_\infty)^{\delta_j+1/2}G_{2,j} > 0$. At the diagnostic state ($\mu_f = 0.5$, $T_w = 300\unit{K}$, $T_\infty = 923.98\unit{K}$), that residual exceeds exact specular $C_{p,j}$ by $+0.0100\,\%$ for $\mathrm{O_2}$, $+0.0134\,\%$ for $\mathrm{N_2}$, $+0.0274\,\%$ for $\mathrm{He}$, $+0.0353\,\%$ for $\mathrm{N}$, $+0.0434\,\%$ for $\mathrm{O}$ and $+0.298\,\%$ for $\mathrm{H}$, confirming that Equation~\eqref{eq:cll-cp} is an empirical DSMC fit rather than an exact endpoint recovery. Over the nine-point sensitivity grid $\alpha_N \in \{0.85, 0.95, 1.00\} \times \sigma_T \in \{0.50, 0.75, 1.00\}$, this branch evaluates a deterministic joint substitution of empirical DSMC-fitted law, surface parameters and $99.89745\,\%$ species subset, never a validated probability distribution.
+Because~\eqref{eq:cll-cp} is an empirical DSMC fit with no switch at $\alpha_N = 0$, evaluating $(\alpha_N, \sigma_T) = (0, 0)$ ($\mu_f = 0.5$) leaves $+0.0100\,\%$ ($\mathrm{O_2}$) to $+0.298\,\%$ ($\mathrm{H}$) positive residual above exact specular reflection (full per-species residuals in Supplementary Material~Section~S1). Over the nine-point grid $\alpha_N \in \{0.85, 0.95, 1.00\} \times \sigma_T \in \{0.50, 0.75, 1.00\}$, this branch tests a deterministic substitution rather than a probability distribution.
 
-\begin{table}[htbp]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{4.5pt}
-\caption{Complete species-fitted constants $(\beta_j, \gamma_j, \delta_j, \zeta_j)$ of the modified Walker--Mehta--Koller CLL approximation coded in \texttt{cll\_constants.py} for Equations~\eqref{eq:cll-g}--\eqref{eq:cll-cdcl} ($\alpha_N \in [0, 1)$; $\alpha_N = 1$ switches to Schaaf--Chambr\'e).}
-\label{tab:cll-constants}
-\begin{tabular}{llrrrr}
-\toprule
-species & $\alpha_N$ interval & $\beta_j$ & $\gamma_j$ & $\delta_j$ & $\zeta_j$ \\
-\midrule
-$\mathrm{O_2}$ & $[0.00, 1.00)$ & $6.300$ & $0.260$ & $0.420$ & $20.500$ \\
-$\mathrm{N_2}$ & $[0.00, 1.00)$ & $6.600$ & $0.220$ & $0.480$ & $35.000$ \\
-$\mathrm{O}$ & $[0.00, 1.00)$ & $5.850$ & $0.200$ & $0.480$ & $31.000$ \\
-$\mathrm{N}$ & $[0.00, 1.00)$ & $4.900$ & $0.320$ & $0.420$ & $8.000$ \\
-$\mathrm{He}$ & $[0.95, 1.00)$ / $[0.90, 0.95)$ & $6.200$ / $3.800$ & $0.380$ / $0.520$ & $3.300$ / $3.400$ & $0.740$ / $1.120$ \\
-$\mathrm{He}$ & $[0.50, 0.90)$ / $[0.00, 0.50)$ & $3.450$ / $0.080$ & $0.520$ / $0.520$ & $2.400$ / $4.200$ & $0.930$ / $1.100$ \\
-$\mathrm{H}$ & $[0.95, 1.00)$ / $[0.90, 0.95)$ & $3.900$ / $3.500$ & $0.195$ / $0.420$ & $1.400$ / $2.000$ & $0.300$ / $0.720$ \\
-$\mathrm{H}$ & $[0.50, 0.90)$ / $[0.00, 0.50)$ & $3.450$ / $0.095$ & $0.520$ / $0.465$ & $2.400$ / $2.900$ & $0.930$ / $0.920$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-In the $2^3$ factorial branch alone, $\alpha = L/(1+L)$ with $L = K' n_{\mathrm{O}} T_\infty$ ($K' = 7.5\times10^{-17}\unit{m^3\,K^{-1}}$) at $T_\infty = 924\unit{K}$ (substituting beam kinetic temperature $47\,837\unit{K}$, $51.8\times$ ambient, would shift $\alpha$ by $4.6\times10^{-3}$; exospheric $984\unit{K}$ shifts $\alpha$ from $0.99535$ to $0.99563$, $2.8\times10^{-4}$). Because $L \approx 214 \gg 1$ at $210\unit{km}$, $\partial\alpha/\partial\ln n_{\mathrm{O}} = \alpha(1-\alpha) \approx 4.63\times10^{-3}$ compresses storm oxygen changes into $\Delta\alpha = 4.73\times10^{-6}$, explaining why the factorial accommodation effect $A$ ($-9.0473\times10^{-7}\unit{N}$) is two orders of magnitude smaller ($|C/A| = 95.46$) than the composition effect $C$ ($-8.6366\times10^{-5}\unit{N}$).
+In the $2^3$ factorial design alone, $\alpha = L/(1+L)$ with $L = K' n_{\mathrm{O}} T_\infty \approx 214 \gg 1$ at $210\unit{km}$ ($T_\infty = 924\unit{K}$). Saturation gives $\partial\alpha/\partial\ln n_{\mathrm{O}} = \alpha(1-\alpha) \approx 4.63\times10^{-3}$, compressing storm oxygen shifts into $\Delta\alpha = 4.73\times10^{-6}$ so accommodation effect $A$ is two orders of magnitude smaller than composition $C$ ($|C/A| = 95.46$).
 
 \subsection{Signed $2^3$ Yates factorial decomposition}
 \label{sec:factorial}
 
-Across eight corners $(x_D, x_C, x_A) \in \{-1,+1\}^3$ of total density $D$, composition $C$ and Langmuir accommodation $A$ at fixed $T_\infty = 924\unit{K}$ and $V_{\mathrm{rel}} = 7495.2\unit{m\,s^{-1}}$, Yates effects $\mathrm{effect}(X) = \tfrac14\sum_{\text{corners}} x_X F$ satisfy:
+Across eight corners $(x_D, x_C, x_A) \in \{-1,+1\}^3$ of density $D$, composition $C$, and Langmuir accommodation $A$ at fixed $T_\infty = 924\unit{K}$ and $V_{\mathrm{rel}} = 7495.2\unit{m\,s^{-1}}$, Yates effects $\mathrm{effect}(X) = \tfrac14\sum_{\text{corners}} x_X F$ satisfy:
 
-\begin{proposition}[Exact Corner-Difference Identity and Density-Ratio Recovery]
+\begin{proposition}[Corner-Difference Identity and Density-Ratio Recovery]
 \label{prop:yates}
-Under Yates coding across $(x_D, x_C, x_A) \in \{-1, +1\}^3$: (a) $\Delta F \equiv F(+,+,+) - F(-,-,-) = D + C + A + DCA$; and (b) when $F = \bar{\rho}(1 + q x_D)g(x_C, x_A)$ with $q = \delta\rho/\bar{\rho}$ and nonzero $C, A$, $\operatorname{effect}(DC)/\operatorname{effect}(C) = \operatorname{effect}(DA)/\operatorname{effect}(A) = q$ and $\rho_{\mathrm{storm}}/\rho_{\mathrm{quiet}} = (1+q)/(1-q) = 1.1392$.
+Under Yates coding on $\{-1, +1\}^3$: (a) $\Delta F \equiv F(+,+,+) - F(-,-,-) = D + C + A + DCA$; and (b) when $F = \bar{\rho}(1 + q x_D)g(x_C, x_A)$ with $q = \delta\rho/\bar{\rho}$ and nonzero $C, A$, $\operatorname{effect}(DC)/\operatorname{effect}(C) = \operatorname{effect}(DA)/\operatorname{effect}(A) = q$ and $\rho_{\mathrm{storm}}/\rho_{\mathrm{quiet}} = (1+q)/(1-q) = 1.1392$.
 \end{proposition}
 
 \begin{proof}
-Subtracting $\prod_{k}(1-x_k)$ from $\prod_{k}(1+x_k)$ cancels $1$ and two-way products, leaving $8\Delta F = 8(D+C+A+DCA)$; factoring $\bar{\rho}(1+q x_D)$ out of $\mathrm{effect}(DC)$ gives $q\,\mathrm{effect}(C)$.
+Subtracting $\prod_k(1-x_k)$ from $\prod_k(1+x_k)$ cancels $1$ and two-way terms, leaving $8\Delta F = 8(D+C+A+DCA)$; factoring $\bar{\rho}(1+qx_D)$ from $\mathrm{effect}(DC)$ gives $q\,\mathrm{effect}(C)$.
 \end{proof}
 
-\subsection{Exact spatial-overlap and kinetic velocity-space cavity shadowing}
+\subsection{Exact kinetic velocity-space cavity shadowing}
 \label{sec:kinetic-cavity}
 
-To resolve both the $+14.45\,\%$ exact-grazing centroid discontinuity and the $-12.26\,\%$ $32\degree$--$33\degree$ step rigorously from kinetic theory, consider the non-convex cavity formed by the bus top $\mathcal{B} = [-L_x/2, L_x/2]\times[-W_b/2, W_b/2]\times\{z_{\mathrm{bus}}\}$ (outward normal $+\hat{\mathbf{z}}$, area $A_b = L_x W_b = 3.92\unit{m^2}$) and the solar-array underside $\mathcal{A} = [-L_x/2, L_x/2]\times[-W_a/2, W_a/2]\times\{z_{\mathrm{arr}}\}$ (outward normal $-\hat{\mathbf{z}}$, area $A_a = L_x W_a = 22.40\unit{m^2}$) separated by $\Delta z = z_{\mathrm{arr}} - z_{\mathrm{bus}} = 0.9\unit{m}$ ($W_a > W_b$). In the body frame at pitch $\theta$, the shifted-Maxwellian velocity distribution for species $j$ ($\beta_j = s_j/V_{\mathrm{rel}}$) in dimensionless molecular velocity $\tilde{\mathbf{c}} = \beta_j\mathbf{c} = -s_j(\cos\theta, 0, \sin\theta) + \mathbf{w}$ is $\pi^{-3/2}e^{-|\mathbf{w}|^2}$.
+Consider the parallel cavity formed by bus top $\mathcal{B} = [-L_x/2, L_x/2]\times[-W_b/2, W_b/2]\times\{z_{\mathrm{bus}}\}$ ($+\hat{\mathbf{z}}$, area $A_b = 3.92\unit{m^2}$) and array underside $\mathcal{A} = [-L_x/2, L_x/2]\times[-W_a/2, W_a/2]\times\{z_{\mathrm{arr}}\}$ ($-\hat{\mathbf{z}}$, $A_a = 22.40\unit{m^2}$) separated by $\Delta z = 0.9\unit{m}$ ($W_a > W_b$). In dimensionless velocity $\tilde{\mathbf{c}} = \beta_j\mathbf{c} = -s_j(\cos\theta, 0, \sin\theta) + \mathbf{w}$ ($\beta_j = s_j/V_{\mathrm{rel}}$), the shifted Maxwellian is $\pi^{-3/2}e^{-|\mathbf{w}|^2}$.
 
-\begin{proposition}[Exact Spatial-Overlap and Kinetic Velocity-Space Cavity Shadowing]
+\begin{proposition}[Exact Spatial-Overlap and Kinetic Cavity Shadowing]
 \label{prop:cavity}
-Under single-impact free-streaming shifted-Maxwellian flow across the parallel rectangular cavity $(\mathcal{B}, \mathcal{A})$ with separation $\Delta z > 0$:
+Under single-impact free-streaming shifted-Maxwellian flow across $(\mathcal{B}, \mathcal{A})$ with $\Delta z > 0$:
 \begin{enumerate}
-\item[(a)] A molecule with inward normal speed $\tilde{c}_n = -\tilde{c}_z = u_n > 0$ striking $(x, y, z_{\mathrm{bus}}) \in \mathcal{B}$ traced backward through $(x - \xi, y - \eta, z_{\mathrm{arr}})$ ($\xi = \Delta z\,\tilde{c}_x/u_n$, $\eta = \Delta z\,\tilde{c}_y/u_n$) is unobstructed by $\mathcal{A}$ over an exact area-averaged illumination fraction
+\item[(a)] A molecule with inward normal speed $u_n = -\tilde{c}_z > 0$ striking $\mathcal{B}$ traced back by $(\xi, \eta) = (\Delta z\,\tilde{c}_x/u_n, \Delta z\,\tilde{c}_y/u_n)$ is unobstructed by $\mathcal{A}$ over exact area-averaged illumination
 \begin{align}
 \Psi_{\mathcal{B}}(\xi, \eta) &= 1 - \phi_x(\xi)\,\phi_y(\eta), \label{eq:psi-bus}\\
-\phi_x(\xi) &= \max\!\left(0,\,1 - \frac{|\xi|}{L_x}\right),\qquad
-\phi_y(\eta) = \operatorname{clip}\!\left(\frac{\frac{1}{2}(W_a + W_b) - |\eta|}{W_b},\,0,\,1\right),\nonumber
+\phi_x(\xi) &= \max\!\left(0,\,1 - \frac{|\xi|}{L_x}\right), \nonumber\\
+\phi_y(\eta) &= \operatorname{clip}\!\left(\frac{\frac{1}{2}(W_a + W_b) - |\eta|}{W_b},\,0,\,1\right),\nonumber
 \end{align}
-and by geometric reciprocity a molecule with $\tilde{c}_z = +u_n > 0$ striking $\mathcal{A}$ has exact area-averaged illumination $\Psi_{\mathcal{A}}(\xi, \eta) = 1 - (W_b/W_a)\,\phi_x(\xi)\,\phi_y(\eta)$.
-\item[(b)] Integrating incoming momentum and number fluxes weighted by $\Psi_{\mathcal{B}}$ and $\Psi_{\mathcal{A}}$ over the incoming molecular velocity half-spaces ($\tilde{c}_z < 0$ on $\mathcal{B}$, $\tilde{c}_z > 0$ on $\mathcal{A}$) defines parallel-cavity kinetic coefficients $(C_{D,\mathcal{B}}^{\mathrm{kin}}(\theta), C_{D,\mathcal{A}}^{\mathrm{kin}}(\theta))$ (\texttt{V3-pair}, leaving non-cavity exterior facets unoccluded). For any finite $T_\infty > 0$, fixed $s_j > 0$ and $\Delta z > 0$, these coefficients are $C^\infty$-smooth in pitch $\theta \in [-\pi, \pi]$ (including $\theta = 0$ and $\theta = \arctan(2\Delta z/L_x)$), yield exact zero net lift on the proxy at $\theta = 0$, and converge pointwise as $s_j \to \infty$ ($\theta \in (0, \pi/2]$) to continuous collimated area weighting (\texttt{V2}): $\Psi_{\mathcal{B}} \to 1 - \max(0, 1 - \frac{\Delta z\cot\theta}{L_x}) = \min(1, \frac{\Delta z\cot\theta}{L_x})$.
+and by reciprocity a molecule striking $\mathcal{A}$ ($\tilde{c}_z = +u_n$) has illumination $\Psi_{\mathcal{A}} = 1 - (W_b/W_a)\,\phi_x(\xi)\,\phi_y(\eta)$.
+\item[(b)] Integrating incoming momentum and number fluxes weighted by $\Psi_{\mathcal{B}}$ and $\Psi_{\mathcal{A}}$ over the incoming half-spaces defines parallel-cavity kinetic coefficients (\texttt{V3-pair}). For any finite $T_\infty > 0$, $s_j > 0$, and $\Delta z > 0$, they are $C^\infty$-smooth in $\theta \in [-\pi, \pi]$, yield exact zero net lift at $\theta = 0$, and converge pointwise as $s_j \to \infty$ ($\theta \in (0, \pi/2]$) to collimated area weighting (\texttt{V2}): $\Psi_{\mathcal{B}} \to \min(1, \Delta z\cot\theta/L_x)$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-For fixed shift $(\xi, \eta)$, the occluded subset of $[-L_x/2, L_x/2]$ having $x - \xi \in [-L_x/2, L_x/2]$ has length $\max(0, L_x - |\xi|) = L_x\phi_x(\xi)$, and the subset of $[-W_b/2, W_b/2]$ having $y - \eta \in [-W_a/2, W_a/2]$ has length $\operatorname{clip}(\tfrac12(W_a+W_b) - |\eta|, 0, W_b) = W_b\phi_y(\eta)$ since $W_a \ge W_b$; dividing occluded area $L_x W_b \phi_x\phi_y$ by $A_b = L_x W_b$ and $A_a = L_x W_a$ gives~(a). For~(b), rather than differentiating the piecewise mask $\Psi$ in thermal-fluctuation coordinates $\mathbf{w}$, work directly in fixed body-frame molecular velocity coordinates $\tilde{\mathbf{c}} = (\tilde{c}_x, \tilde{c}_y, \tilde{c}_z)$ on the fixed incoming half-spaces $\tilde{c}_z < 0$ ($\mathcal{B}$) and $\tilde{c}_z > 0$ ($\mathcal{A}$), with $u_n = |\tilde{c}_z| > 0$. In these fixed coordinates, the measurable geometric factor $\Psi(\Delta z\,\tilde{c}_x/u_n, \Delta z\,\tilde{c}_y/u_n) \in [0, 1]$ and polynomial moment factors ($u_n, u_n^2, u_n\tilde{c}_x$) are completely independent of $\theta$, while all $\theta$-dependence enters strictly through the entire Gaussian kernel $\pi^{-3/2}\exp\bigl(-|\tilde{\mathbf{c}} + s_j\hat{\mathbf{u}}(\theta)|^2\bigr)$ (and smooth projection factors $\cos\theta, \sin\theta$). Because $|\tilde{\mathbf{c}} + s_j\hat{\mathbf{u}}(\theta)|^2 \ge \tfrac12|\tilde{\mathbf{c}}|^2 - s_j^2$ uniformly for all $\theta \in [-\pi, \pi]$, every $\theta$-derivative of order $k$ of the integrand is bounded uniformly in $\theta$ by $C_k(1 + |\tilde{\mathbf{c}}|)^{k+2}e^{-|\tilde{\mathbf{c}}|^2/2} \in L^1(\mathbb{R}^3)$; dominated convergence therefore permits differentiation under the integral sign to all orders, proving $C^\infty$ smoothness in $\theta$. At $\theta = 0$ ($\sin\theta = 0$), the Gaussian weight $\pi^{-3/2}e^{-(\tilde{c}_x+s_j)^2-\tilde{c}_y^2-\tilde{c}_z^2}$ is even in $\tilde{c}_z$, while $A_b(1-\Psi_{\mathcal{B}}) = L_x W_b \phi_x\phi_y = A_a(1-\Psi_{\mathcal{A}})$ and the exterior $+\hat{\mathbf{z}}$ array top and $-\hat{\mathbf{z}}$ bus bottom cancel the unblocked area difference $A_a - A_b$; hence all $\pm\hat{\mathbf{z}}$ normal forces sum identically to zero and net lift vanishes. Finally, as $s_j \to \infty$ for $\sin\theta > 0$, the Gaussian concentrates around $\tilde{\mathbf{c}}/s_j \to (-\cos\theta, 0, -\sin\theta)$, sending $(\xi, \eta) \to (-\Delta z\cot\theta, 0)$, where $\phi_y(0) = 1$ and $1 - \phi_x(-\Delta z\cot\theta) = \min(1, \Delta z\cot\theta/L_x)$.
+For fixed $(\xi, \eta)$, the occluded subsets of $[-L_x/2, L_x/2]$ and $[-W_b/2, W_b/2]$ have lengths $L_x\phi_x(\xi)$ and $W_b\phi_y(\eta)$ ($W_a \ge W_b$); dividing $L_x W_b \phi_x\phi_y$ by $A_b$ and $A_a$ yields~(a). For~(b), working in fixed body-frame coordinates $\tilde{\mathbf{c}}$ on the fixed incoming half-spaces makes $\Psi(\Delta z\,\tilde{c}_x/u_n, \Delta z\,\tilde{c}_y/u_n) \in [0, 1]$ and polynomial moments independent of $\theta$, while all $\theta$-dependence enters via the entire Gaussian $\pi^{-3/2}\exp(-|\tilde{\mathbf{c}} + s_j\hat{\mathbf{u}}(\theta)|^2)$. Since $|\tilde{\mathbf{c}} + s_j\hat{\mathbf{u}}(\theta)|^2 \ge \tfrac12|\tilde{\mathbf{c}}|^2 - s_j^2$, every $\theta$-derivative is dominated uniformly by $C_k(1+|\tilde{\mathbf{c}}|)^{k+2}e^{-|\tilde{\mathbf{c}}|^2/2} \in L^1(\mathbb{R}^3)$, proving $C^\infty$ smoothness by dominated convergence. At $\theta = 0$, the Gaussian is even in $\tilde{c}_z$ while $A_b(1-\Psi_{\mathcal{B}}) = A_a(1-\Psi_{\mathcal{A}})$ and exterior $\pm\hat{\mathbf{z}}$ faces cancel $A_a - A_b$, so net lift vanishes identically. As $s_j \to \infty$ for $\sin\theta > 0$, the Gaussian concentrates at $\tilde{\mathbf{c}}/s_j \to (-\cos\theta, 0, -\sin\theta)$, sending $(\xi, \eta) \to (-\Delta z\cot\theta, 0)$ and $\Psi_{\mathcal{B}} \to \min(1, \Delta z\cot\theta/L_x)$.
 \end{proof}
 
 \section{Results, Validation and Boundary Analysis}
 \label{sec:results}
 
-\subsection{Species budget, 145-hour OAT ratio decomposition and Yates factorial}
+\subsection{Species budget, 145-hour OAT decomposition and Yates factorial}
 \label{sec:res-gsi}
 
-Table~\ref{tab:species} reports the retained legacy-\texttt{V1} per-species drag budget at $30\degree$ pitch at 2022-02-04 14:00~UTC. Molecular nitrogen ($\mathrm{N_2}$, $52.066\,\%$) and atomic oxygen ($\mathrm{O}$, $42.553\,\%$) supply $94.619\,\%$ of total drag $D$. Because all six dominant mass-bearing constituents ($\mathrm{N_2, O, O_2, N, Ar, NO}$, comprising $99.956\,\%$ of mixture mass) satisfy $s_j \ge 7.15$, drag shares closely track mass shares, whereas light trace species $\mathrm{He}$ ($s_{\mathrm{He}} = 3.82$, mass share $4.39\times10^{-4}$) and $\mathrm{H}$ ($s_{\mathrm{H}} = 1.91$, mass share $9.83\times10^{-7}$, drag share $1.24\times10^{-6}$) carry elevated thermal-pressure coefficients at negligible abundance.
+Table~\ref{tab:species} gives the per-species drag partition at $30\degree$ pitch at 2022-02-04 14:00~UTC (legacy \texttt{V1}). $\mathrm{N_2}$ ($52.066\,\%$) and $\mathrm{O}$ ($42.553\,\%$) supply $94.619\,\%$ of total drag. All six major mass-bearing constituents ($99.956\,\%$ mass) have $s_j \ge 7.15$, so drag shares track mass shares closely, while trace $\mathrm{He}$ and $\mathrm{H}$ have higher thermal-pressure coefficients at negligible abundance.
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
-\small
-\caption{Species-resolved drag partition at 2022-02-04 14:00~UTC under legacy centroid visibility (\texttt{V1}, Sentman kernel, $\alpha=0.998$, $T_w=300\unit{K}$, $30\degree$ pitch, $210\unit{km}$; trace anomalous $\mathrm{O}$ at $0.033\unit{m^{-3}}$ included in unit sum).}
+\footnotesize
+\caption{Species-resolved drag partition at 2022-02-04 14:00~UTC under this study's legacy centroid visibility (\texttt{V1}, Sentman kernel, $\alpha=0.998$, $T_w=300\unit{K}$, $30\degree$ pitch, $210\unit{km}$; trace anomalous $\mathrm{O}$ at $0.033\unit{m^{-3}}$ included in unit sum).}
 \label{tab:species}
 \begin{tabular}{lrrrr}
 \toprule
@@ -272,14 +265,15 @@ NO & $1.799 \times 10^{12}$ & $4.61 \times 10^{-4}$ & $4.59 \times 10^{-4}$ & $1
 H & $1.150 \times 10^{11}$ & $9.83 \times 10^{-7}$ & $1.24 \times 10^{-6}$ & $1.91$ \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-Across the 145 hourly fixed-point samples ($T_\infty$ spanning $780.7$ to $932.9\unit{K}$ at fixed $V_{\mathrm{rel}} = 7495.2\unit{m\,s^{-1}}$), species-resolved specific drag exceeds the external Capella scalar benchmark ($\gamma_{\mathrm{eff}} = 0.085\unit{m^2\,kg^{-1}}$; Shambaugh, 2024) by $10.16\,\%$ to $10.31\,\%$ (median $10.26\,\%$, span $0.155$ percentage points), giving a scale-invariant normalized ratio width $(\max R - \min R)/\operatorname{median}(R) = 0.140\,\%$ ($0.1404\,\%$; Proposition~\ref{prop:grazing}b). Crucially, one-at-a-time decomposition of that 145-hour series proves that $0.140\,\%$ is a \emph{joint} temperature-and-composition result rather than a pure composition band: holding composition fixed at its 14:00~UTC peak-state mass fractions while varying $T_\infty(t)$ spans $0.102\,\%$ ($0.1022\,\%$), whereas holding $T_\infty = 924\unit{K}$ fixed while varying hourly composition spans $0.190\,\%$ ($0.1897\,\%$), demonstrating partial mutual compensation when storm heating raises $T_\infty$ (lowering $s_j$) while upwelling increases heavier $\mathrm{N_2}$ (raising mean $s_j$).
+Across 145 hourly samples ($T_\infty$ spanning $780.7$--$932.9\unit{K}$), species-resolved specific drag exceeds the external Capella anchor ($\gamma_{\mathrm{eff}} = 0.085\unit{m^2\,kg^{-1}}$) by $10.16\,\%$--$10.31\,\%$, giving a scale-invariant ratio width $(\max R - \min R)/\operatorname{median}(R) = 0.140\,\%$ (Proposition~\ref{prop:grazing}b). One-at-a-time decomposition proves that stability is a \emph{joint} compensation: varying $T_\infty(t)$ at fixed peak composition spans $0.102\,\%$, while varying hourly composition at fixed $924\unit{K}$ spans $0.190\,\%$, partially cancelling as storm heating lowers $s_j$ while $\mathrm{N_2}$ upwelling raises mean $s_j$.
 
-Table~\ref{tab:factorial} and Figure~\ref{fig:factorial} isolate those axes cleanly at fixed $T_\infty = 924\unit{K}$ and $V_{\mathrm{rel}} = 7495.2\unit{m\,s^{-1}}$ via the signed $2^3$ Yates decomposition ($\Delta F = +1.8554\times10^{-2}\unit{N}$). Total density contributes $+100.4704\,\%$ of the quiet-to-storm drag increment $\Delta F$, opposed by composition at $-0.4655\,\%$ of $\Delta F$ ($-0.0645\,\%$ relative to the quiet-reference force $F(-,-,-) = 0.133911\unit{N}$) because storm upwelling increases the mass share of heavier $\mathrm{N_2}$ ($s_{\mathrm{N_2}} = 10.12$) at the expense of lighter $\mathrm{O}$ ($s_{\mathrm{O}} = 7.65$), lowering thermal-pressure and wall-recoil drag per unit mass density. Saturated Langmuir accommodation contributes $-4.88\times10^{-3}\,\%$, closing $D+C+A+DCA=\Delta F$ to $0.00$ and recovering $q = DC/C = 0.065093 \implies \rho_{\mathrm{storm}}/\rho_{\mathrm{quiet}} = 1.1392$ ($13.92\,\%$ enhancement at 14:00~UTC).
+Table~\ref{tab:factorial} and Figure~\ref{fig:factorial} isolate those effects at fixed $924\unit{K}$ via Yates $2^3$ decomposition ($\Delta F = +1.8554\times10^{-2}\unit{N}$). Density supplies $+100.4704\,\%$ of $\Delta F$, slightly opposed by $\mathrm{N_2}$ enrichment ($-0.4655\,\%$ of $\Delta F$, or $-0.0645\,\%$ of quiet force $F(-,-,-) = 0.133911\unit{N}$), while saturated Langmuir accommodation contributes $-4.88\times10^{-3}\,\%$, closing $\Delta F$ to $0.00$ and recovering $\rho_{\mathrm{storm}}/\rho_{\mathrm{quiet}} = 1.1392$.
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
+\footnotesize
 \caption{Signed Yates $2^3$ decomposition at 2022-02-04 14:00~UTC under legacy centroid visibility (\texttt{V1}, $30\degree$ pitch) with $T_\infty=924\unit{K}$ and $V_{\mathrm{rel}}=7495.2\unit{m\,s^{-1}}$ held fixed.}
 \label{tab:factorial}
 \begin{tabular}{llrr}
@@ -287,7 +281,7 @@ Table~\ref{tab:factorial} and Figure~\ref{fig:factorial} isolate those axes clea
 term & factor & effect (N) & share of $\Delta F$ \\
 \midrule
 $D$ & total density & $+1.8641 \times 10^{-2}$ & $+100.4704\,\%$ \\
-$C$ & composition ($\mathrm{N_2}$ enrichment vs $\mathrm{O}$) & $-8.6366 \times 10^{-5}$ & $-0.4655\,\%$ \\
+$C$ & composition ($\mathrm{N_2}$ enrichment vs O) & $-8.6366 \times 10^{-5}$ & $-0.4655\,\%$ \\
 $A$ & Langmuir accommodation & $-9.0473 \times 10^{-7}$ & $-4.88 \times 10^{-3}\,\%$ \\
 $DC$ & density $\times$ composition & $-5.6218 \times 10^{-6}$ & $-0.0303\,\%$ \\
 $DA$ & density $\times$ accommodation & $-5.8891 \times 10^{-8}$ & $-3.17 \times 10^{-4}\,\%$ \\
@@ -297,11 +291,11 @@ $DCA$ & three-way & $-3.3066 \times 10^{-10}$ & $-1.78 \times 10^{-6}\,\%$ \\
 $\Delta F$ & opposite-corner difference $F(+,+,+)-F(-,-,-)$ & $+1.8554 \times 10^{-2}$ & $100\,\%$ \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-\begin{figure}[htbp]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.70\linewidth]{figures/factorial_decomposition.pdf}
+\includegraphics[width=\linewidth]{figures/factorial_decomposition.pdf}
 \caption{Absolute magnitude of each signed Yates term as a percentage share of $\Delta F$ under legacy \texttt{V1} visibility (logarithmic axis; Table~\ref{tab:factorial}). Grey bars denote negative terms opposing $D$.}
 \label{fig:factorial}
 \end{figure}
@@ -309,36 +303,41 @@ $\Delta F$ & opposite-corner difference $F(+,+,+)-F(-,-,-)$ & $+1.8554 \times 10
 \subsection{Local physical-input sensitivities}
 \label{sec:res-sens}
 
-Table~\ref{tab:sens} summarises retained legacy-\texttt{V1} single-state OAT sensitivities at $30\degree$ pitch. Wall temperature ($200$--$450\unit{K}$) spans $1.02\,\%$ ($0.09331$ to $0.09426\unit{m^2\,kg^{-1}}$), and energy accommodation spans $1.46\,\%$ over the $0.986$--$0.998$ SESAM prior ($9.38\,\%$ over the $0.85$--$1.00$ stress range). Along-track winds of $\pm100$ and $\pm400\unit{m\,s^{-1}}$ shift drag asymmetrically by $-2.60\,\%/+2.64\,\%$ and $-10.20\,\%/+10.75\,\%$. Among tested local inputs, the nine-point fitted CLL grid (Equations~\eqref{eq:cll-g}--\eqref{eq:cll-cdcl}, Table~\ref{tab:cll-constants}) produces the largest deterministic shift ($-36.1\,\%$ to $+6.8\,\%$), as lower $\sigma_T$ reduces oblique shear while $\alpha_N < 1$ boosts normal recoil.
+Table~\ref{tab:sens} summarises single-state OAT sweeps at $30\degree$ pitch (legacy \texttt{V1}). Wall temperature ($200$--$450\unit{K}$) spans $1.02\,\%$, accommodation spans $1.46\,\%$ over the SESAM prior ($9.38\,\%$ stress range), and along-track winds of $\pm100$ and $\pm400\unit{m\,s^{-1}}$ shift drag asymmetrically by $-2.60\,\%/+2.64\,\%$ and $-10.20\,\%/+10.75\,\%$. Among tested local inputs, the nine-point empirical CLL grid spans the widest deterministic range ($-36.1\,\%$ to $+6.8\,\%$).
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
-\small
-\caption{One-at-a-time single-state drag sensitivities at $30\degree$ pitch (2022-02-04 14:00~UTC, legacy \texttt{V1} visibility) alongside the nominal-pair integrator tolerance control.}
+\footnotesize
+\caption{One-at-a-time single-state drag sensitivities at $30\degree$ pitch (2022-02-04 14:00~UTC, legacy \texttt{V1} visibility) alongside mass-convention and integrator controls.}
 \label{tab:sens}
-\begin{tabular}{p{4.1cm}p{4.3cm}p{5.5cm}}
+\begin{tabular}{p{3.6cm}p{5.2cm}p{6.6cm}}
 \toprule
 input & range examined & single-state force shift or control \\
 \midrule
 wall temperature $T_w$ & $200$--$450\unit{K}$ (nominal $300\unit{K}$) & $0.09331$ to $0.09426\unit{m^2\,kg^{-1}}$ ($-0.44\,\%/+0.57\,\%$; $1.02\,\%$ span) \\
 accommodation $\alpha$ & prior $0.986$--$0.998$; stress $0.85$--$1.00$ & $0.09510$--$0.09373$ ($1.46\,\%$); $0.10219$--$0.09343\unit{m^2\,kg^{-1}}$ ($9.38\,\%$) \\
-fitted CLL branch & $\alpha_N\in\{0.85,0.95,1.00\}$, $\sigma_T\in\{0.50,0.75,1.00\}$ & $-36.1\,\%$ to $+6.8\,\%$ vs Sentman ($99.89745\,\%$ mass subset; deterministic sweep) \\
+fitted CLL branch & $\alpha_N\in\{0.85,0.95,1.00\}$, $\sigma_T\in\{0.50,0.75,1.00\}$ & $-36.1\,\%$ to $+6.8\,\%$ vs Sentman ($99.89745\,\%$ mass subset; deterministic) \\
 along-track wind & $\pm100$ and $\pm400\unit{m\,s^{-1}}$ & $-2.60\,\%/+2.64\,\%$ and $-10.20\,\%/+10.75\,\%$ (quadratic asymmetry) \\
-mass convention \& ODE rtol & integer vs CIPM; rtol $10^{-9}$ tightened & density $-2.34\times10^{-2}\,\%$, force $-2.29\times10^{-2}\,\%$; nominal crossing $8.1\times10^{-8}$ \\
+mass conv.\ \& ODE rtol & integer vs CIPM; rtol $10^{-9}$ tightened & density $-2.34\times10^{-2}\,\%$, force $-2.29\times10^{-2}\,\%$; crossing $8.1\times10^{-8}$ \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-\subsection{Attitude envelope and six verification and boundary diagnostics}
+\subsection{Attitude envelope and verification summary}
 \label{sec:validation}
 
-Table~\ref{tab:attitude-visibility} compares four visibility models across pitch $\theta \in [0\degree, 90\degree]$ at the unrounded 2022-02-04 14:00~UTC state ($T_\infty = 923.9803\unit{K}$, $V_{\mathrm{rel}} = 7495.2346\unit{m\,s^{-1}}$): legacy centroid masking (\texttt{V1}), continuous collimated area (\texttt{V2}), parallel-plate kinetic cavity shadowing (\texttt{V3-pair}), and full-eight-facet 3D polyhedral ray occlusion (\texttt{V3-full}). We evaluate \texttt{V3-pair} by combining exact closed-form horizontal Gaussian moments with adaptive mean-centered 1D normal quadrature on $[0, \max(14, \mu_u + 12)]$ at $\mathrm{epsrel}=10^{-12}$, which eliminates fixed-cutoff high-$s$ truncation. We evaluate \texttt{V3-full} primarily by exact deterministic 2D Gauss--Legendre quadrature with $48\times160$ versus $96\times320$ grid doubling across all seven cardinal angles, cross-checked independently by $R = 16$ scrambled-Sobol importance-sampled 5D polyhedral ray-tracing Monte Carlo replicates of $2^{15}$ samples each via \texttt{scipy.stats.qmc.Sobol} ($524\,288$ samples per angle; Owen, 1998; Virtanen et~al., 2020\nocite{owen1998,virtanen2020}). Six verification and boundary diagnostics establish the exact validity envelope:
+Table~\ref{tab:attitude-visibility} compares \texttt{V1}, \texttt{V2}, \texttt{V3-pair}, and \texttt{V3-full} across pitch $\theta \in [0\degree, 90\degree]$ at the unrounded peak state ($923.9803\unit{K}$, $7495.2346\unit{m\,s^{-1}}$). Six deterministic and Monte Carlo verification diagnostics establish the exact validity envelope (complete tolerances, stratum hit counts, and $z$-scores in Supplementary Material~Section~S2):
+\begin{enumerate}
+\item \textbf{Grazing and $32\degree$--$33\degree$ discontinuities eliminated.} \texttt{V1} jumps $+14.45\,\%$ from $0\degree$ to $10^{-5}\degree$ (inflating the $90\degree/0\degree$ span to $13.94\times$) and drops $-12.26\,\%$ at $32\degree \to 33\degree$. Both \texttt{V2} and \texttt{V3-pair} remove both discontinuities smoothly ($2.10\times10^{-10}\,\%$ variation over $10^{-5}\degree$; $D>0$ and fore--aft symmetry to $<10^{-16}\unit{N}$ across all 181 integer attitudes), establishing a smooth $12.04\times$ parallel-cavity span ($11.99\times$ under \texttt{V2}).
+\item \textbf{Full-eight-facet polyhedral occlusion (\texttt{V3-full} vs.\ \texttt{V3-pair}).} Exact deterministic 2D Gauss--Legendre quadrature (grid-doubling refinement $\le 4.3\times10^{-14}$ relative, independently verified to $z \le 1.60$ by importance-sampled 5D ray-tracing Monte Carlo using $524\,288$ samples/angle and $\ge 23\,550$ hits/stratum; \citealp{owen1998,virtanen2020}) shifts drag by $-4.01\times10^{-5}\,\%$ ($-8.75\times10^{-9}\unit{N}$, exact kinetic reciprocity) at $0\degree$ to $-0.144\,\%$ ($0.262624\unit{N}$) at $90\degree$, giving a $12.02\times$ span.
+\item \textbf{Asymptotics and leeward thermal-tail bounds.} Direct Maxwellian quadrature matches $(\sqrt{\pi}\,s)^{-1}$ to eight decimals; high-speed $45\degree$ checks at $s = 10, 20, 40$ match finite-$s$ \texttt{V2} to $<2\times10^{-10}\,\%$ while remaining $+0.218\,\%$ above the $s\to\infty$ limit at $s=40$. Leeward ($\mu_f < 0$) thermal-tail retention reaches $31\,\%$ at $1\degree$ and $179\degree$, falling below $0.03\,\%$ for $15\degree$--$90\degree$.
+\end{enumerate}
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\caption{Prescribed-attitude drag force and $C_D A/m$ ($\mathrm{m^2\,kg^{-1}}$, $m=297\unit{kg}$, unrounded 2022-02-04 14:00~UTC state) across legacy centroid (\texttt{V1}), collimated area (\texttt{V2}), converged parallel-cavity kinetic (\texttt{V3-pair}, Proposition~\ref{prop:cavity}) and exact 2D Gauss--Legendre / 5D ray-MC-verified full-eight-facet polyhedral kinetic shadowing (\texttt{V3-full}).}
+\setlength{\tabcolsep}{5pt}
+\caption{Prescribed-attitude drag force and $C_D A/m$ ($\mathrm{m^2\,kg^{-1}}$, $m=297\unit{kg}$, unrounded 2022-02-04 14:00~UTC state) across legacy centroid (\texttt{V1}), collimated area (\texttt{V2}), parallel-cavity kinetic (\texttt{V3-pair}, Proposition~\ref{prop:cavity}), and exact 2D Gauss--Legendre / 5D ray-MC-verified full-eight-facet polyhedral occlusion (\texttt{V3-full}).}
 \label{tab:attitude-visibility}
 \begin{tabular}{rrrrrrrr}
 \toprule
@@ -361,52 +360,34 @@ $90$ & $26.32$ & $0.261494$ & $0.161361$ & $0.262075$ & $0.263002$ & $0.162291$ 
 \multicolumn{2}{l}{span $D(90\degree)/D(0\degree)$} & \multicolumn{2}{r}{$13.94\times$ ($12.18\times$ vs $10^{-5}\degree$)} & $11.99\times$ & \multicolumn{2}{r}{$12.04\times$} & $12.02\times$ \\
 \bottomrule
 \end{tabular}
-\end{table}
-
-\begin{enumerate}
-\item \textbf{Quadrature, high-speed asymptotics and specular-endpoint checks.} Numerical shifted-Maxwellian integration at $\mu_f = 0, s = 8.15$ returns $0.06922572$, matching $(\sqrt{\pi}\,s)^{-1}$ to eight decimals. Tightening \texttt{V3-pair} adaptive quadrature from $\mathrm{epsrel}=10^{-12}$ to $10^{-13}$ gives $0.0$ relative shift across $0\degree$--$90\degree$, and testing high-speed $45\degree$ bus-top $C_D$ at $s = 10, 20, 40$ returns $0.475391$, $0.467256$ and $0.464589$, matching the finite-$s$ collimated \texttt{V2} evaluation at the same speed ratio $s$ to $<2\times10^{-10}\,\%$ while remaining $+2.55\,\%$, $+0.79\,\%$ and $+0.2183\,\%$ above the true $s \to \infty$ hyperthermal limit ($0.463577$ at $\alpha = 0.998$), demonstrating monotone $O(s^{-2})$ approach rather than exact convergence at $s = 40$. Schaaf--Chambr\'e recovers exact specular reflection at $(\sigma_N,\sigma_T)=(0,0)$, whereas the empirical CLL fit~\eqref{eq:cll-cp} retains $+0.0100\,\%$ ($\mathrm{O_2}$) to $+0.298\,\%$ ($\mathrm{H}$) positive residual at $(\alpha_N,\sigma_T)=(0,0)$, $\mu_f=0.5$.
-
-\item \textbf{Dissipation positivity and symmetry across all 181 integer attitudes.} Evaluating \texttt{V1}, \texttt{V2} and \texttt{V3-pair} across all 181 sampled integer attitudes in $0$--$180\degree$ confirms $D > 0$ at every angle (minima $1.875\times10^{-2}\unit{N}$ for \texttt{V1} and $2.185\times10^{-2}\unit{N}$ for \texttt{V2}/\texttt{V3-pair} at $0\degree$; \texttt{V3-pair} fore--aft symmetry $|D(\theta) - D(180\degree-\theta)| \le 8.3\times10^{-17}\unit{N}$), ensuring $\dot{E}_{\mathrm{diss}} > 0$ everywhere on the grid.
-
-\item \textbf{Resolution of the $+14.45\,\%$ exact-grazing discontinuity (\texttt{V1} vs \texttt{V2}/\texttt{V3-pair}).} In \texttt{V1}, upstream-shifted centroid rays at $0\degree$ hit the $+\hat{\mathbf{x}}$ bus-cap perimeter and mask $\pm\hat{\mathbf{y}}, \pm\hat{\mathbf{z}}$ bus faces ($0.018753\unit{N}$; historical cardinal $C_D$ values $0.1306$, $0.5515$, $1.0576$, $1.2810$, $1.5754$, $1.7609$ and $1.8208$), then unmask $+\hat{\mathbf{z}}$ and leeward $-\hat{\mathbf{z}}$ at $10^{-5}\degree$ ($0.021462\unit{N}$, $+14.4497\,\%$), showing that the historical $13.94\times$ endpoint ratio depends on an isolated mask artifact ($12.18\times$ at $10^{-5}\degree$). Under \texttt{V3-pair} (Proposition~\ref{prop:cavity}), $0\degree$ drag is $0.021849\unit{N}$ ($-0.0024\,\%$ below \texttt{V2} with net lift $-2.10\times10^{-19}\unit{N}$), varying by $2.10\times10^{-10}\,\%$ at $10^{-5}\degree$ and establishing a smooth $12.04\times$ ($12.0373$) parallel-cavity attitude span ($11.99\times$ under \texttt{V2}).
-
-\item \textbf{Full-eight-facet 3D polyhedral occlusion check (\texttt{V3-full} vs \texttt{V3-pair}).} Independent pair-only QMC validation first matched adaptive 1D \texttt{V3-pair} within $0.0025\,\%$ at $0\degree$ and $0.00082\,\%$ at $30\degree$, showing that uncoupled full-minus-pair differences cannot resolve sub-$10^{-3}\,\%$ corrections at $0\degree$. Moreover, crude unweighted scrambled-Sobol ray sampling suffers severe rare-event undersampling at exact $0\degree$ for heavy species ($\mathrm{O}$, $\mathrm{N_2}$) impinging on the overhanging array underside across the bus box, understating the $0\degree$ correction by $\sim37\,\%$ ($-5.48\times10^{-9}\unit{N}$) with an under-dispersed apparent standard error. We therefore evaluate the incremental \texttt{V3-full} minus \texttt{V3-pair} correction --- overhanging array shadowing on the lateral $\pm\hat{\mathbf{y}}$ bus sides plus the incremental finite-$0.2\unit{m}$ bus-box shadow beyond its top face on the array underside --- primarily by exact deterministic 2D Gauss--Legendre quadrature. Integrating $(x_0, c_x, c_y)$ analytically via Gaussian error functions and checking $48\times160$ against $96\times320$ grid doubling yields relative refinement differences $\le 4.3\times10^{-14}$ across all seven cardinal angles. Every angle is cross-checked independently with a defensive-mixture importance-sampled 5D polyhedral ray-tracing Monte Carlo solver ($R = 16$ scrambled-Sobol replicates of $2^{15}$ samples each, $524\,288$ samples per angle, full 3D ray--box slab intersection), yielding $\ge 23\,550$ hits in every species--facet stratum and approximate two-sided $95\,\%$ Student-$t$ confidence intervals ($\mathrm{df} = 15$, $t_{0.975,15} = 2.1314$; Owen, 1998; Virtanen et~al., 2020).
-
-At $0\degree$, the exact polyhedral shift is $-4.0059\times10^{-5}\,\%$ ($-4.01\times10^{-5}\,\%$, $-8.7525\times10^{-9}\unit{N}$, $D = 0.021849\unit{N}$). It obeys exact kinetic reciprocity: $2.1881\times10^{-9}\unit{N}$ per lateral $\pm\hat{\mathbf{y}}$ wall ($4.3763\times10^{-9}\unit{N}$ combined), matched identically to $4.3763\times10^{-9}\unit{N}$ on \texttt{arr\_-z}. The independent 5D ray-tracing Monte Carlo confirms $-4.0022\times10^{-5}\,\% \pm 2.26\times10^{-7}\,\%$ ($-8.7445\times10^{-9} \pm 2.32\times10^{-11}\unit{N}$ SE, $z = 0.35$, minimum $23\,550$ stratum hits). Across $15\degree$--$45\degree$, exact 2D quadrature reduces drag below \texttt{V3-pair} by $-0.00957\,\%$ at $15\degree$ ($0.078991\unit{N}$, 5D MC $-0.00956\,\% \pm 0.00005\,\%$, $z = 0.44$), $-0.09936\,\%$ at $30\degree$ ($0.142287\unit{N}$, 5D MC $-0.09933\,\% \pm 0.00007\,\%$, $z = 0.79$) and $-0.12691\,\%$ at $45\degree$ ($0.194332\unit{N}$, 5D MC $-0.12687\,\% \pm 0.00005\,\%$, $z = 1.60$). Across $60\degree$--$90\degree$, the exact reductions are $-0.13104\,\%$ at $60\degree$ ($0.233628\unit{N}$, 5D MC $-0.13106\,\% \pm 0.00003\,\%$, $z = 1.59$), $-0.13606\,\%$ at $75\degree$ ($0.256721\unit{N}$, 5D MC $-0.13607\,\% \pm 0.00002\,\%$, $z = 1.45$) and $-0.14378\,\%$ at $90\degree$ ($1.891\times10^{-4}\unit{N}$ per lateral side, $D = 0.262624\unit{N}$, $\gamma = 0.162058\unit{m^2\,kg^{-1}}$, 5D MC $-0.14379\,\% \pm 0.00002\,\%$, $z = 0.53$, minimum $152\,750$ stratum hits). Full-proxy drag therefore spans $12.02\times$ ($12.0200$).
-
-\item \textbf{Resolution of the $32\degree$--$33\degree$ centroid shadow step.} Whereas \texttt{V1} drops $-12.2586\,\%$ from $0.161039\unit{N}$ at $32\degree$ to $0.141298\unit{N}$ at $33\degree$ (stored rounded-state diagnostic values $0.161037\unit{N}$ and $0.141296\unit{N}$ at $T_\infty = 923.98\unit{K}, V_{\mathrm{rel}} = 7495.2\unit{m\,s^{-1}}$ differ by $9\unit{ppm}$), \texttt{V2} and \texttt{V3-pair} rise smoothly ($0.149975\unit{N}$ to $0.153687\unit{N}$) across the thermal penumbra.
-
-\item \textbf{Near-grazing leeward thermal-tail spikes.} Comparing total drag with versus without leeward ($\mu_f < 0$) facets gives $3\times10^{-11}$ relative difference at $0\degree$, spiking to $3.1\times10^{-1}$ ($31\,\%$) at $1\degree$ (and $0.2120$, $0.3099$ at $178\degree, 179\degree$), falling to $5.0\times10^{-2}$ at $5\degree$, $2.8\times10^{-3}$ at $10\degree$, and $\le 2.8\times10^{-4}$ across sampled integer pitches $15\degree$--$90\degree$.
-\end{enumerate}
+\end{table*}
 
 \section{Discussion and Limitations}
 \label{sec:discussion}
 
-Deriving exact parallel-cavity kinetic shadowing (\texttt{V3-pair}, Proposition~\ref{prop:cavity}) and verifying it against full-eight-facet polyhedral occlusion (\texttt{V3-full}) explains both why this study's legacy centroid-shadowing implementation fails near grazing on multi-body spacecraft and why continuous collimated area (\texttt{V2}) closely tracks free-streaming kinetics at hypersonic LEO speeds ($s_j \approx 7.65$--$10.12$). Once \texttt{V1}'s perimeter-ray bug on exterior grazing faces is removed, molecules entering the $0.9\unit{m}$ bus--array gap at $0\degree$ require transit time $\Delta z / c_z \sim \Delta z \beta_j$, during which stream speed $V_{\mathrm{rel}}$ sweeps them $\sim s_j \Delta z \approx 8\unit{m} > L_x = 2.8\unit{m}$ aft of the opposing plate. Parallel-cavity occlusion at $0\degree$ therefore remains tiny ($-0.0024\,\%$), peaking near $15\degree$ ($-0.75\,\%$) and giving $+0.35\,\%$ lateral thermal spillover at $90\degree$. Full polyhedral occlusion across lateral bus walls and finite bus height adds at most $-0.144\,\%$ at $90\degree$ (Table~\ref{tab:attitude-visibility}). Propagating full-vector \texttt{V1}, \texttt{V2}, and \texttt{V3-pair} in Companion Paper~I confirms that \texttt{V2} and \texttt{V3-pair} agree within $2\unit{s}$ over $14$-day edge-on trajectories and to $0.85\unit{s}$ at $30\degree$ while removing \texttt{V1}'s $+2.54\unit{d}$ grazing artifact.
+Deriving exact parallel-cavity kinetic shadowing (\texttt{V3-pair}, Proposition~\ref{prop:cavity}) and verifying it against full-eight-facet polyhedral occlusion (\texttt{V3-full}) explains both why this study's legacy centroid-shadowing implementation fails near grazing and why continuous collimated area (\texttt{V2}) closely tracks free-streaming kinetics at hypersonic LEO speeds ($s_j \approx 7.65$--$10.12$). Once \texttt{V1}'s perimeter-ray bug on exterior grazing faces is removed, molecules entering the $0.9\unit{m}$ bus--array gap at $0\degree$ are swept $\sim s_j \Delta z \approx 8\unit{m} > L_x = 2.8\unit{m}$ aft during gap transit. Parallel-cavity occlusion therefore stays at $-0.0024\,\%$ at $0\degree$ ($-0.75\,\%$ near $15\degree$, $+0.35\,\%$ lateral thermal spillover at $90\degree$), while full polyhedral occlusion adds at most $-0.144\,\%$ at $90\degree$ (Table~\ref{tab:attitude-visibility}). Companion Paper~I confirms that \texttt{V2} and \texttt{V3-pair} agree within $2\unit{s}$ over $14$-day edge-on trajectories and $0.85\unit{s}$ at $30\degree$ while removing \texttt{V1}'s $+2.54\unit{d}$ grazing artifact.
 
-Decomposing the 145-hour molecular-to-scalar stability band ($0.140\,\%$) into opposing temperature ($0.102\,\%$) and composition ($0.190\,\%$) components prevents mistaking mutual compensation for composition invariance. Holding temperature fixed in the Yates $2^3$ design cleanly isolates storm $\mathrm{N_2}$ enrichment ($-0.47\,\%$ of the storm increment $\Delta F$; Table~\ref{tab:factorial}). Among local surface inputs at $30\degree$ pitch, the nine-point empirical CLL grid spans the widest deterministic range ($-36.1\,\%$ to $+6.8\,\%$; Table~\ref{tab:sens}). Because those fitted closed forms retain $+0.010\,\%$ to $+0.298\,\%$ positive residuals above exact specular reflection at $(\alpha_N,\sigma_T)=(0,0)$, Walker--Mehta--Koller approximations should be benchmarked against direct CLL DSMC or test-particle Monte Carlo simulations alongside secondary inter-panel reflections inside concave cavities.
+Decomposing the 145-hour stability band ($0.140\,\%$) into opposing temperature ($0.102\,\%$) and composition ($0.190\,\%$) shifts prevents mistaking mutual compensation for composition invariance, while the Yates $2^3$ design cleanly isolates storm $\mathrm{N_2}$ enrichment ($-0.47\,\%$ of $\Delta F$; Table~\ref{tab:factorial}). Among tested local inputs, the nine-point empirical CLL grid spans the widest deterministic range ($-36.1\,\%$ to $+6.8\,\%$; Table~\ref{tab:sens}). Its $+0.010\,\%$ to $+0.298\,\%$ positive residuals at $(\alpha_N,\sigma_T)=(0,0)$ reinforce that Walker--Mehta--Koller approximations should be benchmarked against direct CLL DSMC or test-particle Monte Carlo simulations alongside secondary inter-panel reflections inside concave cavities.
 
-Finally, all evaluations are bounded to an idealised eight-facet proxy at prescribed attitudes without proprietary spacecraft geometry, surface-material measurements, or coupled rotational dynamics. Single-state force percentages in Table~\ref{tab:sens} never map linearly onto paired orbital crossing differences because changing drag shifts descent timing relative to time-varying storm peaks.
+Finally, all evaluations are bounded to an idealised eight-facet proxy at prescribed attitudes without proprietary spacecraft geometry, surface-material measurements, or coupled rotational dynamics. Single-state percentages in Table~\ref{tab:sens} never map linearly onto paired orbital crossing differences because drag shifts descent timing relative to storm peaks.
 
 \section{Conclusion}
 \label{sec:conclusions}
 
 \begin{enumerate}
-\item Vector summation of species-resolved diffuse pressure and shear satisfies the exact co-rotating energy-rate identity $\dot{E}_{\mathrm{orb}} + \dot{E}_{\mathrm{diss}} = \mathbf{a}_D\cdot(\boldsymbol{\omega}_\oplus\times\mathbf{r})$ with $D > 0$ across all 181 integer attitudes in $0\degree$--$180\degree$, closes the $+0.023\,\%$ species-versus-native density gap, and preserves exact grazing shear $C_D|_{\mu_f=0}=(\sqrt{\pi}\,s_j)^{-1}$.
-
-\item Parallel-cavity kinetic shadowing (\texttt{V3-pair}, Proposition~\ref{prop:cavity}) eliminates both the $+14.45\,\%$ exact-grazing jump and the $-12.26\,\%$ interior shadow step of this study's legacy centroid-shadowing implementation (\texttt{V1}), revising the $90\degree/0\degree$ attitude span from $13.94\times$ to a smooth $12.04\times$ ($11.99\times$ under collimated area \texttt{V2}; Table~\ref{tab:attitude-visibility}). Full-eight-facet polyhedral occlusion (\texttt{V3-full}, verified independently by deterministic 2D Gauss--Legendre quadrature and importance-sampled 5D ray-tracing Monte Carlo) lowers drag by at most $-0.144\,\%$ at $90\degree$, yielding a $12.02\times$ span.
-
-\item At $210\unit{km}$ and $30\degree$ pitch, $\mathrm{N_2}$ ($52.1\,\%$) and $\mathrm{O}$ ($42.6\,\%$) supply $94.6\,\%$ of drag (Table~\ref{tab:species}). Across 145 hours, opposing temperature ($0.102\,\%$) and composition ($0.190\,\%$) shifts keep the normalized molecular-to-scalar ratio within $0.140\,\%$. In the fixed-temperature Yates $2^3$ design (Table~\ref{tab:factorial}), total density drives $+100.47\,\%$ of the storm drag increment $\Delta F$, slightly opposed by $\mathrm{N_2}$ enrichment ($-0.47\,\%$ of $\Delta F$) while saturated Langmuir accommodation is two orders of magnitude smaller.
-
-\item Across one-at-a-time local sweeps at $30\degree$ (Table~\ref{tab:sens}), drag varies by $1.02\,\%$ for wall temperature ($200$--$450\unit{K}$), $1.46\,\%$ over the SESAM accommodation prior ($9.38\,\%$ stress range), $-10.2\,\%/+10.8\,\%$ for $\pm400\unit{m\,s^{-1}}$ winds, and $-36.1\,\%$ to $+6.8\,\%$ across the empirical Walker--Mehta--Koller CLL grid, while near-grazing leeward thermal-tail retention reaches $31\,\%$ at $1\degree$ and $179\degree$.
+\item Vector summation of species-resolved diffuse pressure and shear satisfies $\dot{E}_{\mathrm{orb}} + \dot{E}_{\mathrm{diss}} = \mathbf{a}_D\cdot(\boldsymbol{\omega}_\oplus\times\mathbf{r})$ ($D > 0$ across all 181 integer attitudes), closes the $+0.023\,\%$ species-versus-native density gap, and preserves exact grazing shear $C_D|_{\mu_f=0}=(\sqrt{\pi}\,s_j)^{-1}$.
+\item Parallel-cavity kinetic shadowing (\texttt{V3-pair}, Proposition~\ref{prop:cavity}) eliminates both the $+14.45\,\%$ exact-grazing jump and the $-12.26\,\%$ interior shadow step of this study's legacy centroid-shadowing implementation (\texttt{V1}), revising the $90\degree/0\degree$ attitude span from $13.94\times$ to a smooth $12.04\times$ ($11.99\times$ under \texttt{V2}; Table~\ref{tab:attitude-visibility}). Full-eight-facet polyhedral occlusion (\texttt{V3-full}) lowers drag by at most $-0.144\,\%$ at $90\degree$, yielding a $12.02\times$ span.
+\item At $210\unit{km}$ and $30\degree$, $\mathrm{N_2}$ ($52.1\,\%$) and $\mathrm{O}$ ($42.6\,\%$) supply $94.6\,\%$ of drag (Table~\ref{tab:species}). Across 145 hours, opposing temperature ($0.102\,\%$) and composition ($0.190\,\%$) shifts keep the molecular-to-scalar ratio within $0.140\,\%$. In the fixed-temperature Yates design (Table~\ref{tab:factorial}), density supplies $+100.47\,\%$ of $\Delta F$, slightly opposed by $\mathrm{N_2}$ enrichment ($-0.47\,\%$) while saturated Langmuir accommodation is two orders of magnitude smaller.
+\item One-at-a-time sweeps at $30\degree$ (Table~\ref{tab:sens}) span $1.02\,\%$ for $T_w \in [200, 450]\unit{K}$, $1.46\,\%$ over the SESAM accommodation prior ($9.38\,\%$ stress), $-10.2\,\%/+10.8\,\%$ for $\pm400\unit{m\,s^{-1}}$ winds, and $-36.1\,\%$ to $+6.8\,\%$ across the empirical Walker--Mehta--Koller CLL grid, while leeward thermal-tail retention reaches $31\,\%$ at $1\degree$ and $179\degree$.
 \end{enumerate}
 
 \section{Data and Software Availability}
 \label{sec:availability}
 
-\begin{sloppypar}All open-source Apache-2.0 aerodynamic kernel, geometry and quadrature modules (\nolinkurl{src/thermosphere_consequence/aerodynamics/}), deterministic diagnostic scripts (\nolinkurl{scripts/run_referee_revision_diagnostics.py}, \nolinkurl{scripts/build_factorial_attribution_audit.py}, \nolinkurl{scripts/build_species_gsi_report.py}), portable dependency specification (\nolinkurl{requirements.portable.txt}) and derived CSV/JSON sensitivity tables are archived in the standalone release repository \nolinkurl{waynestark-species-resolved-molecular-drag} (\url{https://github.com/wseltd/waynestark-species-resolved-molecular-drag}, release \texttt{v1.1.0}; archival Zenodo DOI assigned upon public release). The repository also includes a cryptographic SHA-256 manifest (\nolinkurl{MANIFEST.sha256}), shared-kernel provenance (\nolinkurl{KERNEL_PROVENANCE.json}) and an offline/live verification runner (\nolinkurl{verify_all_claims.py}). Public GFZ $K_p/ap$ (CC~BY~4.0) and CelesTrak $F_{10.7}$ drivers are openly accessible upstream and SHA-256-pinned in \nolinkurl{evidence/DATA_MANIFEST_PAPER3.json}; separately licensed NRLMSIS~2.0/2.1 Fortran packages are obtained directly from NRL as specified in \nolinkurl{README.md} and \nolinkurl{third_party/nrlmsis_asset_manifest.yaml}. The author thanks the U.S. Naval Research Laboratory Technology Transfer and Patent Offices for written confirmation permitting open, non-commercial scientific research use of NRLMSIS~2.0 and~2.1 under their academic research licences; MSIS\textsuperscript{\textregistered} is a registered trademark of the U.S. Government. Software and manuscript preparation used AI coding and editorial assistants under the author's direction; all scientific judgements and responsibility rest with the author.\end{sloppypar}
+\begin{sloppypar}All open-source Apache-2.0 aerodynamic kernel, geometry, and quadrature modules (\nolinkurl{src/thermosphere_consequence/aerodynamics/}), diagnostic scripts (\texttt{scripts/}), portable dependencies (\nolinkurl{requirements.portable.txt}), derived sensitivity tables, and the companion Supplementary Material (\nolinkurl{paper/Paper3_Supplementary_Material.pdf}) are archived in the standalone repository \nolinkurl{waynestark-species-resolved-molecular-drag} (\url{https://github.com/wseltd/waynestark-species-resolved-molecular-drag}, release \texttt{v1.2.0}; archival Zenodo DOI assigned upon public release), together with \nolinkurl{MANIFEST.sha256}, \nolinkurl{KERNEL_PROVENANCE.json}, and \nolinkurl{verify_all_claims.py}. Public GFZ $K_p/ap$ (CC~BY~4.0) and CelesTrak $F_{10.7}$ drivers are SHA-256-pinned in \nolinkurl{evidence/DATA_MANIFEST_PAPER3.json}; licensed NRLMSIS~2.0/2.1 Fortran packages are obtained directly from NRL per \nolinkurl{README.md} and \nolinkurl{third_party/nrlmsis_asset_manifest.yaml}. The author thanks the U.S.\ Naval Research Laboratory Technology Transfer and Patent Offices for written confirmation permitting open, non-commercial research use of NRLMSIS~2.0 and~2.1 under their academic licences; MSIS\textsuperscript{\textregistered} is a registered trademark of the U.S.\ Government. Software and manuscript preparation used AI coding and editorial assistants under the author's direction; all scientific judgements and responsibility rest with the author.\end{sloppypar}
 
 \begin{thebibliography}{20}
+\balance
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax

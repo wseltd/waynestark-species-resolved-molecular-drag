@@ -1,0 +1,101 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[margin=0.9in]{geometry}
+\linespread{1.12}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{microtype}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\emergencystretch=1.5em
+
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\degree}{\ensuremath{{}^\circ}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\title{Supplementary Material for:\\[0.25em]\large Species-Resolved Free-Molecular Forces on a Faceted Spacecraft Proxy: Incidence, Cavity Shadowing and Surface Sensitivities}
+\author{Onur A. W. Aydogan\\\small Waynestark Enterprises Limited}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{sloppypar}\noindent This companion document archives the complete coded Walker--Mehta--Koller Cercignani--Lampis--Lord (CLL) species constants, specular-endpoint residual checks, Langmuir temperature sensitivity checks, and the full six-part numerical and 5D importance-sampled ray-tracing Monte Carlo verification audit supporting the main article (\nolinkurl{waynestark-species-resolved-molecular-drag}, release \texttt{v1.2.0}).\end{sloppypar}
+
+\section{Coded Walker--Mehta--Koller CLL Species Constants and Specular-Endpoint Check}
+\label{sec:supp-cll}
+
+\begin{sloppypar}Table~\ref{tab:supp-cll} lists the complete species-fitted constants $(\beta_j, \gamma_j, \delta_j, \zeta_j)$ implemented in \nolinkurl{aerodynamics/cll_constants.py} for Equations~(8)--(10) of the main article, with interval boundaries for $\mathrm{He}$ and $\mathrm{H}$ assigned right-continuously to $[\alpha_{\min}, \alpha_{\max})$.\end{sloppypar}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Complete species-fitted constants $(\beta_j, \gamma_j, \delta_j, \zeta_j)$ of the modified Walker--Mehta--Koller CLL approximation ($\alpha_N \in [0, 1)$; $\alpha_N = 1$ switches to Schaaf--Chambr\'e).}
+\label{tab:supp-cll}
+\begin{tabular}{llrrrr}
+\toprule
+species & $\alpha_N$ interval & $\beta_j$ & $\gamma_j$ & $\delta_j$ & $\zeta_j$ \\
+\midrule
+$\mathrm{O_2}$ & $[0.00, 1.00)$ & $6.300$ & $0.260$ & $0.420$ & $20.500$ \\
+$\mathrm{N_2}$ & $[0.00, 1.00)$ & $6.600$ & $0.220$ & $0.480$ & $35.000$ \\
+$\mathrm{O}$ & $[0.00, 1.00)$ & $5.850$ & $0.200$ & $0.480$ & $31.000$ \\
+$\mathrm{N}$ & $[0.00, 1.00)$ & $4.900$ & $0.320$ & $0.420$ & $8.000$ \\
+$\mathrm{He}$ & $[0.95, 1.00)$ / $[0.90, 0.95)$ & $6.200$ / $3.800$ & $0.380$ / $0.520$ & $3.300$ / $3.400$ & $0.740$ / $1.120$ \\
+$\mathrm{He}$ & $[0.50, 0.90)$ / $[0.00, 0.50)$ & $3.450$ / $0.080$ & $0.520$ / $0.520$ & $2.400$ / $4.200$ & $0.930$ / $1.100$ \\
+$\mathrm{H}$ & $[0.95, 1.00)$ / $[0.90, 0.95)$ & $3.900$ / $3.500$ & $0.195$ / $0.420$ & $1.400$ / $2.000$ & $0.300$ / $0.720$ \\
+$\mathrm{H}$ & $[0.50, 0.90)$ / $[0.00, 0.50)$ & $3.450$ / $0.095$ & $0.520$ / $0.465$ & $2.400$ / $2.900$ & $0.930$ / $0.920$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Specular-endpoint residuals at $(\alpha_N, \sigma_T) = (0, 0)$.}
+At $\mu_f = 0.5$, $T_w = 300\unit{K}$, and $T_\infty = 923.98\unit{K}$, the empirical fitted pressure expression retains a strictly positive residual $\Delta C_{p,j} = \frac{\sqrt{\pi}\,\zeta_j}{2s_j^3}e^{-\beta_j}(T_w/T_\infty)^{\delta_j+1/2}G_{2,j} > 0$ above exact specular reflection: $+0.0100\,\%$ for $\mathrm{O_2}$, $+0.0134\,\%$ for $\mathrm{N_2}$, $+0.0274\,\%$ for $\mathrm{He}$, $+0.0353\,\%$ for $\mathrm{N}$, $+0.0434\,\%$ for $\mathrm{O}$, and $+0.298\,\%$ for $\mathrm{H}$.
+
+\paragraph{Langmuir temperature convention sensitivity.}
+In the $2^3$ factorial design, substituting beam kinetic temperature ($47\,837\unit{K}$, $51.8\times$ ambient) shifts $\alpha$ by $4.6\times10^{-3}$; substituting exospheric temperature ($984\unit{K}$) shifts $\alpha$ from $0.99535$ to $0.99563$ ($2.8\times10^{-4}$).
+
+\section{Complete Six-Part Verification and Boundary Audit}
+\label{sec:supp-verify}
+
+\begin{enumerate}
+\item \textbf{Quadrature, high-speed asymptotics and specular endpoints.} Direct shifted-Maxwellian quadrature at $\mu_f = 0$, $s = 8.15$ returns $0.06922572$, matching $(\sqrt{\pi}\,s)^{-1}$ to eight decimals. Tightening \texttt{V3-pair} mean-centered 1D adaptive quadrature on $[0, \max(14, \mu_u + 12)]$ from $\mathrm{epsrel} = 10^{-12}$ to $10^{-13}$ produces $0.0$ relative shift across $0\degree$--$90\degree$. At $45\degree$ bus-top incidence, \texttt{V3-pair} returns $C_D = 0.475391$ ($s=10$), $0.467256$ ($s=20$), and $0.464589$ ($s=40$), matching finite-$s$ \texttt{V2} to $<2\times10^{-10}\,\%$ while remaining $+2.55\,\%$, $+0.79\,\%$, and $+0.2183\,\%$ above the true $s\to\infty$ limit ($0.463577$ at $\alpha=0.998$), confirming monotone $O(s^{-2})$ approach.
+
+\item \textbf{Dissipation positivity and fore--aft symmetry across all 181 integer attitudes.} Across $0\degree$--$180\degree$, $D > 0$ holds everywhere (minima $1.875\times10^{-2}\unit{N}$ for \texttt{V1} and $2.185\times10^{-2}\unit{N}$ for \texttt{V2}/\texttt{V3-pair} at $0\degree$), with \texttt{V3-pair} fore--aft symmetry $|D(\theta) - D(180\degree-\theta)| \le 8.3\times10^{-17}\unit{N}$.
+
+\item \textbf{Exact-grazing discontinuity (\texttt{V1} vs.\ \texttt{V2}/\texttt{V3-pair}).} Legacy \texttt{V1} cardinal $C_D$ values are $0.1306, 0.5515, 1.0576, 1.2810, 1.5754, 1.7609$, and $1.8208$; stepping from $0\degree$ ($0.018753\unit{N}$) to $10^{-5}\degree$ ($0.021462\unit{N}$) jumps $+14.4497\,\%$, showing the $13.94\times$ endpoint ratio reflects an isolated mask artifact ($12.18\times$ at $10^{-5}\degree$). Under \texttt{V3-pair}, $0\degree$ drag is $0.021849\unit{N}$ ($-0.0024\,\%$ below \texttt{V2}, net lift $-2.10\times10^{-19}\unit{N}$), varying by $2.10\times10^{-10}\,\%$ at $10^{-5}\degree$ ($12.0373\times$ span).
+
+\item \textbf{Full-eight-facet 3D polyhedral occlusion (\texttt{V3-full} vs.\ \texttt{V3-pair}).} Pair-only QMC matched 1D \texttt{V3-pair} within $0.0025\,\%$ at $0\degree$ and $0.00082\,\%$ at $30\degree$, and crude unweighted Sobol ray sampling understated the $0\degree$ correction by $\sim37\,\%$ ($-5.48\times10^{-9}\unit{N}$) due to rare-event undersampling. We therefore compute the incremental \texttt{V3-full} minus \texttt{V3-pair} shift primarily by exact deterministic 2D Gauss--Legendre quadrature ($48\times160$ vs.\ $96\times320$ grid doubling, refinement $\le 4.3\times10^{-14}$ relative) and cross-check every angle independently with defensive-mixture importance-sampled 5D ray-tracing Monte Carlo ($R=16$ scrambled-Sobol replicates of $2^{15}$ samples = $524\,288$ samples/angle, $\ge 23\,550$ hits/stratum, two-sided $95\,\%$ Student-$t$ intervals with $t_{0.975,15} = 2.1314$; Table~\ref{tab:supp-v3full}). At $0\degree$, exact reciprocity holds identically: $2.1881\times10^{-9}\unit{N}$ per lateral wall ($4.3763\times10^{-9}\unit{N}$ combined), matching $4.3763\times10^{-9}\unit{N}$ on \texttt{arr\_-z}. Full-proxy drag spans $12.0200\times$ ($0.01348$--$0.16206\unit{m^2\,kg^{-1}}$).
+
+\item \textbf{$32\degree$--$33\degree$ interior shadow step.} \texttt{V1} drops $-12.2586\,\%$ ($0.161039\unit{N} \to 0.141298\unit{N}$; rounded-state diagnostic values $0.161037\unit{N} \to 0.141296\unit{N}$ differ by $9\unit{ppm}$), whereas \texttt{V2} and \texttt{V3-pair} rise smoothly ($0.149975\unit{N} \to 0.153687\unit{N}$).
+
+\item \textbf{Near-grazing leeward thermal-tail spikes.} Relative drag shift from retaining versus dropping leeward ($\mu_f < 0$) facets is $3\times10^{-11}$ at $0\degree$, spiking to $31\,\%$ ($0.3099$) at $1\degree$ and $179\degree$ ($0.2120$ at $178\degree$), falling to $5.0\,\%$ at $5\degree$, $0.28\,\%$ at $10\degree$, and $\le 0.028\,\%$ across $15\degree$--$90\degree$.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Cardinal-angle incremental full-eight-facet polyhedral occlusion (\texttt{V3-full} minus \texttt{V3-pair}): exact 2D Gauss--Legendre quadrature versus independent $16\times2^{15}$ importance-sampled 5D ray-tracing Monte Carlo.}
+\label{tab:supp-v3full}
+\begin{tabular}{rrrrrr}
+\toprule
+pitch & \texttt{V3-full} $D$ & exact 2D shift & 5D MC shift ($\pm 95\,\%$ CI) & $|z|$ & min stratum hits \\
+($\degree$) & (N) & (\%) & (\%) & & \\
+\midrule
+$0$ & $0.021849$ & $-4.0059\times10^{-5}$ & $-4.0022\times10^{-5} \pm 2.26\times10^{-7}$ & $0.35$ & $23\,550$ \\
+$15$ & $0.078991$ & $-0.00957$ & $-0.00956 \pm 0.00005$ & $0.44$ & $\ge 23\,550$ \\
+$30$ & $0.142287$ & $-0.09936$ & $-0.09933 \pm 0.00007$ & $0.79$ & $\ge 23\,550$ \\
+$45$ & $0.194332$ & $-0.12691$ & $-0.12687 \pm 0.00005$ & $1.60$ & $\ge 23\,550$ \\
+$60$ & $0.233628$ & $-0.13104$ & $-0.13106 \pm 0.00003$ & $1.59$ & $\ge 23\,550$ \\
+$75$ & $0.256721$ & $-0.13606$ & $-0.13607 \pm 0.00002$ & $1.45$ & $\ge 23\,550$ \\
+$90$ & $0.262624$ & $-0.14378$ & $-0.14379 \pm 0.00002$ & $0.53$ & $152\,750$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
