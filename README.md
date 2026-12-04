@@ -4,11 +4,12 @@ Standalone open-source reproducibility repository for **Paper III**:
 
 > **Species-Resolved Free-Molecular Forces on a Faceted Spacecraft Proxy: Incidence, Cavity Shadowing and Surface Sensitivities**  
 > Onur A. W. Aydogan — Waynestark Enterprises Limited  
-> Release: `v1.0.0` (archival Zenodo DOI assigned upon public release via GitHub–Zenodo integration; see `CITATION.cff`)
+> Release: `v1.2.0` (archival Zenodo DOI assigned upon public release via GitHub–Zenodo integration; see `CITATION.cff`)
 
 ## Scope
 This repository isolates the molecular physics, gas–surface interaction kernels, kinetic cavity shadowing, and deterministic/Monte Carlo occlusion quadrature of Paper III:
-- Compiled manuscript PDF and LaTeX source (`paper/Paper3_Species_Resolved_Free_Molecular_Forces.pdf`, `paper/main.tex`, `paper/main.bbl`, `paper/figures/factorial_decomposition.pdf`).
+- Compiled compact two-column manuscript PDF (8 pages) and LaTeX source ([`paper/Paper3_Species_Resolved_Free_Molecular_Forces.pdf`](paper/Paper3_Species_Resolved_Free_Molecular_Forces.pdf), `paper/main.tex`, `paper/main.bbl`, `paper/figures/factorial_decomposition.pdf`).
+- Companion Supplementary Material PDF (3 pages) and LaTeX source ([`paper/Paper3_Supplementary_Material.pdf`](paper/Paper3_Supplementary_Material.pdf), `paper/supplement.tex`), archiving the complete coded Walker–Mehta–Koller CLL species constants, specular-endpoint residual checks, and full six-part quadrature / 5D Monte Carlo verification audit.
 - Shared Apache-2.0 aerodynamic kernel, geometry, and quadrature library (`src/thermosphere_consequence/`, byte-identical kernel provenance pinned in `KERNEL_PROVENANCE.json` against baseline `08c8b86` and commit `882e68f0eb8d`).
 - Deterministic diagnostic & sensitivity scripts (`scripts/`).
 - Frozen derived scientific evidence (`evidence/`, `results/species_resolved_gsi/`), preserving archived numerical records and SHA-256 digests untouched.
