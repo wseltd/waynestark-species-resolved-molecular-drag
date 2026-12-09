@@ -48,21 +48,29 @@ def _build_parser() -> argparse.ArgumentParser:
         help="output format (default: text)",
     )
 
-    # The reproduce subcommand declares its own arguments, so the pipeline and
-    # its options stay in one module and this parser does not become the second
-    # place that has to be edited when a stage is added.
-    from .reproduce import add_arguments as _reproduce_arguments
-
-    _reproduce_arguments(
-        sub.add_parser(
-            "reproduce",
-            help="run one clean end-to-end reproduction and record how it went",
+    # Register optional reproduce subcommand only when the full pipeline module is packaged.
+    try:
+        from .reproduce import add_arguments as _reproduce_arguments
+    except ModuleNotFoundError:
+        _reproduce_arguments = None
+    if _reproduce_arguments is not None:
+        _reproduce_arguments(
+            sub.add_parser(
+                "reproduce",
+                help="run one clean end-to-end reproduction and record how it went",
+            )
         )
-    )
 
+    from .commands_cavity import add_arguments as _cavity_arguments
     from .commands_licence import add_arguments as _licence_arguments
     from .commands_physics import add_arguments as _physics_arguments
 
+    _cavity_arguments(
+        sub.add_parser(
+            "cavity-force",
+            help="corrected Paper III parallel-cavity kinetic force solver (v3_pair_kinetic, v2_collimated_area, legacy v1)",
+        )
+    )
     _physics_arguments(
         sub.add_parser(
             "physics-diagnostics",
@@ -127,6 +135,10 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "constants":
         print(_cmd_constants(args.format))
+    elif args.command == "cavity-force":
+        from .commands_cavity import run as _run_cavity
+
+        return _run_cavity(args)
     elif args.command == "physics-diagnostics":
         from .commands_physics import run as _run_physics
 

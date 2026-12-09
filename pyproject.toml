@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "waynestark-species-resolved-molecular-drag"
-version = "1.0.0"
+version = "1.3.0"
 description = "Standalone reproducibility package for Paper III: Species-Resolved Free-Molecular Forces on a Faceted Spacecraft Proxy"
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
@@ -31,6 +31,9 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=8.0"]
+
+[project.scripts]
+thermosphere-consequence = "thermosphere_consequence.cli.main:main"
 
 [project.urls]
 Repository = "https://github.com/wseltd/waynestark-species-resolved-molecular-drag"

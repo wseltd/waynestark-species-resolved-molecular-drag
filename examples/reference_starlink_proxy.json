@@ -1,0 +1,34 @@
+{
+  "method": "v3_pair_kinetic",
+  "pitch_deg": 90.0,
+  "sideslip_deg": 0.0,
+  "surface_model": "sentman_diffuse",
+  "accommodation": 0.998,
+  "wall_temperature_k": 300.0,
+  "geometry": {
+    "name": "starlink_like_proxy",
+    "bus_length_m": 2.8,
+    "bus_width_m": 1.4,
+    "bus_height_m": 0.2,
+    "array_width_m": 8.0,
+    "gap_m": 0.9,
+    "mass_kg": 297.0
+  },
+  "atmosphere": {
+    "state_label": "paper3_reference_2022-02-04T14:00:00Z_210km_lat53.22_lon0_nrlmsis21",
+    "temperature_k": 923.9803476408316,
+    "relative_speed_m_s": 7495.2345988594825,
+    "velocity_convention": "spacecraft_relative_to_atmosphere",
+    "number_densities_m3": {
+      "Ar": 1649613815657.9124,
+      "H": 114979591544.21902,
+      "He": 12848160732987.205,
+      "N": 38442341005669.93,
+      "N2": 2185059923648305.8,
+      "NO": 1799215426896.2913,
+      "O": 3092304418691939.0,
+      "O2": 175424340513013.34,
+      "anomalous_O": 0.03261017960624655
+    }
+  }
+}

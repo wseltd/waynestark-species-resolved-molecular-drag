@@ -32,6 +32,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from .. import __version__
+from ..aerodynamics.parallel_cavity import evaluate_parallel_cavity_request
 from ..aerodynamics.sentman import (
     ACCOMMODATION_SENSITIVITY_RANGE,
     NOMINAL_ACCOMMODATION,
@@ -131,6 +132,9 @@ _REPORT_CAVEATS = (
 )
 
 _DRAG_CAVEATS = (
+    "LEGACY/SCALAR ENDPOINT: POST /drag evaluates the effective scalar species-mass-flux-weighted "
+    "drag coefficient only (no faceted cavity occlusion). For the corrected Paper III parallel-cavity "
+    "kinetic calculation (v3_pair_kinetic), use POST /cavity-force or the Python/CLI cavity-force interface.",
     "Free-molecular closed forms (Sentman plate, Schaaf-Chambre sphere), valid "
     "for Knudsen number much greater than 1. At 210 km the mean free path is of "
     "order a kilometre, so the regime holds; it does not hold through the lower "
@@ -369,6 +373,22 @@ def create_app() -> FastAPI:
             epistemic_status=EpistemicStatus.DERIVED,
             sources=list(_DRAG_SOURCES),
             caveats=caveats,
+        )
+
+    @app.post("/cavity-force")
+    async def cavity_force(
+        payload: JsonObject,
+        _auth: None = Depends(require_api_key),
+    ) -> ObjectEnvelope | JSONResponse:
+        """Corrected Paper III parallel-cavity kinetic force solver (shared with CLI and Python API)."""
+        result = evaluate_parallel_cavity_request(payload)
+        if result.get("status") != "ok":
+            return JSONResponse(status_code=_VALIDATION_STATUS, content=result)
+        return ObjectEnvelope(
+            data=result,
+            epistemic_status=EpistemicStatus.DERIVED,
+            sources=list(_DRAG_SOURCES),
+            caveats=list(result["numerical_tolerances_and_regime"]["limitations"]),
         )
 
     @app.get("/event/starlink-g4-7")

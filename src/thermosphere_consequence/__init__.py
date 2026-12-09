@@ -35,6 +35,23 @@ Canonical ticket: P00_02_T002.
 
 from __future__ import annotations
 
-__all__ = ["__version__"]
+__all__ = [
+    "__version__",
+    "CavityAtmosphereState",
+    "ParallelCavityForceResult",
+    "ParallelCavityGeometry",
+    "UnsupportedInputError",
+    "compute_parallel_cavity_forces",
+    "evaluate_parallel_cavity_request",
+    "starlink_like_cavity",
+    "starlink_reference_atmosphere",
+]
 
-__version__ = "0.1.0"
+__version__ = "1.3.0"
+
+
+def __getattr__(name: str):
+    if name in __all__ and name != "__version__":
+        from .aerodynamics import parallel_cavity
+        return getattr(parallel_cavity, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

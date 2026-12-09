@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent standalone verification runner for waynestark-species-resolved-molecular-drag (Paper III, v1.0.0)."""
+"""Independent standalone verification runner for waynestark-species-resolved-molecular-drag (Paper III, v1.3.0)."""
 from __future__ import annotations
 
 import csv
@@ -16,6 +16,12 @@ for p in (REPO / "src", REPO / "scripts"):
 
 import run_referee_revision_diagnostics as diag_mod  # noqa: E402
 from thermosphere_consequence.aerodynamics.kernels import sentman_diffuse  # noqa: E402
+from thermosphere_consequence.aerodynamics.parallel_cavity import (  # noqa: E402
+    compute_parallel_cavity_forces,
+    evaluate_parallel_cavity_request,
+    starlink_like_cavity,
+    starlink_reference_atmosphere,
+)
 
 
 def _sha256(p: Path) -> str:
@@ -70,7 +76,48 @@ def main() -> int:
     assert abs(pct_df - (-0.4655)) < 0.001
     assert abs(pct_fq - (-0.0645)) < 0.001
 
-    print(f"[PASS] manifest={checked} files | grazing={cd_graz:.8f} | V3-full_0deg={float(v3f_0['delta_full_minus_pair_N']):.6e} N | s40=+{float(hs40['v3_pair_excess_over_true_s_inf_pct']):.4f}% | Yates C={pct_df:.4f}% dF ({pct_fq:.4f}% Fq)")
+    # 6. Shared public callable parity with frozen Paper III evidence + runnable examples
+    static90 = diag["paper3"]["broadside_90deg_summary"]["static_drag_N"]
+    geom_ref = starlink_like_cavity()
+    atm_ref = starlink_reference_atmosphere()
+    for method, key in (("v1_legacy_centroid", "V1"), ("v2_collimated_area", "V2"), ("v3_pair_kinetic", "V3_pair")):
+        res = compute_parallel_cavity_forces(
+            geometry=geom_ref, atmosphere=atm_ref, pitch_deg=90.0, method=method  # type: ignore[arg-type]
+        )
+        assert math.isclose(res.drag_n, float(static90[key]), rel_tol=1e-12), f"Callable mismatch for {method}"
+    for cfg_rel in ("examples/reference_starlink_proxy.json", "examples/compact_deep_cavity.json"):
+        out = evaluate_parallel_cavity_request(json.loads((REPO / cfg_rel).read_text(encoding="utf-8")))
+        assert out["status"] == "ok", f"Example failed: {cfg_rel}"
+
+    # 7. Bounded transferability pilot JSON & Supplementary Table S3 reconciliation
+    pilot = json.loads((REPO / "evidence/cavity_transferability_pilot.json").read_text(encoding="utf-8"))
+    by_cid = {r["case_id"]: r for r in pilot["cases"]}
+    supp_tex = (REPO / "paper/supplement.tex").read_text(encoding="utf-8")
+    for cid in (
+        "compact_s2.5_p30", "compact_s2.5_p45", "compact_s2.5_p60", "compact_s2.5_p90",
+        "compact_s6_p30", "compact_s6_p45", "compact_s6_p60", "compact_s6_p90",
+        "compact_s10_p30", "compact_s10_p45", "compact_s10_p90",
+        "compact_350km_p30", "compact_350km_p45", "compact_350km_p90",
+        "starlink_s2.5_p45", "starlink_s2.5_p90", "starlink_s6_p90", "starlink_s10_p90",
+    ):
+        r = by_cid[cid]
+        mc = r["independent_5d_particle_mc"]
+        dl = "---" if r["delta_lift_v3_minus_v2_pct"] is None else f"${r['delta_lift_v3_minus_v2_pct']:+.2f}$"
+        zd = "---" if not mc else f"${mc['drag_z_score']:.2f}$"
+        zl = "---" if (not mc or r["delta_lift_v3_minus_v2_pct"] is None) else f"${mc['lift_z_score']:.2f}$"
+        expected_row = (
+            f"\\texttt{{{cid.replace('_', r'\_')}}} & ${r['pitch_deg']:.0f}$ & "
+            f"${1e3*r['drag_v2_N']:.4f}$ & ${1e3*r['drag_v3_pair_N']:.4f}$ & "
+            f"${r['delta_drag_v3_minus_v2_pct']:+.3f}$ & {dl} & {zd} & {zl} \\\\"
+        )
+        assert expected_row in supp_tex, f"Table S3 mismatch for {cid}: expected {expected_row}"
+
+    print(
+        f"[PASS] manifest={checked} files | grazing={cd_graz:.8f} | "
+        f"V3-full_0deg={float(v3f_0['delta_full_minus_pair_N']):.6e} N | "
+        f"s40=+{float(hs40['v3_pair_excess_over_true_s_inf_pct']):.4f}% | "
+        f"Yates C={pct_df:.4f}% dF ({pct_fq:.4f}% Fq) | pilot=36 cases (Table S3 18/18 rows verified)"
+    )
     print("OVERALL: PASS")
     return 0
 

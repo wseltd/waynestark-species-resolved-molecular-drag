@@ -1,0 +1,29 @@
+{
+  "method": "v3_pair_kinetic",
+  "pitch_deg": 45.0,
+  "sideslip_deg": 0.0,
+  "surface_model": "sentman_diffuse",
+  "accommodation": 0.90,
+  "wall_temperature_k": 300.0,
+  "geometry": {
+    "name": "compact_deep_cavity_bus_array",
+    "bus_length_m": 1.2,
+    "bus_width_m": 1.0,
+    "bus_height_m": 0.2,
+    "array_width_m": 2.0,
+    "gap_m": 0.6,
+    "mass_kg": 120.0
+  },
+  "atmosphere": {
+    "state_label": "supplied_high_temperature_350km_O_He_N2_state",
+    "temperature_k": 1400.0,
+    "relative_speed_m_s": 7350.0,
+    "velocity_convention": "spacecraft_relative_to_atmosphere",
+    "number_densities_m3": {
+      "O": 3.5e14,
+      "N2": 4.0e13,
+      "He": 1.5e13,
+      "H": 2.0e11
+    }
+  }
+}
