@@ -186,19 +186,62 @@ def test_http_app_startup_openapi_and_cavity_force_parity() -> None:
         body = resp.json()
         assert body["data"] == expected
 
-    # 3. Unsupported pitch, sideslip, species, surface law, mismatched array_length_m, and unknown field return HTTP 422
+    # 3. Verify OpenAPI 422 contract and validate ALL representative HTTP 422 bodies against declared schema
+    from thermosphere_consequence.api.models import CavityUnsupportedResponse
+
+    resp_422_schema_ref = (
+        schema["paths"]["/cavity-force"]["post"]["responses"]["422"]["content"]["application/json"]["schema"]["$ref"]
+    )
+    assert resp_422_schema_ref == "#/components/schemas/CavityUnsupportedResponse"
+    oa_422 = schema["components"]["schemas"]["CavityUnsupportedResponse"]
+    oa_required = set(oa_422["required"])
+    oa_allowed = set(oa_422["properties"].keys())
+
+    def _assert_matches_openapi_422(resp_obj: object, label: str) -> dict:
+        assert resp_obj.status_code == 422, f"Expected 422 for {label}, got {resp_obj.status_code}: {resp_obj.text}"
+        body_422 = resp_obj.json()
+        assert oa_required.issubset(set(body_422.keys())), f"{label} missing required OpenAPI keys: {body_422}"
+        assert set(body_422.keys()).issubset(oa_allowed), f"{label} has extra keys outside OpenAPI schema: {body_422}"
+        validated = CavityUnsupportedResponse.model_validate(body_422)
+        assert validated.status == "unsupported_input"
+        assert isinstance(validated.reason, str) and validated.reason.strip()
+        assert isinstance(validated.supported_capability, dict)
+        assert isinstance(validated.provenance, dict)
+        return body_422
+
     compact = json.loads((REPO / "examples/compact_deep_cavity.json").read_text(encoding="utf-8"))
-    invalid_payloads = [
-        {**compact, "pitch_deg": 200.0},
-        {**compact, "sideslip_deg": 5.0},
-        {**compact, "surface_model": "cll"},
-        {**compact, "atmosphere": {**compact["atmosphere"], "number_densities_m3": {"CO2": 1e14}}},
-        {**compact, "geometry": {**compact["geometry"], "array_length_m": 12.0}},
-        {**compact, "geometry": {**compact["geometry"], "unexpected_dim_m": 4.0}},
+    missing_gap = json.loads(json.dumps(compact))
+    del missing_gap["geometry"]["gap_m"]
+    invalid_cases = [
+        ("pitch_200", {**compact, "pitch_deg": 200.0}),
+        ("sideslip_5", {**compact, "sideslip_deg": 5.0}),
+        ("surface_cll", {**compact, "surface_model": "cll"}),
+        ("species_co2", {**compact, "atmosphere": {**compact["atmosphere"], "number_densities_m3": {"CO2": 1e14}}}),
+        ("array_length_12", {**compact, "geometry": {**compact["geometry"], "array_length_m": 12.0}}),
+        ("unknown_geom_key", {**compact, "geometry": {**compact["geometry"], "unexpected_dim_m": 4.0}}),
+        ("unknown_top_key", {**compact, "unexpected_top_flag": True}),
+        ("missing_required_gap_m", missing_gap),
+        ("wrong_type_pitch", {**compact, "pitch_deg": "not-a-number"}),
     ]
-    for bad in invalid_payloads:
-        resp_bad = client.post("/cavity-force", json=bad)
-        assert resp_bad.status_code == 422, f"Expected 422 for {bad}, got {resp_bad.status_code}: {resp_bad.text}"
+    for label, bad in invalid_cases:
+        body_422 = _assert_matches_openapi_422(client.post("/cavity-force", json=bad), label)
+        if label == "unknown_geom_key":
+            assert body_422["field"] == "geometry.unexpected_dim_m"
+        elif label == "missing_required_gap_m":
+            assert body_422["field"] == "geometry.gap_m"
+
+    # Malformed JSON syntax also returns HTTP 422 conforming to CavityUnsupportedResponse
+    resp_malformed = client.post(
+        "/cavity-force",
+        content=b"{not valid json",
+        headers={"content-type": "application/json"},
+    )
+    _assert_matches_openapi_422(resp_malformed, "malformed_json")
+
+    # Other routes keep FastAPI's standard validation error envelope unchanged
+    resp_drag_bad = client.post("/drag", json={"unexpected": 1})
+    assert resp_drag_bad.status_code == 422
+    assert isinstance(resp_drag_bad.json().get("detail"), list)
 
 
 def test_transferability_pilot_evidence_consistency() -> None:

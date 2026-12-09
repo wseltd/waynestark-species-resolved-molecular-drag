@@ -29,10 +29,12 @@ import pathlib
 from typing import Any
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from .. import __version__
-from ..aerodynamics.parallel_cavity import evaluate_parallel_cavity_request
+from ..aerodynamics.parallel_cavity import UnsupportedInputError, evaluate_parallel_cavity_request
 from ..aerodynamics.sentman import (
     ACCOMMODATION_SENSITIVITY_RANGE,
     NOMINAL_ACCOMMODATION,
@@ -227,6 +229,40 @@ def create_app() -> FastAPI:
         description=OFFLINE_NOTE,
     )
 
+    @app.exception_handler(RequestValidationError)
+    async def _request_validation_failed(
+        request: Request,
+        exc: RequestValidationError,
+    ) -> JSONResponse:
+        """Normalise /cavity-force schema errors into CavityUnsupportedResponse; keep FastAPI default elsewhere."""
+        if request.url.path == "/cavity-force":
+            errors = exc.errors()
+            first = errors[0] if errors else {}
+            loc_parts = [str(part) for part in first.get("loc", ()) if part != "body"]
+            field = ".".join(loc_parts) if loc_parts else None
+            reasons = [
+                f"{'.'.join(str(p) for p in err.get('loc', ()) if p != 'body') or 'body'}: {err.get('msg', 'invalid input')}"
+                for err in errors
+            ]
+            payload = UnsupportedInputError(
+                "; ".join(reasons) or "request validation failed",
+                field=field,
+            ).to_dict()
+            payload["provenance"] = {
+                **payload["provenance"],
+                "validation_errors": [
+                    {
+                        "loc": [str(p) for p in err.get("loc", ())],
+                        "msg": str(err.get("msg", "")),
+                        "type": str(err.get("type", "")),
+                    }
+                    for err in errors
+                ],
+            }
+            validated = CavityUnsupportedResponse.model_validate(payload)
+            return JSONResponse(status_code=_VALIDATION_STATUS, content=validated.model_dump())
+        return await request_validation_exception_handler(request, exc)
+
     @app.exception_handler(ValueError)
     async def _domain_validation_failed(request: Request, exc: ValueError) -> JSONResponse:
         """Map a domain rejection to 422, preserving the message.
@@ -383,7 +419,10 @@ def create_app() -> FastAPI:
         responses={
             _VALIDATION_STATUS: {
                 "model": CavityUnsupportedResponse,
-                "description": "Unsupported geometry, flow, species, attitude, or surface-model input.",
+                "description": (
+                    "Unsupported or schema-invalid geometry, flow, species, attitude, "
+                    "surface-model, or request input."
+                ),
             }
         },
     )
