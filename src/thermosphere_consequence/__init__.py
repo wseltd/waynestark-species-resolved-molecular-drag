@@ -47,7 +47,7 @@ __all__ = [
     "starlink_reference_atmosphere",
 ]
 
-__version__ = "1.3.0"
+__version__ = "1.3.1"
 
 
 def __getattr__(name: str):

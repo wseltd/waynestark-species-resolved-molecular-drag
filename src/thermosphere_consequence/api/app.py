@@ -49,6 +49,8 @@ from ..providers.nrlmsise00 import MODEL_LICENCE, MODEL_REFERENCE, Nrlmsise00Pro
 from .models import (
     AtmosphereRequest,
     AtmosphereResponse,
+    CavityForceRequest,
+    CavityUnsupportedResponse,
     DragRequest,
     DragResponse,
     EpistemicStatus,
@@ -375,13 +377,22 @@ def create_app() -> FastAPI:
             caveats=caveats,
         )
 
-    @app.post("/cavity-force")
+    @app.post(
+        "/cavity-force",
+        response_model=ObjectEnvelope,
+        responses={
+            _VALIDATION_STATUS: {
+                "model": CavityUnsupportedResponse,
+                "description": "Unsupported geometry, flow, species, attitude, or surface-model input.",
+            }
+        },
+    )
     async def cavity_force(
-        payload: JsonObject,
+        payload: CavityForceRequest,
         _auth: None = Depends(require_api_key),
     ) -> ObjectEnvelope | JSONResponse:
         """Corrected Paper III parallel-cavity kinetic force solver (shared with CLI and Python API)."""
-        result = evaluate_parallel_cavity_request(payload)
+        result = evaluate_parallel_cavity_request(payload.model_dump(exclude_none=True))
         if result.get("status") != "ok":
             return JSONResponse(status_code=_VALIDATION_STATUS, content=result)
         return ObjectEnvelope(

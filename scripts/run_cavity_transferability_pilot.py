@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Bounded follow-up pilot on parallel-cavity transferability (Section 7).
 
-Pre-registered, CPU-only, single-threaded comparison of:
+Documented bounded pilot protocol (CPU-only, single-threaded) comparing:
   1. Continuous collimated exposed-area baseline (`v2_collimated_area`, mesh-free limit of
      hyperthermal panel shading such as ADBSat),
   2. Analytic-horizontal + adaptive 1D kinetic cavity quadrature (`v3_pair_kinetic`),
   3. An independently implemented 5D shifted-Maxwellian particle ray-tracing Monte Carlo
      solver (R=16 independent PCG64 replicates x 65,536 particles per cavity face,
-     Student-t df=15 95% CIs) with fully aligned physical and coordinate assumptions.
+     Student-t df=15 95% CIs) with fully aligned single-impact physical assumptions.
 
 Outputs versioned evidence to `evidence/cavity_transferability_pilot.json` without modifying
 any frozen Paper III historical artefacts.
@@ -246,7 +246,11 @@ def main() -> int:
         state_label="supplied_high_temperature_350km_O_He_N2_state",
     )
 
-    preregistration = {
+    pilot_protocol = {
+        "protocol_provenance": (
+            "Documented bounded pilot protocol embedded in scripts/run_cavity_transferability_pilot.py "
+            "and archived alongside completed outputs (not independently timestamped prior to execution)."
+        ),
         "question": (
             "How do cavity dimensions/aspect ratio (L_x/gap, (W_a-W_b)/(2*gap)), pitch incidence theta, "
             "and molecular speed ratio s determine disagreement between continuous collimated-area weighting "
@@ -265,11 +269,17 @@ def main() -> int:
         "geometries_tested": [compact_geom.to_dict(), starlink_geom.to_dict()],
         "parameter_range": {
             "pure_O_speed_ratios_s": [2.5, 4.0, 6.0, 8.0, 10.0],
+            "pure_O_sweep_scope_note": (
+                "Parametric speed-ratio stress test at fixed V_rel=7500 m/s (s=2.5 implies T_inf ~ 8660 K)."
+            ),
             "pitches_deg": [0.0, 30.0, 45.0, 60.0, 90.0],
             "surface_model": "sentman_diffuse",
             "accommodation": 0.90,
             "wall_temperature_k": 300.0,
             "multi_species_pilot_state": warm_350km_atm.state_label,
+            "multi_species_state_scope_note": (
+                "Illustrative caller-supplied 1400 K O/N2/He/H mixture, not an atmosphere-model archive output."
+            ),
         },
         "comparison_methods": {
             "simple_baseline": "v2_collimated_area (mesh-free continuous limit of hyperthermal geometric panel shading)",
@@ -279,13 +289,20 @@ def main() -> int:
         "aligned_assumptions": (
             "All three solvers share identical single-impact free-molecular physics (Kn >> 1), shifted Maxwellian "
             "incoming velocity distribution, exact same centred parallel-rectangle coordinates, Sentman diffuse "
-            "re-emission (alpha=0.90, T_w=300 K), and identical body-frame force and drag/lift sign conventions."
+            "re-emission (alpha=0.90, T_w=300 K), and identical body-frame force and drag/lift sign conventions. "
+            "The particle solver is independent for cavity integration while sharing exterior Sentman terms."
         ),
         "decision_criteria": {
-            "numerical_consistency": "Independent 5D MC agrees with V3-pair within sampling uncertainty (no systematic bias, max |z| <= 3.5 across pilot cases).",
+            "numerical_consistency": (
+                "Declared acceptance criterion: max |z| <= 3.5 Monte Carlo standard errors across tested pilot cases, "
+                "reported alongside observed individual 95% Student-t (df=15, t_0.975=2.13145) interval coverage."
+            ),
             "kinetic_materiality_threshold": "|delta_drag / drag_V2| >= 1.0% or |delta_lift / lift_V2| >= 2.0%.",
             "simpler_v2_adequate_regime": "Explicitly report all regimes where |delta_drag / drag_V2| < 0.5% and |delta_lift / lift_V2| < 1.0%.",
-            "epistemic_scope": "Agreement between numerical solvers establishes consistency under their shared single-impact model, not flight-data predictive accuracy.",
+            "epistemic_scope": (
+                "Agreement between numerical solvers establishes mathematical consistency under their shared "
+                "single-impact model, not flight-data predictive accuracy or low-speed scattering-law validation."
+            ),
         },
     }
 
@@ -382,21 +399,53 @@ def main() -> int:
     lift_rows = [r for r in compact_rows if r["delta_lift_v3_minus_v2_pct"] is not None]
     max_compact_lift_row = max(lift_rows, key=lambda r: abs(r["delta_lift_v3_minus_v2_pct"]))
 
-    mean_v2_ms = 1000.0 * float(np.mean([r["runtime_v2_s"] for r in results_rows]))
-    mean_v3_ms = 1000.0 * float(np.mean([r["runtime_v3_pair_s"] for r in results_rows]))
-    mean_mc_ms = 1000.0 * float(np.mean([r["independent_5d_particle_mc"]["runtime_s"] for r in results_rows if r["independent_5d_particle_mc"]]))
-    speedup = mean_mc_ms / max(mean_v3_ms, 1e-9)
+    mc_rows = [r for r in results_rows if r["independent_5d_particle_mc"] is not None]
+    t_crit_95 = float(student_t.ppf(0.975, df=15))
+    drag_in_ci95 = [r["case_id"] for r in mc_rows if r["independent_5d_particle_mc"]["drag_z_score"] <= t_crit_95]
+    drag_out_ci95 = [r["case_id"] for r in mc_rows if r["independent_5d_particle_mc"]["drag_z_score"] > t_crit_95]
+    nonzero_lift_mc_rows = [r for r in mc_rows if abs(r["lift_v3_pair_N"]) > 1e-12]
+    lift_in_ci95 = [r["case_id"] for r in nonzero_lift_mc_rows if r["independent_5d_particle_mc"]["lift_z_score"] <= t_crit_95]
+    lift_out_ci95 = [r["case_id"] for r in nonzero_lift_mc_rows if r["independent_5d_particle_mc"]["lift_z_score"] > t_crit_95]
+    sym_zero_lift_mc_count = len(mc_rows) - len(nonzero_lift_mc_rows)
+
+    mean_v2_all36_ms = 1000.0 * float(np.mean([r["runtime_v2_s"] for r in results_rows]))
+    mean_v3_all36_ms = 1000.0 * float(np.mean([r["runtime_v3_pair_s"] for r in results_rows]))
+    mean_v2_matched27_ms = 1000.0 * float(np.mean([r["runtime_v2_s"] for r in mc_rows]))
+    mean_v3_matched27_ms = 1000.0 * float(np.mean([r["runtime_v3_pair_s"] for r in mc_rows]))
+    mean_mc_ms = 1000.0 * float(np.mean([r["independent_5d_particle_mc"]["runtime_s"] for r in mc_rows]))
+    matched_speedup = mean_mc_ms / max(mean_v3_matched27_ms, 1e-9)
+    per_case_ratios = [
+        r["independent_5d_particle_mc"]["runtime_s"] / max(r["runtime_v3_pair_s"], 1e-12)
+        for r in mc_rows
+    ]
+    median_per_case_speedup = float(np.median(per_case_ratios))
 
     summary = {
         "total_cases": len(results_rows),
         "mc_verified_cases": len(mc_z_drag_all),
+        "acceptance_threshold_se": 3.5,
+        "all_pass_3p5_se_criterion": bool(max(mc_z_drag_all) <= 3.5 and max(mc_z_lift_all) <= 3.5),
+        "student_t_95_critical_df15": t_crit_95,
+        "mc_drag_within_individual_ci95_count": len(drag_in_ci95),
+        "mc_drag_outside_individual_ci95_cases": drag_out_ci95,
+        "mc_nonzero_lift_cases": len(nonzero_lift_mc_rows),
+        "mc_nonzero_lift_within_individual_ci95_count": len(lift_in_ci95),
+        "mc_nonzero_lift_outside_individual_ci95_cases": lift_out_ci95,
+        "mc_symmetry_zero_lift_cases_excluded_from_lift_coverage": sym_zero_lift_mc_count,
         "max_mc_drag_z_score": max(mc_z_drag_all) if mc_z_drag_all else None,
         "median_mc_drag_z_score": float(np.median(mc_z_drag_all)) if mc_z_drag_all else None,
         "max_mc_lift_z_score": max(mc_z_lift_all) if mc_z_lift_all else None,
-        "mean_runtime_v2_ms": mean_v2_ms,
-        "mean_runtime_v3_pair_ms": mean_v3_ms,
-        "mean_runtime_mc_ms": mean_mc_ms,
-        "v3_speedup_over_mc": speedup,
+        "mean_runtime_v2_all36_ms": mean_v2_all36_ms,
+        "mean_runtime_v3_pair_all36_ms": mean_v3_all36_ms,
+        "mean_runtime_v2_matched27_ms": mean_v2_matched27_ms,
+        "mean_runtime_v3_pair_matched27_ms": mean_v3_matched27_ms,
+        "mean_runtime_mc_matched27_ms": mean_mc_ms,
+        "v3_speedup_over_mc_matched27": matched_speedup,
+        "median_per_case_v3_speedup_over_mc": median_per_case_speedup,
+        "runtime_comparison_scope": (
+            "Implementation-specific single-threaded CPU timing ratio across the exact same 27 MC-verified cases "
+            "at the fixed 16x65,536 (1.05e6) particles-per-face sampling budget; equal statistical error was not matched."
+        ),
         "compact_max_abs_drag_delta_pct": max_compact_drag_row["delta_drag_v3_minus_v2_pct"],
         "compact_max_abs_drag_case": max_compact_drag_row["case_id"],
         "compact_max_abs_lift_delta_pct": max_compact_lift_row["delta_lift_v3_minus_v2_pct"],
@@ -406,12 +455,16 @@ def main() -> int:
         "compact_cases_within_0p5pct_drag": sum(1 for r in compact_rows if abs(r["delta_drag_v3_minus_v2_pct"]) < 0.5),
         "compact_cases_total": len(compact_rows),
         "interpretation": (
-            f"Independent 5D shifted-Maxwellian particle ray-tracing MC agrees with V3-pair across all {len(mc_z_drag_all)} verified "
-            f"cases on both geometries (median |z_drag|={float(np.median(mc_z_drag_all)):.2f}, max |z_drag|={max(mc_z_drag_all):.2f}, "
-            f"max |z_lift|={max(mc_z_lift_all):.2f}), establishing mathematical consistency under the shared single-impact model "
-            f"(not empirical flight accuracy) while V3-pair executes ~{speedup:.0f}x faster than 1M-particle MC "
-            f"({mean_v3_ms:.2f} ms vs {mean_mc_ms:.1f} ms per evaluation). Comparing V3-pair "
-            "against continuous collimated V2 reveals three distinct physical regimes governed by cavity aspect "
+            f"All {len(mc_z_drag_all)} MC-verified drag comparisons and all {len(nonzero_lift_mc_rows)} nonzero-lift comparisons "
+            f"pass the declared 3.5-SE acceptance criterion (median |z_drag|={float(np.median(mc_z_drag_all)):.2f}, "
+            f"max |z_drag|={max(mc_z_drag_all):.2f}, max |z_lift|={max(mc_z_lift_all):.2f}); "
+            f"{len(drag_in_ci95)}/{len(mc_z_drag_all)} drag comparisons and {len(lift_in_ci95)}/{len(nonzero_lift_mc_rows)} "
+            f"nonzero-lift comparisons ({sym_zero_lift_mc_count} symmetry-zero-lift cases excluded) lie within their individual "
+            f"95% Student-t (df=15, t={t_crit_95:.3f}) intervals. This supports mathematical consistency under the shared "
+            f"single-impact model (not empirical flight accuracy). Across the exact same 27 MC-verified cases on one CPU core, "
+            f"V3-pair executes ~{matched_speedup:.0f}x faster ({mean_v3_matched27_ms:.2f} ms vs {mean_mc_ms:.1f} ms matched mean; "
+            f"median per-case ratio {median_per_case_speedup:.1f}x) at the fixed 1.05e6-particle-per-face sampling budget. "
+            "Comparing V3-pair against continuous collimated V2 reveals three distinct physical regimes governed by cavity aspect "
             "ratio and molecular speed ratio s: (1) near the geometric unshadowing angle theta_crit = arctan(gap/L_x) "
             "(26.6 deg on compact_deep_cavity; tested at 30 deg), steeper thermal trajectories strike the overhanging "
             "array and reduce flux below V2 (drag -5.25% at s=2.5 to -0.54% at s=10; lift -14.3% to -2.1%); "
@@ -420,7 +473,7 @@ def main() -> int:
             "normal pressure |F_z| so the two effects cancel to <0.13% in drag for s>=4 (making V2 adequate for "
             "scalar drag there) while reinforcing in perpendicular lift (-1.4% to -15.2% relative to V2); "
             "(3) at broadside (90 deg), where V2 sets bus-top exposure to zero, thermal spillover adds +1.39% to "
-            "+5.16% drag on compact_deep_cavity (+2.19% on the 350 km multi-species state) versus +0.32% to +1.18% "
+            "+5.16% drag on compact_deep_cavity (+2.19% on the illustrative 350 km multi-species state) versus +0.32% to +1.18% "
             "on the wider-overhang starlink_like_proxy."
         ),
     }
@@ -429,7 +482,7 @@ def main() -> int:
         "schema": "waynestark-cavity-transferability-pilot/1",
         "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "package_version": __version__,
-        "preregistration": preregistration,
+        "pilot_protocol": pilot_protocol,
         "summary": summary,
         "cases": results_rows,
     }

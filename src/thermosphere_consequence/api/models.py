@@ -31,7 +31,7 @@ from __future__ import annotations
 
 import datetime as _dt
 from enum import StrEnum
-from typing import Self
+from typing import Any, Self
 
 from pydantic import BaseModel, ConfigDict, ValidationInfo, field_validator, model_validator
 
@@ -41,6 +41,10 @@ __all__ = [
     "AP_HISTORY_LENGTH",
     "AtmosphereRequest",
     "AtmosphereResponse",
+    "CavityAtmosphereRequest",
+    "CavityForceRequest",
+    "CavityGeometryRequest",
+    "CavityUnsupportedResponse",
     "DragRequest",
     "DragResponse",
     "DriverRequest",
@@ -243,6 +247,57 @@ class DragResponse(_ApiModel):
     inverse_ballistic_coefficient_m2_kg: float
     geometry: str
     caveats: list[str]
+
+
+class CavityGeometryRequest(_ApiModel):
+    """Centred parallel-rectangle bus-plus-array geometry request (extra fields forbidden)."""
+
+    bus_length_m: float
+    bus_width_m: float
+    bus_height_m: float
+    array_width_m: float
+    gap_m: float
+    mass_kg: float | None = None
+    name: str | None = None
+    array_length_m: float | None = None
+
+
+class CavityAtmosphereRequest(_ApiModel):
+    """Caller-supplied neutral atmospheric state for parallel-cavity force evaluation."""
+
+    number_densities_m3: dict[str, float]
+    temperature_k: float
+    relative_speed_m_s: float
+    velocity_convention: str = "spacecraft_relative_to_atmosphere"
+    state_label: str | None = None
+
+
+class CavityForceRequest(_ApiModel):
+    """Strict typed wire request for ``POST /cavity-force`` (extra/misspelled fields rejected with HTTP 422)."""
+
+    preset: str | None = None
+    geometry: CavityGeometryRequest | None = None
+    atmosphere: CavityAtmosphereRequest | None = None
+    pitch_deg: float = 90.0
+    sideslip_deg: float = 0.0
+    method: str = "v3_pair_kinetic"
+    surface_model: str = "sentman_diffuse"
+    accommodation: float = 0.998
+    wall_temperature_k: float = 300.0
+    mass_kg: float | None = None
+    quad_epsabs: float = 1e-13
+    quad_epsrel: float = 1e-12
+    quad_limit: int = 200
+
+
+class CavityUnsupportedResponse(_ApiModel):
+    """Structured HTTP 422 error response emitted when a cavity request falls outside supported capability."""
+
+    status: str
+    field: str | None = None
+    reason: str
+    supported_capability: dict[str, Any]
+    provenance: dict[str, Any]
 
 
 class ProvenanceEnvelope[DataT](_ApiModel):

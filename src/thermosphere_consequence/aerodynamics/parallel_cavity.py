@@ -787,16 +787,89 @@ def compute_parallel_cavity_forces(
     return ParallelCavityForceResult(payload=payload)
 
 
+_ALLOWED_REQUEST_KEYS: frozenset[str] = frozenset({
+    "preset",
+    "geometry",
+    "atmosphere",
+    "pitch_deg",
+    "sideslip_deg",
+    "method",
+    "surface_model",
+    "accommodation",
+    "wall_temperature_k",
+    "mass_kg",
+    "quad_epsabs",
+    "quad_epsrel",
+    "quad_limit",
+})
+
+_ALLOWED_GEOMETRY_KEYS: frozenset[str] = frozenset({
+    "bus_length_m",
+    "bus_width_m",
+    "bus_height_m",
+    "array_width_m",
+    "array_length_m",
+    "gap_m",
+    "mass_kg",
+    "name",
+})
+
+_ALLOWED_ATMOSPHERE_KEYS: frozenset[str] = frozenset({
+    "number_densities_m3",
+    "temperature_k",
+    "relative_speed_m_s",
+    "velocity_convention",
+    "state_label",
+})
+
+
 def evaluate_parallel_cavity_request(request: Mapping[str, Any]) -> dict[str, Any]:
-    """Evaluate a JSON-like request mapping, returning a structured unsupported-input dict when out of scope."""
+    """Evaluate a JSON-like request mapping, rejecting unknown/unsupported fields explicitly."""
     try:
         if not isinstance(request, Mapping):
             raise UnsupportedInputError("request must be a JSON object/mapping")
+
+        unknown_top = sorted(str(k) for k in request.keys() if str(k) not in _ALLOWED_REQUEST_KEYS)
+        if unknown_top:
+            raise UnsupportedInputError(
+                f"unsupported/unknown top-level request field(s): {unknown_top}; "
+                f"supported fields are {sorted(_ALLOWED_REQUEST_KEYS)}",
+                field=unknown_top[0],
+            )
+
         preset = request.get("preset")
+        if preset is not None and preset != "starlink-reference":
+            raise UnsupportedInputError(
+                f"unsupported preset {preset!r}; supported presets: ['starlink-reference']",
+                field="preset",
+            )
         geom_raw = request.get("geometry")
         if preset == "starlink-reference" and geom_raw is None:
             geom = starlink_like_cavity(mass_kg=request.get("mass_kg", 297.0))
         elif isinstance(geom_raw, Mapping):
+            unknown_geom = sorted(str(k) for k in geom_raw.keys() if str(k) not in _ALLOWED_GEOMETRY_KEYS)
+            if unknown_geom:
+                raise UnsupportedInputError(
+                    f"unsupported/unknown geometry field(s): {unknown_geom}; "
+                    "implemented parallel-rectangle family accepts "
+                    "bus_length_m, bus_width_m, bus_height_m, array_width_m, gap_m, optional mass_kg, optional name "
+                    "(and optional array_length_m strictly equal to bus_length_m)",
+                    field=f"geometry.{unknown_geom[0]}",
+                )
+            if "array_length_m" in geom_raw and geom_raw["array_length_m"] is not None:
+                arr_len = _require_finite_float(geom_raw["array_length_m"], "geometry.array_length_m")
+                bus_len = _require_finite_float(geom_raw.get("bus_length_m"), "geometry.bus_length_m")
+                if arr_len <= 0.0:
+                    raise UnsupportedInputError(
+                        f"geometry.array_length_m must be > 0, got {arr_len}",
+                        field="geometry.array_length_m",
+                    )
+                if abs(arr_len - bus_len) > 1e-12 * max(1.0, abs(bus_len)):
+                    raise UnsupportedInputError(
+                        f"unsupported geometry: array_length_m ({arr_len} m) != bus_length_m ({bus_len} m); "
+                        "implemented centred parallel-rectangle cavity formulation requires equal bus and array x-length",
+                        field="geometry.array_length_m",
+                    )
             geom = ParallelCavityGeometry(
                 bus_length_m=geom_raw.get("bus_length_m"),  # type: ignore[arg-type]
                 bus_width_m=geom_raw.get("bus_width_m"),  # type: ignore[arg-type]
@@ -815,6 +888,13 @@ def evaluate_parallel_cavity_request(request: Mapping[str, Any]) -> dict[str, An
         if preset == "starlink-reference" and atm_raw is None:
             atm = starlink_reference_atmosphere()
         elif isinstance(atm_raw, Mapping):
+            unknown_atm = sorted(str(k) for k in atm_raw.keys() if str(k) not in _ALLOWED_ATMOSPHERE_KEYS)
+            if unknown_atm:
+                raise UnsupportedInputError(
+                    f"unsupported/unknown atmosphere field(s): {unknown_atm}; "
+                    f"supported fields are {sorted(_ALLOWED_ATMOSPHERE_KEYS)}",
+                    field=f"atmosphere.{unknown_atm[0]}",
+                )
             atm = CavityAtmosphereState(
                 number_densities_m3=atm_raw.get("number_densities_m3"),  # type: ignore[arg-type]
                 temperature_k=atm_raw.get("temperature_k"),  # type: ignore[arg-type]

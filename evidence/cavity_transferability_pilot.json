@@ -1,8 +1,10 @@
 {
   "schema": "waynestark-cavity-transferability-pilot/1",
   "generated_utc": "2026-12-09T13:05:33.906504+00:00",
-  "package_version": "1.3.0",
-  "preregistration": {
+  "summary_reaggregated_utc": "2026-12-09T15:15:00+00:00",
+  "package_version": "1.3.1",
+  "pilot_protocol": {
+    "protocol_provenance": "Documented bounded pilot protocol embedded in scripts/run_cavity_transferability_pilot.py and archived alongside completed outputs (not independently timestamped prior to execution).",
     "question": "How do cavity dimensions/aspect ratio (L_x/gap, (W_a-W_b)/(2*gap)), pitch incidence theta, and molecular speed ratio s determine disagreement between continuous collimated-area weighting (V2) and kinetic velocity-space cavity integration (V3-pair) in both drag and perpendicular lift, and does an independent 5D shifted-Maxwellian particle ray-tracing MC solver verify V3-pair on a second supported geometry?",
     "physical_reasoning": "Incoming molecules follow a shifted Maxwellian with thermal angular spread ~ 1/s around the bulk velocity vector. When the lateral thermal excursion across the cavity gap (~ gap/s) is comparable to the array overhang (W_a - W_b)/2 or cavity length L_x \u2014 especially near broadside (90 deg) where V2 sets bus-top exposure to zero, or at lower molecular speed ratios (s ~ 2.5-5) and compact deep cavities \u2014 thermal spillover increases bus-top momentum flux and reduces shadowing compared with collimated V2. At high speed ratios (s >= 8) and wide overhangs, thermal spillover shrinks and V2 should approximate V3-pair closely.",
     "geometries_tested": [
@@ -73,31 +75,52 @@
       "surface_model": "sentman_diffuse",
       "accommodation": 0.9,
       "wall_temperature_k": 300.0,
-      "multi_species_pilot_state": "supplied_high_temperature_350km_O_He_N2_state"
+      "multi_species_pilot_state": "supplied_high_temperature_350km_O_He_N2_state",
+      "pure_O_sweep_scope_note": "Parametric speed-ratio stress test at fixed V_rel=7500 m/s (s=2.5 implies T_inf ~ 8660 K).",
+      "multi_species_state_scope_note": "Illustrative caller-supplied 1400 K O/N2/He/H mixture, not an atmosphere-model archive output."
     },
     "comparison_methods": {
       "simple_baseline": "v2_collimated_area (mesh-free continuous limit of hyperthermal geometric panel shading)",
       "kinetic_method": "v3_pair_kinetic (exact analytic horizontal moments + adaptive 1D quadrature, epsrel=1e-12)",
       "independent_verifier": "independent 5D shifted-Maxwellian particle ray-tracing MC (R=16 replicates x 65,536 particles/face, df=15 Student-t 95% CI)"
     },
-    "aligned_assumptions": "All three solvers share identical single-impact free-molecular physics (Kn >> 1), shifted Maxwellian incoming velocity distribution, exact same centred parallel-rectangle coordinates, Sentman diffuse re-emission (alpha=0.90, T_w=300 K), and identical body-frame force and drag/lift sign conventions.",
+    "aligned_assumptions": "All three solvers share identical single-impact free-molecular physics (Kn >> 1), shifted Maxwellian incoming velocity distribution, exact same centred parallel-rectangle coordinates, Sentman diffuse re-emission (alpha=0.90, T_w=300 K), and identical body-frame force and drag/lift sign conventions. The particle solver is independent for cavity integration while sharing exterior Sentman terms.",
     "decision_criteria": {
-      "numerical_consistency": "Independent 5D MC agrees with V3-pair within sampling uncertainty (no systematic bias, max |z| <= 3.5 across pilot cases).",
+      "numerical_consistency": "Declared acceptance criterion: max |z| <= 3.5 Monte Carlo standard errors across tested pilot cases, reported alongside observed individual 95% Student-t (df=15, t_0.975=2.13145) interval coverage.",
       "kinetic_materiality_threshold": "|delta_drag / drag_V2| >= 1.0% or |delta_lift / lift_V2| >= 2.0%.",
       "simpler_v2_adequate_regime": "Explicitly report all regimes where |delta_drag / drag_V2| < 0.5% and |delta_lift / lift_V2| < 1.0%.",
-      "epistemic_scope": "Agreement between numerical solvers establishes consistency under their shared single-impact model, not flight-data predictive accuracy."
+      "epistemic_scope": "Agreement between numerical solvers establishes mathematical consistency under their shared single-impact model, not flight-data predictive accuracy or low-speed scattering-law validation."
     }
   },
   "summary": {
     "total_cases": 36,
     "mc_verified_cases": 27,
+    "acceptance_threshold_se": 3.5,
+    "all_pass_3p5_se_criterion": true,
+    "student_t_95_critical_df15": 2.131449545559776,
+    "mc_drag_within_individual_ci95_count": 25,
+    "mc_drag_outside_individual_ci95_cases": [
+      "compact_s6_p0",
+      "compact_s6_p45"
+    ],
+    "mc_nonzero_lift_cases": 15,
+    "mc_nonzero_lift_within_individual_ci95_count": 13,
+    "mc_nonzero_lift_outside_individual_ci95_cases": [
+      "compact_s6_p30",
+      "compact_350km_p45"
+    ],
+    "mc_symmetry_zero_lift_cases_excluded_from_lift_coverage": 12,
     "max_mc_drag_z_score": 3.102023825533672,
     "median_mc_drag_z_score": 0.45135262514159724,
     "max_mc_lift_z_score": 2.3760030259777913,
-    "mean_runtime_v2_ms": 0.27937881855501073,
-    "mean_runtime_v3_pair_ms": 3.381867944780323,
-    "mean_runtime_mc_ms": 134.1188829737129,
-    "v3_speedup_over_mc": 39.65822591645426,
+    "mean_runtime_v2_all36_ms": 0.27937881855501073,
+    "mean_runtime_v3_pair_all36_ms": 3.381867944780323,
+    "mean_runtime_v2_matched27_ms": 0.2906988202421753,
+    "mean_runtime_v3_pair_matched27_ms": 3.726437066992124,
+    "mean_runtime_mc_matched27_ms": 134.1188829737129,
+    "v3_speedup_over_mc_matched27": 35.99118422304927,
+    "median_per_case_v3_speedup_over_mc": 37.14880760559043,
+    "runtime_comparison_scope": "Implementation-specific single-threaded CPU timing ratio across the exact same 27 MC-verified cases at the fixed 16x65,536 (1.05e6) particles-per-face sampling budget; equal statistical error was not matched.",
     "compact_max_abs_drag_delta_pct": -5.24684861035917,
     "compact_max_abs_drag_case": "compact_s2.5_p30",
     "compact_max_abs_lift_delta_pct": -15.23664868898597,
@@ -106,7 +129,7 @@
     "starlink_max_abs_drag_case": "starlink_s2.5_p90",
     "compact_cases_within_0p5pct_drag": 16,
     "compact_cases_total": 30,
-    "interpretation": "Independent 5D shifted-Maxwellian particle ray-tracing MC agrees with V3-pair across all 27 verified cases on both geometries (median |z_drag|=0.45, max |z_drag|=3.10, max |z_lift|=2.38), establishing mathematical consistency under the shared single-impact model (not empirical flight accuracy) while V3-pair executes ~40x faster than 1M-particle MC (3.38 ms vs 134.1 ms per evaluation). Comparing V3-pair against continuous collimated V2 reveals three distinct physical regimes governed by cavity aspect ratio and molecular speed ratio s: (1) near the geometric unshadowing angle theta_crit = arctan(gap/L_x) (26.6 deg on compact_deep_cavity; tested at 30 deg), steeper thermal trajectories strike the overhanging array and reduce flux below V2 (drag -5.25% at s=2.5 to -0.54% at s=10; lift -14.3% to -2.1%); (2) at interior oblique pitches (45-60 deg), velocity-space filtering selectively passes shallower high-|c_x| molecules while blocking steeper high-u molecules, increasing shear |F_x| and decreasing normal pressure |F_z| so the two effects cancel to <0.13% in drag for s>=4 (making V2 adequate for scalar drag there) while reinforcing in perpendicular lift (-1.4% to -15.2% relative to V2); (3) at broadside (90 deg), where V2 sets bus-top exposure to zero, thermal spillover adds +1.39% to +5.16% drag on compact_deep_cavity (+2.19% on the 350 km multi-species state) versus +0.32% to +1.18% on the wider-overhang starlink_like_proxy."
+    "interpretation": "All 27 MC-verified drag comparisons and all 15 nonzero-lift comparisons pass the declared 3.5-SE acceptance criterion (median |z_drag|=0.45, max |z_drag|=3.10, max |z_lift|=2.38); 25/27 drag comparisons and 13/15 nonzero-lift comparisons (12 symmetry-zero-lift cases excluded) lie within their individual 95% Student-t (df=15, t=2.131) intervals. This supports mathematical consistency under the shared single-impact model (not empirical flight accuracy). Across the exact same 27 MC-verified cases on one CPU core, V3-pair executes ~36x faster (3.73 ms vs 134.1 ms matched mean; median per-case ratio 37.1x) at the fixed 1.05e6-particle-per-face sampling budget. Comparing V3-pair against continuous collimated V2 reveals three distinct physical regimes governed by cavity aspect ratio and molecular speed ratio s: (1) near theta_crit = arctan(gap/L_x) (26.6 deg on compact_deep_cavity; tested at 30 deg), steeper thermal trajectories strike the overhanging array and reduce flux below V2 (drag -5.25% at s=2.5 to -0.54% at s=10; lift -14.3% to -2.1%); (2) at interior oblique pitches (45-60 deg), velocity-space filtering raises shear |F_x| and lowers normal pressure |F_z| so drag cancels to <0.13% for s>=4 while perpendicular lift shifts by -1.4% to -15.2% relative to V2; (3) at broadside (90 deg), where V2 sets bus-top exposure to zero, thermal spillover adds +1.39% to +5.16% drag on compact_deep_cavity (+2.19% on the illustrative 350 km multi-species state) versus +0.32% to +1.18% on the wider-overhang starlink_like_proxy."
   },
   "cases": [
     {

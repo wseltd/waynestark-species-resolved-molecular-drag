@@ -4,29 +4,39 @@ Standalone open-source reproducibility and solver repository for **Paper III**:
 
 > **Species-Resolved Free-Molecular Forces on a Faceted Spacecraft Proxy: Incidence, Cavity Shadowing and Surface Sensitivities**  
 > Onur A. W. Aydogan — Waynestark Enterprises Limited  
-> Release: `v1.3.0` (prior tags `v1.0.0` and `v1.2.0` preserved; see `CHANGELOG.md` and `CITATION.cff`)
+> Release: `v1.3.1` (prior tags `v1.0.0` and `v1.2.0` preserved; see `CHANGELOG.md` and `CITATION.cff`)
 
 ## What This Repository Provides
 - **Compiled Manuscript & Companion Supplement:**
   - Compact two-column manuscript PDF and source ([`paper/Paper3_Species_Resolved_Free_Molecular_Forces.pdf`](paper/Paper3_Species_Resolved_Free_Molecular_Forces.pdf), `paper/main.tex`, `paper/figures/factorial_decomposition.pdf`).
   - Companion Supplementary Material PDF and source ([`paper/Paper3_Supplementary_Material.pdf`](paper/Paper3_Supplementary_Material.pdf), `paper/supplement.tex`), archiving the coded Walker–Mehta–Koller CLL species constants, specular-endpoint residual checks, full six-part quadrature/5D Monte Carlo verification audit, and the bounded parallel-cavity transferability pilot table (Table S3).
-- **Documented, Shared Parallel-Cavity Kinetic Force Solver (`v1.3.0`):**
-  - One shared implementation (`src/thermosphere_consequence/aerodynamics/parallel_cavity.py`) backing the Python API (`compute_parallel_cavity_forces`, `evaluate_parallel_cavity_request`), the CLI (`thermosphere-consequence cavity-force`), and the HTTP API (`POST /cavity-force`).
+- **Documented, Shared Parallel-Cavity Kinetic Force Solver (`v1.3.1`):**
+  - One shared implementation (`src/thermosphere_consequence/aerodynamics/parallel_cavity.py`) backing the Python API (`compute_parallel_cavity_forces`, `evaluate_parallel_cavity_request`), the CLI (`thermosphere-consequence cavity-force`), and the optional HTTP API (`POST /cavity-force`, with typed OpenAPI schemas and strict `extra="forbid"` validation).
   - Explicit method selection: corrected kinetic cavity quadrature (`v3_pair_kinetic`, default), continuous collimated exposed-area baseline (`v2_collimated_area`), and explicit legacy reproduction mode (`v1_legacy_centroid`).
   - Zero atmosphere-package dependency when using caller-supplied species densities and temperature.
 - **Frozen Paper III Evidence & Bounded Transferability Pilot:**
   - Frozen Paper III evidence (`evidence/referee_revision_diagnostics.json`, `results/species_resolved_gsi/`) preserved unchanged.
-  - Pre-registered 36-case bounded transferability follow-up (`scripts/run_cavity_transferability_pilot.py` -> `evidence/cavity_transferability_pilot.json`) comparing `V2`, `V3-pair`, and an independent 5D shifted-Maxwellian particle ray-tracing Monte Carlo solver across a second compact cavity geometry.
+  - Documented bounded 36-case transferability follow-up (`scripts/run_cavity_transferability_pilot.py` -> `evidence/cavity_transferability_pilot.json`) comparing `V2`, `V3-pair`, and a separately implemented 5D shifted-Maxwellian particle ray-tracing Monte Carlo solver across a second compact cavity geometry (`25/27` drag and `13/15` nonzero-lift comparisons within individual 95% Student-$t$ intervals, all passing the `3.5`-SE acceptance criterion; `~36x` matched 27-case CPU speedup at the fixed `1.05e6`-particle/face budget).
 - **Verification Suite:** `verify_all_claims.py`, `tests/test_standalone_paper3.py`, and `MANIFEST.sha256`.
 
-## Quick Start (Offline Clean Install & Verification)
+## Quick Start (Clean Install & Verification)
+
+### Core Python & CLI + Tests
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 pip install -r requirements.portable.txt
-pip install --no-deps -e .
+pip install -e ".[test]"
 python verify_all_claims.py
 pytest -q
+```
+
+### Optional HTTP API (`POST /cavity-force`, OpenAPI `/openapi.json`)
+HTTP dependencies (`fastapi`, `uvicorn`, `httpx`) are optional so Python/CLI-only users do not require a web stack. Install with the `api` extra to run the offline HTTP server or HTTP parity tests:
+```bash
+pip install -e ".[api,test]"
+pytest -q
+uvicorn thermosphere_consequence.api.app:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
 ## Using the Corrected Parallel-Cavity Force Calculation
@@ -35,7 +45,7 @@ pytest -q
 - **Geometry family (`ParallelCavityGeometry`):** Centred parallel rectangular bus (`[-L_x/2, L_x/2] x [-W_b/2, W_b/2] x [-H_b/2, H_b/2]`) plus zero-thickness planar array at `z_arr = H_b/2 + gap_m` spanning `[-L_x/2, L_x/2] x [-W_a/2, W_a/2]`, requiring finite `bus_length_m > 0`, `array_width_m >= bus_width_m > 0`, `bus_height_m > 0`, and `gap_m > 0`.
 - **Attitude & flow convention:** Pitch `pitch_deg` in `[0, 180]` deg in the body `x-z` plane (`sideslip_deg = 0.0`), with spacecraft velocity unit vector `u_sc = (cos(theta), 0, sin(theta))` and incoming relative flow unit vector `u_flow = -u_sc` under `velocity_convention = "spacecraft_relative_to_atmosphere"` (`v_rel = v_eci - omega_earth x r_eci - u_wind`).
 - **Atmosphere:** Caller-supplied local neutral species number densities (`m^-3`, any recognised species in `domain/species.py`), neutral temperature `temperature_k > 0` (`K`), and `relative_speed_m_s > 0` (`m/s`). To evaluate another epoch, altitude, or location, supply updated species densities and temperature directly from any external model (e.g. NRLMSIS, JB2008, TIE-GCM, or WAM-IPE) without installing Fortran packages here.
-- **Surface model:** Diffuse Sentman re-emission (`surface_model = "sentman_diffuse"`) with caller-supplied `accommodation` in `[0, 1]` and `wall_temperature_k > 0` (`K`). Requests outside the implemented family (e.g. `array_width_m < bus_width_m`, non-zero sideslip, non-finite inputs, unknown species, or `"cll"`) return an explicit structured `status: "unsupported_input"` response (CLI exit code `2`, Python `UnsupportedInputError`).
+- **Surface model:** Diffuse Sentman re-emission (`surface_model = "sentman_diffuse"`) with caller-supplied `accommodation` in `[0, 1]` and `wall_temperature_k > 0` (`K`). Requests outside the implemented family (e.g. `array_width_m < bus_width_m`, mismatched `geometry.array_length_m != bus_length_m`, unknown/misspelled fields, non-zero sideslip, non-finite inputs, unknown species, or `"cll"`) are rejected explicitly with `status: "unsupported_input"` (CLI exit code `2`, Python `UnsupportedInputError`, HTTP `422`) rather than silently ignored.
 - **Compatibility note on HTTP endpoints:** `POST /cavity-force` invokes the shared parallel-cavity solver; `POST /drag` is retained strictly for backward compatibility and computes only the legacy scalar species-weighted effective `C_D`.
 
 ### Runnable CLI Examples (Supplied Atmospheric States)

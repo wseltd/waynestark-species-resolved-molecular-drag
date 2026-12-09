@@ -125,23 +125,97 @@ def test_unsupported_inputs_rejected_explicitly() -> None:
             velocity_convention="atmosphere_relative_to_spacecraft",
         )
 
-    # Non-zero sideslip & unsupported surface model via structured request interface
+    # Non-zero sideslip, unsupported surface model, mismatched array_length_m, and unknown keys rejected explicitly
     r_side = evaluate_parallel_cavity_request({"preset": "starlink-reference", "sideslip_deg": 5.0})
     assert r_side["status"] == "unsupported_input" and r_side["field"] == "sideslip_deg"
     r_cll = evaluate_parallel_cavity_request({"preset": "starlink-reference", "surface_model": "cll"})
     assert r_cll["status"] == "unsupported_input" and r_cll["field"] == "surface_model"
+
+    # R4 counterexample: mismatched geometry.array_length_m=12.0 on 1.2 m bus MUST be rejected, never silently ignored
+    compact = json.loads((REPO / "examples/compact_deep_cavity.json").read_text(encoding="utf-8"))
+    bad_arr_len = json.loads(json.dumps(compact))
+    bad_arr_len["geometry"]["array_length_m"] = 12.0
+    r_len = evaluate_parallel_cavity_request(bad_arr_len)
+    assert r_len["status"] == "unsupported_input" and r_len["field"] == "geometry.array_length_m"
+
+    # Equal array_length_m == bus_length_m is accepted explicitly
+    ok_arr_len = json.loads(json.dumps(compact))
+    ok_arr_len["geometry"]["array_length_m"] = 1.2
+    r_len_ok = evaluate_parallel_cavity_request(ok_arr_len)
+    assert r_len_ok["status"] == "ok"
+
+    # Misspelled / unknown extra keys rejected explicitly at top-level, geometry, and atmosphere
+    bad_extra = json.loads(json.dumps(compact))
+    bad_extra["geometry"]["bus_lentgh_m"] = 99.0
+    r_extra = evaluate_parallel_cavity_request(bad_extra)
+    assert r_extra["status"] == "unsupported_input" and "bus_lentgh_m" in (r_extra.get("field") or "")
+
+    bad_top = {**compact, "unknown_flag": True}
+    r_top = evaluate_parallel_cavity_request(bad_top)
+    assert r_top["status"] == "unsupported_input" and r_top["field"] == "unknown_flag"
+
     with pytest.raises(UnsupportedInputError):
         compute_parallel_cavity_forces(geometry=geom, atmosphere=atm, pitch_deg=45.0, method="unknown_method")  # type: ignore[arg-type]
+
+
+def test_http_app_startup_openapi_and_cavity_force_parity() -> None:
+    fastapi = pytest.importorskip("fastapi")
+    assert fastapi is not None
+    from fastapi.testclient import TestClient
+    from thermosphere_consequence.api.app import create_app
+
+    app = create_app()
+    client = TestClient(app)
+
+    # 1. Existing /health and OpenAPI generation work cleanly
+    r_health = client.get("/health")
+    assert r_health.status_code == 200
+    r_oa = client.get("/openapi.json")
+    assert r_oa.status_code == 200
+    schema = r_oa.json()
+    assert "/cavity-force" in schema["paths"]
+    assert "CavityForceRequest" in schema["components"]["schemas"]
+    assert "CavityUnsupportedResponse" in schema["components"]["schemas"]
+
+    # 2. Both supplied examples return HTTP 200 and match evaluate_parallel_cavity_request() identically
+    for cfg_rel in ("examples/reference_starlink_proxy.json", "examples/compact_deep_cavity.json"):
+        req = json.loads((REPO / cfg_rel).read_text(encoding="utf-8"))
+        expected = evaluate_parallel_cavity_request(req)
+        resp = client.post("/cavity-force", json=req)
+        assert resp.status_code == 200, resp.text
+        body = resp.json()
+        assert body["data"] == expected
+
+    # 3. Unsupported pitch, sideslip, species, surface law, mismatched array_length_m, and unknown field return HTTP 422
+    compact = json.loads((REPO / "examples/compact_deep_cavity.json").read_text(encoding="utf-8"))
+    invalid_payloads = [
+        {**compact, "pitch_deg": 200.0},
+        {**compact, "sideslip_deg": 5.0},
+        {**compact, "surface_model": "cll"},
+        {**compact, "atmosphere": {**compact["atmosphere"], "number_densities_m3": {"CO2": 1e14}}},
+        {**compact, "geometry": {**compact["geometry"], "array_length_m": 12.0}},
+        {**compact, "geometry": {**compact["geometry"], "unexpected_dim_m": 4.0}},
+    ]
+    for bad in invalid_payloads:
+        resp_bad = client.post("/cavity-force", json=bad)
+        assert resp_bad.status_code == 422, f"Expected 422 for {bad}, got {resp_bad.status_code}: {resp_bad.text}"
 
 
 def test_transferability_pilot_evidence_consistency() -> None:
     pilot_p = REPO / "evidence/cavity_transferability_pilot.json"
     assert pilot_p.is_file()
     pilot = json.loads(pilot_p.read_text(encoding="utf-8"))
-    assert pilot["summary"]["total_cases"] == 36
-    assert pilot["summary"]["mc_verified_cases"] == 27
-    assert pilot["summary"]["max_mc_drag_z_score"] <= 3.5
-    assert pilot["summary"]["max_mc_lift_z_score"] <= 3.0
+    s = pilot["summary"]
+    assert s["total_cases"] == 36
+    assert s["mc_verified_cases"] == 27
+    assert s["mc_drag_within_individual_ci95_count"] == 25
+    assert s["mc_nonzero_lift_within_individual_ci95_count"] == 13
+    assert s["mc_nonzero_lift_cases"] == 15
+    assert s["mc_symmetry_zero_lift_cases_excluded_from_lift_coverage"] == 12
+    assert s["all_pass_3p5_se_criterion"] is True
+    assert s["max_mc_drag_z_score"] <= 3.5
+    assert s["max_mc_lift_z_score"] <= 3.0
+    assert abs(s["v3_speedup_over_mc_matched27"] - 35.99118422) < 1e-4
 
     # Verify live callable reproduces compact_350km_p45 from examples/compact_deep_cavity.json
     cfg = json.loads((REPO / "examples/compact_deep_cavity.json").read_text(encoding="utf-8"))

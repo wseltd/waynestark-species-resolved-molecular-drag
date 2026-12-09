@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent standalone verification runner for waynestark-species-resolved-molecular-drag (Paper III, v1.3.0)."""
+"""Independent standalone verification runner for waynestark-species-resolved-molecular-drag (Paper III, v1.3.1)."""
 from __future__ import annotations
 
 import csv
@@ -88,9 +88,20 @@ def main() -> int:
     for cfg_rel in ("examples/reference_starlink_proxy.json", "examples/compact_deep_cavity.json"):
         out = evaluate_parallel_cavity_request(json.loads((REPO / cfg_rel).read_text(encoding="utf-8")))
         assert out["status"] == "ok", f"Example failed: {cfg_rel}"
+    # Verify strict rejection of unsupported geometry.array_length_m != bus_length_m
+    compact_bad = json.loads((REPO / "examples/compact_deep_cavity.json").read_text(encoding="utf-8"))
+    compact_bad["geometry"]["array_length_m"] = 12.0
+    out_bad = evaluate_parallel_cavity_request(compact_bad)
+    assert out_bad["status"] == "unsupported_input" and out_bad["field"] == "geometry.array_length_m"
 
-    # 7. Bounded transferability pilot JSON & Supplementary Table S3 reconciliation
+    # 7. Bounded transferability pilot JSON (coverage + matched runtime) & Supplementary Table S3 reconciliation
     pilot = json.loads((REPO / "evidence/cavity_transferability_pilot.json").read_text(encoding="utf-8"))
+    ps = pilot["summary"]
+    assert ps["total_cases"] == 36 and ps["mc_verified_cases"] == 27
+    assert ps["mc_drag_within_individual_ci95_count"] == 25
+    assert ps["mc_nonzero_lift_within_individual_ci95_count"] == 13 and ps["mc_nonzero_lift_cases"] == 15
+    assert ps["all_pass_3p5_se_criterion"] is True
+    assert abs(ps["v3_speedup_over_mc_matched27"] - 35.99118422) < 1e-4
     by_cid = {r["case_id"]: r for r in pilot["cases"]}
     supp_tex = (REPO / "paper/supplement.tex").read_text(encoding="utf-8")
     for cid in (
