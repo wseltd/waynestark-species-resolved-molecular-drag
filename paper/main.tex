@@ -283,7 +283,7 @@ D &= -\mathbf{F}\cdot\hat{\mathbf{u}}, \qquad L = -F_x\sin\theta + F_z\cos\theta
 \end{aligned}
 \label{eq:cavity-assembly}
 \end{equation}
-Numerically, Equations~\eqref{eq:cavity-gamma}--\eqref{eq:cavity-x} are set to zero when $\mu_{\delta,j} < -18$ (underflow beyond machine precision). Otherwise each integral is truncated to $[0, U]$ with $U = \max(14, \mu_{\delta,j} + 12)$, subdivided at $\{0, U\} \cup (\{\mu_{\delta,j} \pm 6, \mu_{\delta,j} \pm 2, \mu_{\delta,j}\} \cap (0, U))$, and evaluated by adaptive Gauss--Kronrod quadrature (\texttt{scipy.integrate.quad}, $\mathrm{epsabs}=10^{-13}$, $\mathrm{epsrel}=10^{-12}$, limit $200$), zeroing the integrand whenever $(u - \mu_{\delta,j})^2 > 700$. Equations~\eqref{eq:cavity-pu}--\eqref{eq:cavity-assembly} and Appendix~\ref{app:moments} are verified directly against \nolinkurl{aerodynamics/parallel_cavity.py} in the repository test suite.
+Numerically, Equations~\eqref{eq:cavity-gamma}--\eqref{eq:cavity-x} are set to zero when $\mu_{\delta,j} < -18$ (negligible at the stated quadrature tolerances). Otherwise each integral is truncated to $[0, U]$ with $U = \max(14, \mu_{\delta,j} + 12)$, subdivided at $\{0, U\} \cup (\{\mu_{\delta,j} \pm 6, \mu_{\delta,j} \pm 2, \mu_{\delta,j}\} \cap (0, U))$, and evaluated by adaptive Gauss--Kronrod quadrature (\texttt{scipy.integrate.quad}, $\mathrm{epsabs}=10^{-13}$, $\mathrm{epsrel}=10^{-12}$, limit $200$), zeroing the integrand whenever $(u - \mu_{\delta,j})^2 > 700$. Equations~\eqref{eq:cavity-pu}--\eqref{eq:cavity-assembly} and Appendix~\ref{app:moments} are verified directly against \nolinkurl{aerodynamics/parallel_cavity.py} in the repository test suite.
 
 \section{Results, Validation and Boundary Analysis}
 \label{sec:results}
@@ -428,7 +428,7 @@ Crucially, the $<0.13\,\%$ interior-pitch drag agreement compares \texttt{V2} ag
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
-\caption{Selected MC-verified cases from the bounded parallel-cavity transferability pilot (Section~\ref{sec:availability}; $\alpha=0.90$, $T_w=300\unit{K}$, shared exterior Sentman terms). $\Delta D$ and $\Delta L/L_{\texttt{V2}}$ compare \texttt{V3-pair} against continuous collimated \texttt{V2}; $|\Delta L|$ and $|\Delta L|/D_{\texttt{V2}}$ normalise the lift shift against total baseline drag; $|z_D|$ and $|z_L|$ compare \texttt{V3-pair} against independent 5D particle MC ($R=16$, $\mathrm{df}=15$). Pure-$\mathrm{O}$ $s=2.5$ is a parametric stress case ($T_\infty \approx 8660\unit{K}$); \texttt{350km} is an illustrative caller-supplied $1400\unit{K}$ mixture.}
+\caption{Selected MC-verified cases from the bounded parallel-cavity transferability pilot (Section~\ref{sec:transferability}; $\alpha=0.90$, $T_w=300\unit{K}$, shared exterior Sentman terms). $\Delta D$ and $\Delta L/L_{\texttt{V2}}$ compare \texttt{V3-pair} against continuous collimated \texttt{V2}; $|\Delta L|$ and $|\Delta L|/D_{\texttt{V2}}$ normalise the lift shift against total baseline drag; $|z_D|$ and $|z_L|$ compare \texttt{V3-pair} against independent 5D particle MC ($R=16$, $\mathrm{df}=15$). Pure-$\mathrm{O}$ $s=2.5$ is a parametric stress case ($T_\infty \approx 8660\unit{K}$); \texttt{350km} is an illustrative caller-supplied $1400\unit{K}$ mixture.}
 \label{tab:pilot-main}
 \begin{tabular}{lrrrrrrrr}
 \toprule
@@ -609,7 +609,7 @@ Art~B. Owen.
 \newblock \doi{10.1006/jcom.1998.0487}.
 
 \bibitem[Petha~Sethuraman et~al.(2024)Petha~Sethuraman, Yang, You, and Kim]{pethasethuraman2024}
-Vignesh~Ram Petha~Sethuraman, Yuxin Yang, Hojun You, and Jae~Gang Kim.
+Vignesh~Ram Petha~Sethuraman, Yosheph Yang, Hojun You, and Jae~Gang Kim.
 \newblock An improved analytical method for rarefied aerothermodynamics on a
   complex geometry in free-molecular flows.
 \newblock \emph{Aerospace Science and Technology}, 155\penalty0 (Part~2):\penalty0
