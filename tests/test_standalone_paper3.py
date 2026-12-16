@@ -268,6 +268,170 @@ def test_transferability_pilot_evidence_consistency() -> None:
     assert math.isclose(live["force"]["lift_z_ram_N"], row["lift_v3_pair_N"], rel_tol=1e-12)
 
 
+def test_manuscript_1d_equations_and_appendix_moments_match_solver() -> None:
+    """Independently re-implement Section 4.4 Eqs. (12)-(18) and Appendix A Eqs. (19)-(24)
+    directly from the manuscript text (without importing private solver helpers) and verify
+    agreement with compute_parallel_cavity_forces across geometries, attitudes, and mixtures.
+    """
+    from scipy.integrate import quad
+    from thermosphere_consequence.aerodynamics.proxy_geometry import bus_with_array_proxy
+    from thermosphere_consequence.domain.constants import K_B
+    from thermosphere_consequence.domain.species import species_mass
+
+    sqrt_pi = math.sqrt(math.pi)
+    kb = float(K_B.value)
+
+    def _trunc_moments_from_appendix_a(lo: float, hi: float, h: float) -> tuple[float, float, float]:
+        al = lo - h
+        ar = hi - h
+        if al >= 0.0:
+            z = 0.5 * (math.erfc(al) - math.erfc(ar))
+        elif ar <= 0.0:
+            z = 0.5 * (math.erfc(-ar) - math.erfc(-al))
+        else:
+            z = 0.5 * (math.erf(ar) - math.erf(al))
+        el = math.exp(-(al * al)) if abs(al) < 27.0 else 0.0
+        er = math.exp(-(ar * ar)) if abs(ar) < 27.0 else 0.0
+        m1 = h * z + (el - er) / (2.0 * sqrt_pi)
+        m2 = (h * h + 0.5) * z + ((lo + h) * el - (hi + h) * er) / (2.0 * sqrt_pi)
+        return z, m1, m2
+
+    def _b0_b1_from_appendix_a(u: float, h: float, geom: ParallelCavityGeometry) -> tuple[float, float]:
+        a = (geom.bus_length_m / geom.gap_m) * u
+        if a <= 1e-13:
+            return 0.0, 0.0
+        b = 0.5 * (geom.array_width_m - geom.bus_width_m) * u / geom.gap_m
+        c = 0.5 * (geom.array_width_m + geom.bus_width_m) * u / geom.gap_m
+        zl, m1l, m2l = _trunc_moments_from_appendix_a(-a, 0.0, h)
+        zr, m1r, m2r = _trunc_moments_from_appendix_a(0.0, a, h)
+        e_phix = zl + zr + (m1l - m1r) / a
+        e_cx_phix = m1l + m1r + (m2l - m2r) / a
+        if b >= 26.0:
+            e_phiy = 1.0
+        else:
+            eb = math.exp(-(b * b)) if b < 27.0 else 0.0
+            ec = math.exp(-(c * c)) if c < 27.0 else 0.0
+            e_phiy = math.erf(b) + (c * (math.erfc(b) - math.erfc(c)) + (ec - eb) / sqrt_pi) / (c - b)
+        return e_phix * e_phiy, e_cx_phix * e_phiy
+
+    def _evaluate_manuscript_v3_pair(
+        geom: ParallelCavityGeometry,
+        atm: CavityAtmosphereState,
+        pitch_deg: float,
+        alpha: float,
+        tw: float,
+    ) -> tuple[tuple[float, float, float], float, float]:
+        rad = math.radians(pitch_deg)
+        ca, sa = math.cos(rad), math.sin(rad)
+        u_sc = (ca, 0.0, sa)
+        proxy = bus_with_array_proxy(
+            bus_length_m=geom.bus_length_m,
+            bus_width_m=geom.bus_width_m,
+            bus_height_m=geom.bus_height_m,
+            array_span_m=geom.array_width_m,
+            array_chord_m=geom.bus_length_m,
+            array_offset_m=geom.array_offset_z_m,
+        )
+        fx_tot = fy_tot = fz_tot = 0.0
+        for sym, nd in atm.number_densities_m3.items():
+            if nd <= 0.0:
+                continue
+            m_j = float(species_mass(sym))
+            s_j = atm.relative_speed_m_s * math.sqrt(m_j / (2.0 * kb * atm.temperature_k))
+            q_j = 0.5 * m_j * nd * (atm.relative_speed_m_s ** 2)
+            r_j = math.sqrt(max(0.0, 0.5 * (1.0 - alpha) + alpha * tw / (atm.temperature_k * s_j * s_j)))
+            h_j = -s_j * ca
+
+            # Cavity faces delta=+1 (bus top) and delta=-1 (array underside) via Eqs. (12)-(17)
+            for delta, kappa, area in (
+                (1.0, 1.0, geom.bus_top_area_m2),
+                (-1.0, geom.bus_width_m / geom.array_width_m, geom.array_area_m2),
+            ):
+                mu_d = delta * s_j * sa
+                if mu_d < -18.0:
+                    gamma_d = p_d = x_d = 0.0
+                else:
+                    upper = max(14.0, mu_d + 12.0)
+                    pts = sorted({0.0, upper} | {x for x in (mu_d - 6.0, mu_d - 2.0, mu_d, mu_d + 2.0, mu_d + 6.0) if 0.0 < x < upper})
+
+                    def _eval_int(fn) -> float:
+                        acc = 0.0
+                        for lo, hi in zip(pts[:-1], pts[1:]):
+                            val, _ = quad(fn, lo, hi, epsabs=1e-13, epsrel=1e-12, limit=200)
+                            acc += val
+                        return acc
+
+                    def _p_u(u: float) -> float:
+                        du = u - mu_d
+                        return 0.0 if du * du > 700.0 else math.exp(-(du * du)) / sqrt_pi
+
+                    gamma_d = _eval_int(lambda u: (u / s_j) * _p_u(u) * (1.0 - kappa * _b0_b1_from_appendix_a(u, h_j, geom)[0]))
+                    p_d = _eval_int(lambda u: (2.0 * u * u / (s_j * s_j)) * _p_u(u) * (1.0 - kappa * _b0_b1_from_appendix_a(u, h_j, geom)[0]))
+                    x_d = _eval_int(lambda u: (2.0 * u / (s_j * s_j)) * _p_u(u) * (h_j - kappa * _b0_b1_from_appendix_a(u, h_j, geom)[1]))
+
+                fx_tot += q_j * area * x_d
+                fz_tot += q_j * area * (-delta * (p_d + r_j * sqrt_pi * gamma_d))
+
+            # Six unoccluded exterior facets via Eq. (18)
+            for fac in proxy.facets:
+                is_bus_top = abs(fac.centroid_body[2] - geom.bus_top_z_m) < 1e-9 and fac.normal_body[2] > 0.9
+                is_arr_bot = abs(fac.centroid_body[2] - geom.array_offset_z_m) < 1e-9 and fac.normal_body[2] < -0.9
+                if is_bus_top or is_arr_bot:
+                    continue
+                nx, ny, nz = fac.normal_body
+                mu = nx * ca + nz * sa
+                if abs(mu) <= 1e-12:
+                    mu = 0.0
+                ell = math.sqrt(max(0.0, 1.0 - mu * mu))
+                cd, cl = sentman_diffuse(s_j, mu, alpha, tw, atm.temperature_k)
+                if ell > 1e-12:
+                    wx = (nx - mu * ca) / ell
+                    wy = ny / ell
+                    wz = (nz - mu * sa) / ell
+                    fx_tot += q_j * fac.area_m2 * (-cd * ca - cl * wx)
+                    fy_tot += q_j * fac.area_m2 * (-cl * wy)
+                    fz_tot += q_j * fac.area_m2 * (-cd * sa - cl * wz)
+                else:
+                    fx_tot += q_j * fac.area_m2 * (-cd * ca)
+                    fz_tot += q_j * fac.area_m2 * (-cd * sa)
+
+        drag = -(fx_tot * ca + fz_tot * sa)
+        lift = -fx_tot * sa + fz_tot * ca
+        return (fx_tot, fy_tot, fz_tot), drag, lift
+
+    compact_geom = ParallelCavityGeometry(
+        bus_length_m=1.2, bus_width_m=1.0, bus_height_m=0.2, array_width_m=2.0, gap_m=0.6, mass_kg=120.0
+    )
+    warm_atm = CavityAtmosphereState(
+        number_densities_m3={"O": 3.5e14, "N2": 4.0e13, "He": 1.5e13, "H": 2.0e11},
+        temperature_k=1400.0,
+        relative_speed_m_s=7350.0,
+    )
+    test_cases = [
+        (starlink_like_cavity(), starlink_reference_atmosphere(), 0.0, 0.998, 300.0),
+        (starlink_like_cavity(), starlink_reference_atmosphere(), 45.0, 0.998, 300.0),
+        (starlink_like_cavity(), starlink_reference_atmosphere(), 90.0, 0.998, 300.0),
+        (compact_geom, warm_atm, 30.0, 0.90, 300.0),
+        (compact_geom, warm_atm, 45.0, 0.90, 300.0),
+        (compact_geom, warm_atm, 90.0, 0.90, 300.0),
+        (compact_geom, warm_atm, 135.0, 0.90, 300.0),
+    ]
+    for geom, atm, pitch, alpha, tw in test_cases:
+        f_ms, d_ms, l_ms = _evaluate_manuscript_v3_pair(geom, atm, pitch, alpha, tw)
+        ref = compute_parallel_cavity_forces(
+            geometry=geom,
+            atmosphere=atm,
+            pitch_deg=pitch,
+            method="v3_pair_kinetic",
+            accommodation=alpha,
+            wall_temperature_k=tw,
+        )
+        assert math.isclose(d_ms, ref.drag_n, rel_tol=1e-13, abs_tol=1e-16)
+        assert math.isclose(l_ms, ref.lift_z_ram_n, rel_tol=1e-13, abs_tol=1e-16)
+        for comp_ms, comp_ref in zip(f_ms, ref.body_force_n):
+            assert math.isclose(comp_ms, comp_ref, rel_tol=1e-13, abs_tol=1e-16)
+
+
 def test_verify_all_claims_passes() -> None:
     cp = subprocess.run([sys.executable, str(REPO / "verify_all_claims.py")], cwd=str(REPO), capture_output=True, text=True, check=True)
     assert "OVERALL: PASS" in cp.stdout

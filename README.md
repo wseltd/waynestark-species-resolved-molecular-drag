@@ -4,13 +4,13 @@ Standalone open-source reproducibility and solver repository for **Paper III**:
 
 > **Species-Resolved Free-Molecular Forces on a Faceted Spacecraft Proxy: Incidence, Cavity Shadowing and Surface Sensitivities**  
 > Onur A. W. Aydogan — Waynestark Enterprises Limited  
-> Release: `v1.3.1` (prior tags `v1.0.0` and `v1.2.0` preserved; see `CHANGELOG.md` and `CITATION.cff`)
+> Release: `v1.3.2` (prior tags `v1.0.0` and `v1.2.0` preserved; see `CHANGELOG.md` and `CITATION.cff`)
 
 ## What This Repository Provides
 - **Compiled Manuscript & Companion Supplement:**
-  - Compact two-column manuscript PDF and source ([`paper/Paper3_Species_Resolved_Free_Molecular_Forces.pdf`](paper/Paper3_Species_Resolved_Free_Molecular_Forces.pdf), `paper/main.tex`, `paper/figures/factorial_decomposition.pdf`).
-  - Companion Supplementary Material PDF and source ([`paper/Paper3_Supplementary_Material.pdf`](paper/Paper3_Supplementary_Material.pdf), `paper/supplement.tex`), archiving the coded Walker–Mehta–Koller CLL species constants, specular-endpoint residual checks, full six-part quadrature/5D Monte Carlo verification audit, and the bounded parallel-cavity transferability pilot table (Table S3).
-- **Documented, Shared Parallel-Cavity Kinetic Force Solver (`v1.3.1`):**
+  - Compact two-column manuscript PDF and source ([`paper/Paper3_Species_Resolved_Free_Molecular_Forces.pdf`](paper/Paper3_Species_Resolved_Free_Molecular_Forces.pdf), `paper/main.tex`, `paper/figures/factorial_decomposition.pdf`), including the self-contained 1D rectangular cavity reduction (Section 4.4 and Appendix A), prior-art comparison (Jin et al. 2015, Hart et al. 2018, HACS, ADBSat), and selected MC-verified pilot results with drag-normalised lift shifts (Table 5).
+  - Companion Supplementary Material PDF and source ([`paper/Paper3_Supplementary_Material.pdf`](paper/Paper3_Supplementary_Material.pdf), `paper/supplement.tex`), archiving the coded Walker–Mehta–Koller CLL species constants, specular-endpoint residual checks, full six-part quadrature/5D Monte Carlo verification audit, and the expanded parallel-cavity transferability pilot table (Table S3).
+- **Documented, Shared Parallel-Cavity Kinetic Force Solver (`v1.3.2`):**
   - One shared implementation (`src/thermosphere_consequence/aerodynamics/parallel_cavity.py`) backing the Python API (`compute_parallel_cavity_forces`, `evaluate_parallel_cavity_request`), the CLI (`thermosphere-consequence cavity-force`), and the optional HTTP API (`POST /cavity-force`, with typed OpenAPI schemas and strict `extra="forbid"` validation).
   - Explicit method selection: corrected kinetic cavity quadrature (`v3_pair_kinetic`, default), continuous collimated exposed-area baseline (`v2_collimated_area`), and explicit legacy reproduction mode (`v1_legacy_centroid`).
   - Zero atmosphere-package dependency when using caller-supplied species densities and temperature.
@@ -120,7 +120,7 @@ At each integrator evaluation `(r_eci, v_eci, t)`:
 
 ## Scientific Limitations
 - Free-molecular single-impact regime (`Kn >> 1`) on idealised centred parallel-rectangle geometries at prescribed attitudes; secondary inter-panel reflections (DSMC trapping) and coupled rotational dynamics are not modelled.
-- Parallel-pair kinetic quadrature (`V3-pair`) omits exterior 3D bus-sidewall overhang occlusion (`V3-full`, at most `-0.144%` on the Paper III proxy).
+- Parallel-pair kinetic quadrature (`V3-pair`) and continuous collimated area (`V2`) share unoccluded exterior Sentman terms and omit exterior 3D bus-sidewall overhang occlusion (`V3-full` is evaluated only on the wide-overhang proxy, at most `-0.144%`). Close `V2`-versus-`V3-pair` agreement therefore does not establish a full-geometry compact-spacecraft accuracy bound; whether `V2` suffices depends on the required force tolerance and exterior-occlusion scope.
 - Nominal accommodation (`0.998`), CLL constants, and Capella scalar reference (`0.085 m^2/kg`) are literature-adopted/external inputs, not fitted to the February 2022 event; Walker–Mehta–Koller CLL (`-36.1%` to `+6.8%`) is a deterministic sensitivity sweep, not a flight-calibrated uncertainty distribution.
 - Agreement among numerical implementations (`V2`, `V3-pair`, `V3-full`, independent 5D particle MC) establishes mathematical consistency under shared assumptions, not empirical flight-data accuracy margins.
 

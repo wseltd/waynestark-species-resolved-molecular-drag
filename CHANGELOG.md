@@ -2,6 +2,20 @@
 
 All prior release tags (`v1.0.0`, `v1.2.0`) are preserved unchanged as reproducibility references.
 
+## v1.3.2 (2026-12-16)
+- **Prior-art positioning and formulation comparison (`paper/main.tex` §1, §2.1, Bibliography):**
+  - Positioned the distinguishing contribution around the analytical rectangular area-overlap factorisation and closed-form horizontal truncated-Gaussian moment reduction of the 5D single-impact shifted-Maxwellian parallel-cavity integral to smooth 1D adaptive quadrature (`V3-pair`), its independent verification, and reusable Apache-2.0 implementation (explicitly recognising thermal shadowing, species superposition, diffuse grazing shear, and continuous geometric exposure as established physics).
+  - Added primary-source comparisons with Jin, Huang, and Cheng (2015, parallel circular plates via multi-reflection TPMC), Hart et al. (2018, analytical freestream shadow-boundary restriction), and Petha Sethuraman, Wu, and Kumar (2026, `arXiv:2611.41043`, extending Petha Sethuraman et al. 2024; HACS TAMV 3D Gauss–Hermite quadrature on triangulated meshes).
+  - Refined the ADBSat comparison in §2.1 to state explicitly that it compares published formulations and scope (not an executed head-to-head benchmark), corrected `"mass-flux species weighting"` to `"species mass-fraction weighting in the published CLL formulation"` (Eq. 15), and qualified the reported near-parallel ($\delta \approx 90^\circ$) classification artifacts and $\pm 0.1^\circ$ offset workaround.
+- **Self-contained 1D reduction in the manuscript (`paper/main.tex` §4.4, Appendix A, `tests/test_standalone_paper3.py`, `verify_all_claims.py`):**
+  - Added the explicit inward normal density $p_{\delta,j}(u)$, factorised horizontal expectations $B_{0,j}(u), B_{1,j}(u)$, one-dimensional flux/momentum integrals ($\Gamma_{\delta,j}, P_{\delta,j}, X_{\delta,j}$), diffuse recoil face-force vector $\mathbf{f}_{\delta,j}$, species and exterior-facet assembly, drag/lift projections, and quadrature bounds/tolerances in §4.4, together with the closed-form truncated-Gaussian moments in Appendix A.
+  - Added independent equation-verification tests checking the printed manuscript equations directly against `aerodynamics/parallel_cavity.py`.
+- **Pair-model scope tightening and contribution-led presentation (`paper/main.tex` Abstract, §5.4, Table 5, §6, §7, `paper/supplement.tex`, `README.md`):**
+  - Rewrote the Abstract around the research question, reduced 1D method, principal `V2`-vs-`V3-pair` comparison, and limitations.
+  - Added Table 5 in §5.4 presenting nine representative MC-verified frozen pilot cases directly in the main article, including absolute lift shifts $|\Delta L|$ ($\mu\mathrm{N}$) and baseline-drag normalisations $|\Delta L|/D_{\texttt{V2}}$ (`27.93 uN` / `1.566%` at `compact_s2.5_p60`; `6.61 uN` / `0.411%` at `compact_350km_p45`), verified cell-by-cell by `verify_all_claims.py`.
+  - Tightened §5.4, §6, and §7 so `<0.13%` interior-pitch agreement is explicitly scoped to `V2`-versus-`V3-pair` under shared unoccluded exterior Sentman terms (not a full-geometry compact-spacecraft accuracy bound) with tolerance-dependent sufficiency.
+- **Frozen numerical evidence and solver physics unchanged:** `src/thermosphere_consequence/aerodynamics/parallel_cavity.py`, `evidence/referee_revision_diagnostics.json`, `results/species_resolved_gsi/`, and `evidence/cavity_transferability_pilot.json` are byte-identical to `v1.3.1`.
+
 ## v1.3.1 (2026-12-09)
 - **HTTP startup, typed OpenAPI schemas, strict validation, and optional extras (`api/app.py`, `api/models.py`, `aerodynamics/parallel_cavity.py`, `pyproject.toml`, `README.md`, `tests/test_standalone_paper3.py`):**
   - Fixed FastAPI application startup on `@app.post("/cavity-force", response_model=ObjectEnvelope, responses={422: ...})` with typed frozen `extra="forbid"` Pydantic request/response models (`CavityForceRequest`, `CavityGeometryRequest`, `CavityAtmosphereRequest`, `CavityUnsupportedResponse`) so `create_app()` builds cleanly and `/openapi.json` publishes complete schemas.

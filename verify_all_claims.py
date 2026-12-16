@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent standalone verification runner for waynestark-species-resolved-molecular-drag (Paper III, v1.3.1)."""
+"""Independent standalone verification runner for waynestark-species-resolved-molecular-drag (Paper III, v1.3.2)."""
 from __future__ import annotations
 
 import csv
@@ -123,11 +123,42 @@ def main() -> int:
         )
         assert expected_row in supp_tex, f"Table S3 mismatch for {cid}: expected {expected_row}"
 
+    # 8. Main-article Table 5 (tab:pilot-main) cell-by-cell reconciliation including |Delta L| (uN) & |Delta L|/D_V2
+    main_tex = (REPO / "paper/main.tex").read_text(encoding="utf-8")
+    main_pilot_cids = (
+        "starlink_s10_p45", "starlink_s2.5_p90", "compact_s10_p45",
+        "compact_350km_p30", "compact_350km_p45", "compact_350km_p90",
+        "compact_s2.5_p30", "compact_s2.5_p60", "compact_s2.5_p90",
+    )
+    for cid in main_pilot_cids:
+        r = by_cid[cid]
+        mc = r["independent_5d_particle_mc"]
+        assert mc is not None, f"Main Table 5 row {cid} must be MC-verified"
+        if r["delta_lift_v3_minus_v2_pct"] is None:
+            dl_pct_s = "---"
+            dl_abs_s = "---"
+            dl_over_d_s = "---"
+            zl_s = "---"
+        else:
+            dl_abs_uN = abs(r["lift_v3_pair_N"] - r["lift_v2_N"]) * 1e6
+            dl_over_d_pct = 100.0 * abs(r["lift_v3_pair_N"] - r["lift_v2_N"]) / r["drag_v2_N"]
+            dl_pct_s = f"${r['delta_lift_v3_minus_v2_pct']:+.2f}$"
+            dl_abs_s = f"${dl_abs_uN:.2f}$"
+            dl_over_d_s = f"${dl_over_d_pct:.3f}$"
+            zl_s = f"${mc['lift_z_score']:.2f}$"
+        expected_main_row = (
+            f"\\texttt{{{cid.replace('_', r'\_')}}} & ${r['pitch_deg']:.0f}$ & "
+            f"${1e3*r['drag_v2_N']:.4f}$ & ${r['delta_drag_v3_minus_v2_pct']:+.3f}$ & "
+            f"{dl_pct_s} & {dl_abs_s} & {dl_over_d_s} & ${mc['drag_z_score']:.2f}$ & {zl_s} \\\\"
+        )
+        assert expected_main_row in main_tex, f"Main Table 5 mismatch for {cid}: expected {expected_main_row}"
+
     print(
         f"[PASS] manifest={checked} files | grazing={cd_graz:.8f} | "
         f"V3-full_0deg={float(v3f_0['delta_full_minus_pair_N']):.6e} N | "
         f"s40=+{float(hs40['v3_pair_excess_over_true_s_inf_pct']):.4f}% | "
-        f"Yates C={pct_df:.4f}% dF ({pct_fq:.4f}% Fq) | pilot=36 cases (Table S3 18/18 rows verified)"
+        f"Yates C={pct_df:.4f}% dF ({pct_fq:.4f}% Fq) | "
+        f"pilot=36 cases (Main Table 5 9/9 & Table S3 18/18 rows verified)"
     )
     print("OVERALL: PASS")
     return 0
