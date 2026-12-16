@@ -1,0 +1,2253 @@
+{
+  "schema": "ai-science-bibliography-receipt/1",
+  "generated_utc": "2026-12-16T22:25:12Z",
+  "target_tex": "paper/main.tex",
+  "status": "PASS",
+  "epistemic_scope": {
+    "what_this_establishes": "Publication existence (or recorded authority substantiation) and bibliographic identity consistency (authors, title, year, identifiers, and publication status as of status_checked_utc).",
+    "what_this_does_not_establish": "Does NOT establish that any cited publication supports the scientific claim in the citing sentence; semantic support remains governed separately by passage-level verification (AC-04 / citation_support.py).",
+    "remaining_coverage_limits": [
+      "Does not verify semantic claim entailment, full-text passages, or page/equation locators.",
+      "Publication status reflects provider records at status_checked_utc, not subsequent notices.",
+      "Non-DOI/non-arXiv resources rely on their recorded publisher, institutional, catalogue, or software-release authority."
+    ]
+  },
+  "input_fingerprints": {
+    "files": {
+      "main.tex": "b6e573b6929d488338f191665635d61b07be807c56d9d24eb644051c0272b4ca"
+    },
+    "bibliography_block_sha256": "efc12cc12413ff5132bd93aa6555f6b48b4416229d51100efdfd708bbf220884"
+  },
+  "summary": {
+    "total_entries": 24,
+    "verified_entries": 24,
+    "verified_doi_arxiv_entries": 20,
+    "verified_non_doi_entries": 4,
+    "unverified_entries": 0,
+    "unresolved_entries": 0,
+    "failed_entries": 0,
+    "error_count": 0,
+    "warning_count": 1,
+    "cited_keys_checked": 24
+  },
+  "retraction_dispositions": {},
+  "canonical_records": {
+    "key:adbsatcode": {
+      "resolution": "FOUND",
+      "evidence_kind": "substantiated_non_doi",
+      "evidence_type": "software_release",
+      "provider": "github_repository",
+      "authority": "GitHub (nhcrisp/ADBSat, GPL-3.0)",
+      "queried_id": "https://github.com/nhcrisp/ADBSat",
+      "returned_id": "nhcrisp/ADBSat",
+      "source_url": "https://github.com/nhcrisp/ADBSat",
+      "retrieved_utc": "2026-12-16T22:25:12Z",
+      "status_checked_utc": "2026-12-16T22:25:12Z",
+      "title": "ADBSat: Aerodynamic database for satellites \u2014 MATLAB source repository (shadowAnaly.m, coeff_sentman.m, coeff_CLL.m, mainCoeff.m; GPL-3.0)",
+      "authors": [
+        "ADBSat contributors"
+      ],
+      "years": [
+        2021
+      ],
+      "year": 2021,
+      "notes": "Verified live HTTP 200 at https://api.github.com/repos/nhcrisp/ADBSat; companion papers cited via sinpetru2021method and sinpetru2021vandv."
+    },
+    "arxiv:2411.10874": {
+      "resolution": "FOUND",
+      "provider": "arxiv",
+      "queried_id": "2411.10874",
+      "returned_id": "2411.10874v1",
+      "arxiv_id": "2411.10874v1",
+      "doi": null,
+      "title": "A Wave Scattering Approach to Modelling Surface Roughness in Orbital Aerodynamics",
+      "authors": [
+        "Sabin Viorel Anton",
+        "Bernardo Sousa Alves",
+        "Christian Siemes",
+        "Jose van den IJssel",
+        "Pieter N. A. M. Visser"
+      ],
+      "years": [
+        2024
+      ],
+      "year": 2024,
+      "source_url": "https://export.arxiv.org/api/query?id_list=2411.10874",
+      "retrieved_utc": "2026-12-16T22:22:45Z",
+      "status_checked_utc": "2026-12-16T22:22:45Z",
+      "response_sha256": "771a11a8cfab224239ba67a423541919cd5e3f914d975196d78c555bb19999e8"
+    },
+    "key:celestrak": {
+      "resolution": "FOUND",
+      "evidence_kind": "substantiated_non_doi",
+      "evidence_type": "official_data_portal",
+      "provider": "celestrak_portal",
+      "authority": "CelesTrak (Dr. T. S. Kelso)",
+      "queried_id": "https://celestrak.org/SpaceData/SW-Last5Years.csv",
+      "returned_id": "SW-Last5Years.csv",
+      "source_url": "https://celestrak.org/SpaceData/SW-Last5Years.csv",
+      "retrieved_utc": "2026-12-16T22:25:12Z",
+      "status_checked_utc": "2026-12-16T22:25:12Z",
+      "title": "Daily space-weather data file (SW-Last5Years.csv)",
+      "authors": [
+        "CelesTrak"
+      ],
+      "years": [
+        2026
+      ],
+      "year": 2026,
+      "notes": "Verified live HTTP 200; retrieved snapshot SHA-256 pinned in evidence/DATA_MANIFEST_PAPER3.json."
+    },
+    "doi:10.1080/00411457108231440": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1080/00411457108231440",
+      "returned_id": "10.1080/00411457108231440",
+      "doi": "10.1080/00411457108231440",
+      "title": "Kinetic models for gas-surface interactions",
+      "authors": [
+        "C. Cercignani",
+        "M. Lampis"
+      ],
+      "years": [
+        1971,
+        2007
+      ],
+      "year": 1971,
+      "crossref_record": {
+        "doi": "10.1080/00411457108231440",
+        "title": "Kinetic models for gas-surface interactions",
+        "authors": [
+          "C. Cercignani",
+          "M. Lampis"
+        ],
+        "year": 1971,
+        "container": "Transport Theory and Statistical Physics",
+        "publisher": "Informa UK Limited",
+        "url": "https://doi.org/10.1080/00411457108231440",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 464,
+        "reference_count": 14
+      },
+      "source_url": "https://api.crossref.org/works/10.1080%2F00411457108231440",
+      "retrieved_utc": "2026-12-16T22:22:45Z",
+      "status_checked_utc": "2026-12-16T22:22:45Z",
+      "response_sha256": "6fa057526a6d6c75a5990db8656f49ae3420d0c2c7235f038696537fbab20088"
+    },
+    "doi:10.1029/2020ea001321": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2020ea001321",
+      "returned_id": "10.1029/2020ea001321",
+      "doi": "10.1029/2020ea001321",
+      "title": "NRLMSIS 2.0: A Whole\u2010Atmosphere Empirical Model of Temperature and Neutral Species Densities",
+      "authors": [
+        "J. T. Emmert",
+        "D. P. Drob",
+        "J. M. Picone",
+        "D. E. Siskind",
+        "M. Jones",
+        "M. G. Mlynczak",
+        "P. F. Bernath",
+        "X. Chu",
+        "E. Doornbos",
+        "B. Funke",
+        "L. P. Goncharenko",
+        "M. E. Hervig",
+        "M. J. Schwartz",
+        "P. E. Sheese",
+        "F. Vargas",
+        "B. P. Williams",
+        "T. Yuan"
+      ],
+      "years": [
+        2021,
+        2020
+      ],
+      "year": 2021,
+      "crossref_record": {
+        "doi": "10.1029/2020ea001321",
+        "title": "NRLMSIS 2.0: A Whole\u2010Atmosphere Empirical Model of Temperature and Neutral Species Densities",
+        "authors": [
+          "J. T. Emmert",
+          "D. P. Drob",
+          "J. M. Picone",
+          "D. E. Siskind",
+          "M. Jones",
+          "M. G. Mlynczak",
+          "P. F. Bernath",
+          "X. Chu",
+          "E. Doornbos",
+          "B. Funke",
+          "L. P. Goncharenko",
+          "M. E. Hervig",
+          "M. J. Schwartz",
+          "P. E. Sheese",
+          "F. Vargas",
+          "B. P. Williams",
+          "T. Yuan"
+        ],
+        "year": 2021,
+        "container": "Earth and Space Science",
+        "publisher": "American Geophysical Union (AGU)",
+        "url": "https://doi.org/10.1029/2020ea001321",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 451,
+        "reference_count": 98,
+        "licenses": [
+          {
+            "url": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+            "content_version": "am",
+            "delay_in_days": 16
+          },
+          {
+            "url": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+            "content_version": "vor",
+            "delay_in_days": 16
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1029%2F2020ea001321",
+      "retrieved_utc": "2026-12-16T22:22:46Z",
+      "status_checked_utc": "2026-12-16T22:22:46Z",
+      "response_sha256": "64533345ca6016cae80c846e053624e1d4c6f2b53922d900362c3a0ffde21d48"
+    },
+    "doi:10.1029/2022ja030896": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2022ja030896",
+      "returned_id": "10.1029/2022ja030896",
+      "doi": "10.1029/2022ja030896",
+      "title": "NRLMSIS 2.1: An Empirical Model of Nitric Oxide Incorporated Into MSIS",
+      "authors": [
+        "J. T. Emmert",
+        "M. Jones",
+        "D. E. Siskind",
+        "D. P. Drob",
+        "J. M. Picone",
+        "M. H. Stevens",
+        "S. M. Bailey",
+        "S. Bender",
+        "P. F. Bernath",
+        "B. Funke",
+        "M. E. Hervig",
+        "K. P\u00e9rot"
+      ],
+      "years": [
+        2022
+      ],
+      "year": 2022,
+      "crossref_record": {
+        "doi": "10.1029/2022ja030896",
+        "title": "NRLMSIS 2.1: An Empirical Model of Nitric Oxide Incorporated Into MSIS",
+        "authors": [
+          "J. T. Emmert",
+          "M. Jones",
+          "D. E. Siskind",
+          "D. P. Drob",
+          "J. M. Picone",
+          "M. H. Stevens",
+          "S. M. Bailey",
+          "S. Bender",
+          "P. F. Bernath",
+          "B. Funke",
+          "M. E. Hervig",
+          "K. P\u00e9rot"
+        ],
+        "year": 2022,
+        "container": "Journal of Geophysical Research: Space Physics",
+        "publisher": "American Geophysical Union (AGU)",
+        "url": "https://doi.org/10.1029/2022ja030896",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 122,
+        "reference_count": 65,
+        "licenses": [
+          {
+            "url": "http://creativecommons.org/licenses/by-nc/4.0/",
+            "content_version": "am",
+            "delay_in_days": 5
+          },
+          {
+            "url": "http://creativecommons.org/licenses/by-nc/4.0/",
+            "content_version": "vor",
+            "delay_in_days": 5
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1029%2F2022ja030896",
+      "retrieved_utc": "2026-12-16T22:22:47Z",
+      "status_checked_utc": "2026-12-16T22:22:47Z",
+      "response_sha256": "fc71ac95727327208f818fe865d62784e8abe3ea9bfc101e41f39b1a211ecb17"
+    },
+    "key:gfzkp": {
+      "resolution": "FOUND",
+      "evidence_kind": "substantiated_non_doi",
+      "evidence_type": "official_data_portal",
+      "provider": "gfz_potsdam_portal",
+      "authority": "GFZ German Research Centre for Geosciences (CC BY 4.0)",
+      "queried_id": "https://kp.gfz.de/",
+      "returned_id": "kp.gfz.de",
+      "source_url": "https://kp.gfz.de/",
+      "retrieved_utc": "2026-12-16T22:25:12Z",
+      "status_checked_utc": "2026-12-16T22:25:12Z",
+      "title": "Kp and ap geomagnetic indices (CC BY 4.0)",
+      "authors": [
+        "GFZ German Research Centre for Geosciences"
+      ],
+      "years": [
+        2026
+      ],
+      "year": 2026,
+      "notes": "Verified live HTTP 200; retrieved snapshot SHA-256 pinned in evidence/DATA_MANIFEST_PAPER3.json."
+    },
+    "doi:10.2514/1.a33606": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.2514/1.a33606",
+      "returned_id": "10.2514/1.a33606",
+      "doi": "10.2514/1.a33606",
+      "title": "Analytic Free-Molecular Aerodynamics for Rapid Propagation of Resident Space Objects",
+      "authors": [
+        "Kenneth A. Hart",
+        "Kyle R. Simonis",
+        "Bradley A. Steinfeldt",
+        "Robert D. Braun"
+      ],
+      "years": [
+        2018,
+        2017
+      ],
+      "year": 2018,
+      "crossref_record": {
+        "doi": "10.2514/1.a33606",
+        "title": "Analytic Free-Molecular Aerodynamics for Rapid Propagation of Resident Space Objects",
+        "authors": [
+          "Kenneth A. Hart",
+          "Kyle R. Simonis",
+          "Bradley A. Steinfeldt",
+          "Robert D. Braun"
+        ],
+        "year": 2018,
+        "container": "Journal of Spacecraft and Rockets",
+        "publisher": "American Institute of Aeronautics and Astronautics (AIAA)",
+        "url": "https://doi.org/10.2514/1.a33606",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 9,
+        "reference_count": 17,
+        "licenses": [
+          {
+            "url": "https://www.aiaa.org/userlicenses/1.0/#CompEndUserLicense",
+            "content_version": "am",
+            "delay_in_days": 261
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.2514%2F1.a33606",
+      "retrieved_utc": "2026-12-16T22:22:48Z",
+      "status_checked_utc": "2026-12-16T22:22:48Z",
+      "response_sha256": "f0269e1470eb87847be61e55ee06786a314adc8f1a00c192e127bb6bba08911b"
+    },
+    "doi:10.1016/j.proeng.2015.11.263": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.proeng.2015.11.263",
+      "returned_id": "10.1016/j.proeng.2015.11.263",
+      "doi": "10.1016/j.proeng.2015.11.263",
+      "title": "Test Particle Monte Carlo Simulation of the Interaction of Two Parallel Flat Plates in Free Molecular Flow Regime",
+      "authors": [
+        "Xuhong Jin",
+        "Fei Huang",
+        "Xiaoli Cheng"
+      ],
+      "years": [
+        2015
+      ],
+      "year": 2015,
+      "crossref_record": {
+        "doi": "10.1016/j.proeng.2015.11.263",
+        "title": "Test Particle Monte Carlo Simulation of the Interaction of Two Parallel Flat Plates in Free Molecular Flow Regime",
+        "authors": [
+          "Xuhong Jin",
+          "Fei Huang",
+          "Xiaoli Cheng"
+        ],
+        "year": 2015,
+        "container": "Procedia Engineering",
+        "publisher": "Elsevier BV",
+        "url": "https://doi.org/10.1016/j.proeng.2015.11.263",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 0,
+        "reference_count": 7,
+        "licenses": [
+          {
+            "url": "https://www.elsevier.com/tdm/userlicense/1.0/",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          },
+          {
+            "url": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+            "content_version": "vor",
+            "delay_in_days": 321
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.proeng.2015.11.263",
+      "retrieved_utc": "2026-12-16T22:22:49Z",
+      "status_checked_utc": "2026-12-16T22:22:49Z",
+      "response_sha256": "ecf351d74f7972d6677c224d928d64647aa316c5aab0b30a7553aa4b03ffd81e"
+    },
+    "doi:10.1063/1.858076": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1063/1.858076",
+      "returned_id": "10.1063/1.858076",
+      "doi": "10.1063/1.858076",
+      "title": "Some extensions to the Cercignani\u2013Lampis gas\u2013surface scattering kernel",
+      "authors": [
+        "R. G. Lord"
+      ],
+      "years": [
+        1991,
+        2002
+      ],
+      "year": 1991,
+      "crossref_record": {
+        "doi": "10.1063/1.858076",
+        "title": "Some extensions to the Cercignani\u2013Lampis gas\u2013surface scattering kernel",
+        "authors": [
+          "R. G. Lord"
+        ],
+        "year": 1991,
+        "container": "Physics of Fluids A: Fluid Dynamics",
+        "publisher": "AIP Publishing",
+        "url": "https://doi.org/10.1063/1.858076",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 229,
+        "reference_count": 7
+      },
+      "source_url": "https://api.crossref.org/works/10.1063%2F1.858076",
+      "retrieved_utc": "2026-12-16T22:22:50Z",
+      "status_checked_utc": "2026-12-16T22:22:50Z",
+      "response_sha256": "10efcc1e697f6fe9f800ba7274717e431d1c86cf5079a7b419b04bff2d1d2478"
+    },
+    "doi:10.1016/j.asr.2018.02.022": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.asr.2018.02.022",
+      "returned_id": "10.1016/j.asr.2018.02.022",
+      "doi": "10.1016/j.asr.2018.02.022",
+      "title": "Atmospheric interaction with nanosatellites from observed orbital decay",
+      "authors": [
+        "A. Macario-Rojas",
+        "K.L. Smith",
+        "N.H. Crisp",
+        "P.C.E. Roberts"
+      ],
+      "years": [
+        2018
+      ],
+      "year": 2018,
+      "crossref_record": {
+        "doi": "10.1016/j.asr.2018.02.022",
+        "title": "Atmospheric interaction with nanosatellites from observed orbital decay",
+        "authors": [
+          "A. Macario-Rojas",
+          "K.L. Smith",
+          "N.H. Crisp",
+          "P.C.E. Roberts"
+        ],
+        "year": 2018,
+        "container": "Advances in Space Research",
+        "publisher": "Elsevier BV",
+        "url": "https://doi.org/10.1016/j.asr.2018.02.022",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 9,
+        "reference_count": 40,
+        "licenses": [
+          {
+            "url": "https://www.elsevier.com/tdm/userlicense/1.0/",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://www.elsevier.com/legal/tdmrep-license",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.asr.2018.02.022",
+      "retrieved_utc": "2026-12-16T22:22:51Z",
+      "status_checked_utc": "2026-12-16T22:22:51Z",
+      "response_sha256": "f0d633ebb1c6d1818cb4fdd50b28d89b9b9a365fc657e54cb5ea604675930d71"
+    },
+    "doi:10.1016/j.pss.2005.03.005": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.pss.2005.03.005",
+      "returned_id": "10.1016/j.pss.2005.03.005",
+      "doi": "10.1016/j.pss.2005.03.005",
+      "title": "Gas\u2013surface interactions and satellite drag coefficients",
+      "authors": [
+        "Kenneth Moe",
+        "Mildred M. Moe"
+      ],
+      "years": [
+        2005
+      ],
+      "year": 2005,
+      "crossref_record": {
+        "doi": "10.1016/j.pss.2005.03.005",
+        "title": "Gas\u2013surface interactions and satellite drag coefficients",
+        "authors": [
+          "Kenneth Moe",
+          "Mildred M. Moe"
+        ],
+        "year": 2005,
+        "container": "Planetary and Space Science",
+        "publisher": "Elsevier BV",
+        "url": "https://doi.org/10.1016/j.pss.2005.03.005",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 226,
+        "reference_count": 47,
+        "licenses": [
+          {
+            "url": "https://www.elsevier.com/tdm/userlicense/1.0/",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://www.elsevier.com/legal/tdmrep-license",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.pss.2005.03.005",
+      "retrieved_utc": "2026-12-16T22:22:52Z",
+      "status_checked_utc": "2026-12-16T22:22:52Z",
+      "response_sha256": "fb8f2e5208a1604386582e0515e4ab87253a7f69762aeb1bf648f5b8d659cb82"
+    },
+    "doi:10.1006/jcom.1998.0487": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1006/jcom.1998.0487",
+      "returned_id": "10.1006/jcom.1998.0487",
+      "doi": "10.1006/jcom.1998.0487",
+      "title": "Scrambling Sobol' and Niederreiter\u2013Xing Points",
+      "authors": [
+        "Art B. Owen"
+      ],
+      "years": [
+        1998,
+        2002
+      ],
+      "year": 1998,
+      "crossref_record": {
+        "doi": "10.1006/jcom.1998.0487",
+        "title": "Scrambling Sobol' and Niederreiter\u2013Xing Points",
+        "authors": [
+          "Art B. Owen"
+        ],
+        "year": 1998,
+        "container": "Journal of Complexity",
+        "publisher": "Elsevier BV",
+        "url": "https://doi.org/10.1006/jcom.1998.0487",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 201,
+        "reference_count": 17,
+        "licenses": [
+          {
+            "url": "https://www.elsevier.com/tdm/userlicense/1.0/",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://www.elsevier.com/legal/tdmrep-license",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          },
+          {
+            "url": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+            "content_version": "vor",
+            "delay_in_days": 1636
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1006%2Fjcom.1998.0487",
+      "retrieved_utc": "2026-12-16T22:22:53Z",
+      "status_checked_utc": "2026-12-16T22:22:53Z",
+      "response_sha256": "367742d024fd6263041ede4f74222790a225e9c02906729935f36892e5601c56"
+    },
+    "doi:10.1016/j.ast.2024.109644": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.ast.2024.109644",
+      "returned_id": "10.1016/j.ast.2024.109644",
+      "doi": "10.1016/j.ast.2024.109644",
+      "title": "An improved analytical method for rarefied aerothermodynamics on a complex geometry in free-molecular flows",
+      "authors": [
+        "Vignesh Ram Petha Sethuraman",
+        "Yosheph Yang",
+        "Hojun You",
+        "Jae Gang Kim"
+      ],
+      "years": [
+        2024
+      ],
+      "year": 2024,
+      "crossref_record": {
+        "doi": "10.1016/j.ast.2024.109644",
+        "title": "An improved analytical method for rarefied aerothermodynamics on a complex geometry in free-molecular flows",
+        "authors": [
+          "Vignesh Ram Petha Sethuraman",
+          "Yosheph Yang",
+          "Hojun You",
+          "Jae Gang Kim"
+        ],
+        "year": 2024,
+        "container": "Aerospace Science and Technology",
+        "publisher": "Elsevier BV",
+        "url": "https://doi.org/10.1016/j.ast.2024.109644",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 2,
+        "reference_count": 43,
+        "licenses": [
+          {
+            "url": "https://www.elsevier.com/tdm/userlicense/1.0/",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://www.elsevier.com/legal/tdmrep-license",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-017",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-037",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-012",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-029",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-004",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.ast.2024.109644",
+      "retrieved_utc": "2026-12-16T22:22:54Z",
+      "status_checked_utc": "2026-12-16T22:22:54Z",
+      "response_sha256": "89d67f544f2bc9087b9c89264f9155ec140dcb175ee12fd403f83745daa6d244"
+    },
+    "arxiv:2611.41043": {
+      "resolution": "FOUND",
+      "provider": "arxiv",
+      "queried_id": "2611.41043",
+      "returned_id": "2611.41043v1",
+      "arxiv_id": "2611.41043v1",
+      "doi": null,
+      "title": "Rarefied Aerodynamics of Complex Satellites: A Unified Gas-Kinetic and Monte Carlo Framework",
+      "authors": [
+        "Vignesh Ram Petha Sethuraman",
+        "Kexin Wu",
+        "Ajith Kumar S"
+      ],
+      "years": [
+        2026
+      ],
+      "year": 2026,
+      "source_url": "https://export.arxiv.org/api/query?id_list=2611.41043",
+      "retrieved_utc": "2026-12-16T22:22:55Z",
+      "status_checked_utc": "2026-12-16T22:22:55Z",
+      "response_sha256": "5837a2938561acf39f59ba569286dd6d05effddb52e0493876c714b8f2d6afbb"
+    },
+    "doi:10.1029/2002ja009430": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2002ja009430",
+      "returned_id": "10.1029/2002ja009430",
+      "doi": "10.1029/2002ja009430",
+      "title": "NRLMSISE\u201000 empirical model of the atmosphere: Statistical comparisons and scientific issues",
+      "authors": [
+        "J. M. Picone",
+        "A. E. Hedin",
+        "D. P. Drob",
+        "A. C. Aikin"
+      ],
+      "years": [
+        2002,
+        2003
+      ],
+      "year": 2002,
+      "crossref_record": {
+        "doi": "10.1029/2002ja009430",
+        "title": "NRLMSISE\u201000 empirical model of the atmosphere: Statistical comparisons and scientific issues",
+        "authors": [
+          "J. M. Picone",
+          "A. E. Hedin",
+          "D. P. Drob",
+          "A. C. Aikin"
+        ],
+        "year": 2002,
+        "container": "Journal of Geophysical Research: Space Physics",
+        "publisher": "American Geophysical Union (AGU)",
+        "url": "https://doi.org/10.1029/2002ja009430",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 3041,
+        "reference_count": 36,
+        "licenses": [
+          {
+            "url": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+            "content_version": "vor",
+            "delay_in_days": 23
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1029%2F2002ja009430",
+      "retrieved_utc": "2026-12-16T22:22:56Z",
+      "status_checked_utc": "2026-12-16T22:22:56Z",
+      "response_sha256": "b119049c3d5265efd96b50e96e87eec813300436e7b0df48cdbc8c124810bffd"
+    },
+    "doi:10.2514/1.49330": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.2514/1.49330",
+      "returned_id": "10.2514/1.49330",
+      "doi": "10.2514/1.49330",
+      "title": "Semiempirical Model for Satellite Energy-Accommodation Coefficients",
+      "authors": [
+        "Marcin D. Pilinski",
+        "Brian M. Argrow",
+        "Scott E. Palo"
+      ],
+      "years": [
+        2010
+      ],
+      "year": 2010,
+      "crossref_record": {
+        "doi": "10.2514/1.49330",
+        "title": "Semiempirical Model for Satellite Energy-Accommodation Coefficients",
+        "authors": [
+          "Marcin D. Pilinski",
+          "Brian M. Argrow",
+          "Scott E. Palo"
+        ],
+        "year": 2010,
+        "container": "Journal of Spacecraft and Rockets",
+        "publisher": "American Institute of Aeronautics and Astronautics (AIAA)",
+        "url": "https://doi.org/10.2514/1.49330",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 85,
+        "reference_count": 17
+      },
+      "source_url": "https://api.crossref.org/works/10.2514%2F1.49330",
+      "retrieved_utc": "2026-12-16T22:22:57Z",
+      "status_checked_utc": "2026-12-16T22:22:57Z",
+      "response_sha256": "5b2f3d4fadf45bf1caef5b8ace8e278fe0e083fc8ace13955ecee6f479a63112"
+    },
+    "key:schaaf1961": {
+      "resolution": "FOUND",
+      "evidence_kind": "substantiated_non_doi",
+      "evidence_type": "disclosed_unretrieved_historical",
+      "provider": "publisher_catalogue",
+      "authority": "Princeton University Press (1961 monograph; e-book catalogue record DOI 10.1515/9781400885800)",
+      "queried_id": "10.1515/9781400885800",
+      "returned_id": "10.1515/9781400885800",
+      "source_url": "https://api.crossref.org/works/10.1515%2F9781400885800",
+      "retrieved_utc": "2026-12-16T22:25:12Z",
+      "status_checked_utc": "2026-12-16T22:25:12Z",
+      "title": "Flow of Rarefied Gases",
+      "authors": [
+        "S. A. Schaaf",
+        "P. L. Chambr\u00e9"
+      ],
+      "years": [
+        1961
+      ],
+      "year": 1961,
+      "notes": "Historical 1961 monograph explicitly disclosed as unretrieved in Paper III Section 2.1; Princeton University Press Crossref reprint record 10.1515/9781400885800 confirms title/publisher/1961 (reprint metadata reverses author order and lists 'Paul A. Chambre', whereas the original 1961 Princeton monograph is by S. A. Schaaf and P. L. Chambr\u00e9)."
+    },
+    "doi:10.21236/ad0265409": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.21236/ad0265409",
+      "returned_id": "10.21236/ad0265409",
+      "doi": "10.21236/ad0265409",
+      "title": "FREE MOLECULE FLOW THEORY AND ITS APPLICATION TO THE DETERMINATION OF AERODYNAMIC FORCES",
+      "authors": [
+        "LEE H. SENTMAN"
+      ],
+      "years": [
+        1961,
+        2017
+      ],
+      "year": 1961,
+      "crossref_record": {
+        "doi": "10.21236/ad0265409",
+        "title": "FREE MOLECULE FLOW THEORY AND ITS APPLICATION TO THE DETERMINATION OF AERODYNAMIC FORCES",
+        "authors": [
+          "LEE H. SENTMAN"
+        ],
+        "year": 1961,
+        "container": "",
+        "publisher": "Defense Technical Information Center",
+        "url": "https://doi.org/10.21236/ad0265409",
+        "verdict": "METADATA_ONLY",
+        "work_type": "report",
+        "is_referenced_by_count": 146,
+        "reference_count": 0
+      },
+      "source_url": "https://api.crossref.org/works/10.21236%2Fad0265409",
+      "retrieved_utc": "2026-12-16T22:22:58Z",
+      "status_checked_utc": "2026-12-16T22:22:58Z",
+      "response_sha256": "36e222aa21195ca26a3c03f1406495e2bbe1e6a1d42526440219f799fe1ad17a"
+    },
+    "arxiv:2406.08342v1": {
+      "resolution": "FOUND",
+      "provider": "arxiv",
+      "queried_id": "2406.08342v1",
+      "returned_id": "2406.08342v1",
+      "arxiv_id": "2406.08342v1",
+      "doi": "10.1117/12.3060506",
+      "title": "Doing Battle with the Sun: Lessons From LEO and Operating a Satellite Constellation in the Elevated Atmospheric Drag Environment of Solar Cycle 25",
+      "authors": [
+        "W. Scott Shambaugh"
+      ],
+      "years": [
+        2024
+      ],
+      "year": 2024,
+      "source_url": "https://export.arxiv.org/api/query?id_list=2406.08342v1",
+      "retrieved_utc": "2026-12-16T22:22:59Z",
+      "status_checked_utc": "2026-12-16T22:22:59Z",
+      "response_sha256": "4455eb061fb143a2b43b547479c4ef87fe51164b6641b01cb570cb2bc1f09194"
+    },
+    "doi:10.1016/j.cpc.2022.108326": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.cpc.2022.108326",
+      "returned_id": "10.1016/j.cpc.2022.108326",
+      "doi": "10.1016/j.cpc.2022.108326",
+      "title": "ADBSat: Methodology of a novel panel method tool for aerodynamic analysis of satellites",
+      "authors": [
+        "Luciana A. Sinpetru",
+        "Nicholas H. Crisp",
+        "David Mostaza-Prieto",
+        "Sabrina Livadiotti",
+        "Peter C.E. Roberts"
+      ],
+      "years": [
+        2022
+      ],
+      "year": 2022,
+      "crossref_record": {
+        "doi": "10.1016/j.cpc.2022.108326",
+        "title": "ADBSat: Methodology of a novel panel method tool for aerodynamic analysis of satellites",
+        "authors": [
+          "Luciana A. Sinpetru",
+          "Nicholas H. Crisp",
+          "David Mostaza-Prieto",
+          "Sabrina Livadiotti",
+          "Peter C.E. Roberts"
+        ],
+        "year": 2022,
+        "container": "Computer Physics Communications",
+        "publisher": "Elsevier BV",
+        "url": "https://doi.org/10.1016/j.cpc.2022.108326",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 24,
+        "reference_count": 40,
+        "licenses": [
+          {
+            "url": "https://www.elsevier.com/tdm/userlicense/1.0/",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://www.elsevier.com/legal/tdmrep-license",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-017",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-037",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-012",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-029",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-004",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.cpc.2022.108326",
+      "retrieved_utc": "2026-12-16T22:23:00Z",
+      "status_checked_utc": "2026-12-16T22:23:00Z",
+      "response_sha256": "83a36f3c21b438d5ecea39f9b51a13004355d80a0a7d70ff9939f387929dd423"
+    },
+    "doi:10.1016/j.cpc.2022.108327": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.cpc.2022.108327",
+      "returned_id": "10.1016/j.cpc.2022.108327",
+      "doi": "10.1016/j.cpc.2022.108327",
+      "title": "ADBSat: Verification and validation of a novel panel method for quick aerodynamic analysis of satellites",
+      "authors": [
+        "Luciana A. Sinpetru",
+        "Nicholas H. Crisp",
+        "Peter C.E. Roberts",
+        "Valeria Sulliotti-Linner",
+        "Virginia Hanessian",
+        "Georg H. Herdrich",
+        "Francesco Romano",
+        "Daniel Garcia-Almi\u00f1ana",
+        "S\u00edlvia Rodr\u00edguez-Donaire",
+        "Simon Seminari"
+      ],
+      "years": [
+        2022
+      ],
+      "year": 2022,
+      "crossref_record": {
+        "doi": "10.1016/j.cpc.2022.108327",
+        "title": "ADBSat: Verification and validation of a novel panel method for quick aerodynamic analysis of satellites",
+        "authors": [
+          "Luciana A. Sinpetru",
+          "Nicholas H. Crisp",
+          "Peter C.E. Roberts",
+          "Valeria Sulliotti-Linner",
+          "Virginia Hanessian",
+          "Georg H. Herdrich",
+          "Francesco Romano",
+          "Daniel Garcia-Almi\u00f1ana",
+          "S\u00edlvia Rodr\u00edguez-Donaire",
+          "Simon Seminari"
+        ],
+        "year": 2022,
+        "container": "Computer Physics Communications",
+        "publisher": "Elsevier BV",
+        "url": "https://doi.org/10.1016/j.cpc.2022.108327",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 9,
+        "reference_count": 64,
+        "licenses": [
+          {
+            "url": "https://www.elsevier.com/tdm/userlicense/1.0/",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://www.elsevier.com/legal/tdmrep-license",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-017",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-037",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-012",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-029",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://doi.org/10.15223/policy-004",
+            "content_version": "stm-asf",
+            "delay_in_days": 0
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.cpc.2022.108327",
+      "retrieved_utc": "2026-12-16T22:23:01Z",
+      "status_checked_utc": "2026-12-16T22:23:01Z",
+      "response_sha256": "8d84efefa5037c33a3d9ee74c753777922694a41459ae64d41527b87b847e8b2"
+    },
+    "doi:10.1038/s41592-019-0686-2": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1038/s41592-019-0686-2",
+      "returned_id": "10.1038/s41592-019-0686-2",
+      "doi": "10.1038/s41592-019-0686-2",
+      "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+      "authors": [
+        "Pauli Virtanen",
+        "Ralf Gommers",
+        "Travis E. Oliphant",
+        "Matt Haberland",
+        "Tyler Reddy",
+        "David Cournapeau",
+        "Evgeni Burovski",
+        "Pearu Peterson",
+        "Warren Weckesser",
+        "Jonathan Bright",
+        "St\u00e9fan J. van der Walt",
+        "Matthew Brett",
+        "Joshua Wilson",
+        "K. Jarrod Millman",
+        "Nikolay Mayorov",
+        "Andrew R. J. Nelson",
+        "Eric Jones",
+        "Robert Kern",
+        "Eric Larson",
+        "C J Carey",
+        "\u0130lhan Polat",
+        "Yu Feng",
+        "Eric W. Moore",
+        "Jake VanderPlas",
+        "Denis Laxalde",
+        "Josef Perktold",
+        "Robert Cimrman",
+        "Ian Henriksen",
+        "E. A. Quintero",
+        "Charles R. Harris",
+        "Anne M. Archibald",
+        "Ant\u00f4nio H. Ribeiro",
+        "Fabian Pedregosa",
+        "Paul van Mulbregt",
+        "SciPy 1.0 Contributors",
+        "Aditya Vijaykumar",
+        "Alessandro Pietro Bardelli",
+        "Alex Rothberg",
+        "Andreas Hilboll",
+        "Andreas Kloeckner",
+        "Anthony Scopatz",
+        "Antony Lee",
+        "Ariel Rokem",
+        "C. Nathan Woods",
+        "Chad Fulton",
+        "Charles Masson",
+        "Christian H\u00e4ggstr\u00f6m",
+        "Clark Fitzgerald",
+        "David A. Nicholson",
+        "David R. Hagen",
+        "Dmitrii V. Pasechnik",
+        "Emanuele Olivetti",
+        "Eric Martin",
+        "Eric Wieser",
+        "Fabrice Silva",
+        "Felix Lenders",
+        "Florian Wilhelm",
+        "G. Young",
+        "Gavin A. Price",
+        "Gert-Ludwig Ingold",
+        "Gregory E. Allen",
+        "Gregory R. Lee",
+        "Herv\u00e9 Audren",
+        "Irvin Probst",
+        "J\u00f6rg P. Dietrich",
+        "Jacob Silterra",
+        "James T Webber",
+        "Janko Slavi\u010d",
+        "Joel Nothman",
+        "Johannes Buchner",
+        "Johannes Kulick",
+        "Johannes L. Sch\u00f6nberger",
+        "Jos\u00e9 Vin\u00edcius de Miranda Cardoso",
+        "Joscha Reimer",
+        "Joseph Harrington",
+        "Juan Luis Cano Rodr\u00edguez",
+        "Juan Nunez-Iglesias",
+        "Justin Kuczynski",
+        "Kevin Tritz",
+        "Martin Thoma",
+        "Matthew Newville",
+        "Matthias K\u00fcmmerer",
+        "Maximilian Bolingbroke",
+        "Michael Tartre",
+        "Mikhail Pak",
+        "Nathaniel J. Smith",
+        "Nikolai Nowaczyk",
+        "Nikolay Shebanov",
+        "Oleksandr Pavlyk",
+        "Per A. Brodtkorb",
+        "Perry Lee",
+        "Robert T. McGibbon",
+        "Roman Feldbauer",
+        "Sam Lewis",
+        "Sam Tygier",
+        "Scott Sievert",
+        "Sebastiano Vigna",
+        "Stefan Peterson",
+        "Surhud More",
+        "Tadeusz Pudlik",
+        "Takuya Oshima",
+        "Thomas J. Pingel",
+        "Thomas P. Robitaille",
+        "Thomas Spura",
+        "Thouis R. Jones",
+        "Tim Cera",
+        "Tim Leslie",
+        "Tiziano Zito",
+        "Tom Krauss",
+        "Utkarsh Upadhyay",
+        "Yaroslav O. Halchenko",
+        "Yoshiki V\u00e1zquez-Baeza"
+      ],
+      "years": [
+        2020
+      ],
+      "year": 2020,
+      "crossref_record": {
+        "doi": "10.1038/s41592-019-0686-2",
+        "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+        "authors": [
+          "Pauli Virtanen",
+          "Ralf Gommers",
+          "Travis E. Oliphant",
+          "Matt Haberland",
+          "Tyler Reddy",
+          "David Cournapeau",
+          "Evgeni Burovski",
+          "Pearu Peterson",
+          "Warren Weckesser",
+          "Jonathan Bright",
+          "St\u00e9fan J. van der Walt",
+          "Matthew Brett",
+          "Joshua Wilson",
+          "K. Jarrod Millman",
+          "Nikolay Mayorov",
+          "Andrew R. J. Nelson",
+          "Eric Jones",
+          "Robert Kern",
+          "Eric Larson",
+          "C J Carey",
+          "\u0130lhan Polat",
+          "Yu Feng",
+          "Eric W. Moore",
+          "Jake VanderPlas",
+          "Denis Laxalde",
+          "Josef Perktold",
+          "Robert Cimrman",
+          "Ian Henriksen",
+          "E. A. Quintero",
+          "Charles R. Harris",
+          "Anne M. Archibald",
+          "Ant\u00f4nio H. Ribeiro",
+          "Fabian Pedregosa",
+          "Paul van Mulbregt",
+          "SciPy 1.0 Contributors",
+          "Aditya Vijaykumar",
+          "Alessandro Pietro Bardelli",
+          "Alex Rothberg",
+          "Andreas Hilboll",
+          "Andreas Kloeckner",
+          "Anthony Scopatz",
+          "Antony Lee",
+          "Ariel Rokem",
+          "C. Nathan Woods",
+          "Chad Fulton",
+          "Charles Masson",
+          "Christian H\u00e4ggstr\u00f6m",
+          "Clark Fitzgerald",
+          "David A. Nicholson",
+          "David R. Hagen",
+          "Dmitrii V. Pasechnik",
+          "Emanuele Olivetti",
+          "Eric Martin",
+          "Eric Wieser",
+          "Fabrice Silva",
+          "Felix Lenders",
+          "Florian Wilhelm",
+          "G. Young",
+          "Gavin A. Price",
+          "Gert-Ludwig Ingold",
+          "Gregory E. Allen",
+          "Gregory R. Lee",
+          "Herv\u00e9 Audren",
+          "Irvin Probst",
+          "J\u00f6rg P. Dietrich",
+          "Jacob Silterra",
+          "James T Webber",
+          "Janko Slavi\u010d",
+          "Joel Nothman",
+          "Johannes Buchner",
+          "Johannes Kulick",
+          "Johannes L. Sch\u00f6nberger",
+          "Jos\u00e9 Vin\u00edcius de Miranda Cardoso",
+          "Joscha Reimer",
+          "Joseph Harrington",
+          "Juan Luis Cano Rodr\u00edguez",
+          "Juan Nunez-Iglesias",
+          "Justin Kuczynski",
+          "Kevin Tritz",
+          "Martin Thoma",
+          "Matthew Newville",
+          "Matthias K\u00fcmmerer",
+          "Maximilian Bolingbroke",
+          "Michael Tartre",
+          "Mikhail Pak",
+          "Nathaniel J. Smith",
+          "Nikolai Nowaczyk",
+          "Nikolay Shebanov",
+          "Oleksandr Pavlyk",
+          "Per A. Brodtkorb",
+          "Perry Lee",
+          "Robert T. McGibbon",
+          "Roman Feldbauer",
+          "Sam Lewis",
+          "Sam Tygier",
+          "Scott Sievert",
+          "Sebastiano Vigna",
+          "Stefan Peterson",
+          "Surhud More",
+          "Tadeusz Pudlik",
+          "Takuya Oshima",
+          "Thomas J. Pingel",
+          "Thomas P. Robitaille",
+          "Thomas Spura",
+          "Thouis R. Jones",
+          "Tim Cera",
+          "Tim Leslie",
+          "Tiziano Zito",
+          "Tom Krauss",
+          "Utkarsh Upadhyay",
+          "Yaroslav O. Halchenko",
+          "Yoshiki V\u00e1zquez-Baeza"
+        ],
+        "year": 2020,
+        "container": "Nature Methods",
+        "publisher": "Springer Science and Business Media LLC",
+        "url": "https://doi.org/10.1038/s41592-019-0686-2",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 41993,
+        "reference_count": 122,
+        "licenses": [
+          {
+            "url": "https://creativecommons.org/licenses/by/4.0",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          },
+          {
+            "url": "https://creativecommons.org/licenses/by/4.0",
+            "content_version": "vor",
+            "delay_in_days": 0
+          }
+        ],
+        "publication_notices": [
+          {
+            "source": "crossref_updated_by",
+            "direction": "incoming_affecting_work",
+            "affects_this_work": true,
+            "type": "correction",
+            "label": "Correction",
+            "doi": "10.1038/s41592-020-0772-5",
+            "notice_doi": "10.1038/s41592-020-0772-5",
+            "date": "2020-02-24T00:00:00Z",
+            "update_source": "publisher",
+            "record_id": ""
+          }
+        ],
+        "relations": {
+          "has-part": [
+            {
+              "id-type": "doi",
+              "id": "10.5194/hess-26-2181-2022",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/wcd-6-113-2025",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/se-14-515-2023",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/os-17-997-2021",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/jsss-12-163-2023",
+              "asserted-by": "object"
+            }
+          ],
+          "has-review": [
+            {
+              "id-type": "doi",
+              "id": "10.14293/S2199-1006.1.SOR-LIFE.A7056644.v1.RYSREG",
+              "asserted-by": "object"
+            }
+          ]
+        }
+      },
+      "source_url": "https://api.crossref.org/works/10.1038%2Fs41592-019-0686-2",
+      "retrieved_utc": "2026-12-16T22:23:02Z",
+      "status_checked_utc": "2026-12-16T22:23:02Z",
+      "response_sha256": "6e46cc8cc7cc92e7aeb139a68861fd09952ebe64017186d82e2cfef6a9441504"
+    },
+    "doi:10.2514/1.a32677": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.2514/1.a32677",
+      "returned_id": "10.2514/1.a32677",
+      "doi": "10.2514/1.a32677",
+      "title": "Drag Coefficient Model Using the Cercignani\u2013Lampis\u2013Lord Gas\u2013Surface Interaction Model",
+      "authors": [
+        "Andrew Walker",
+        "Piyush Mehta",
+        "Josef Koller"
+      ],
+      "years": [
+        2014
+      ],
+      "year": 2014,
+      "crossref_record": {
+        "doi": "10.2514/1.a32677",
+        "title": "Drag Coefficient Model Using the Cercignani\u2013Lampis\u2013Lord Gas\u2013Surface Interaction Model",
+        "authors": [
+          "Andrew Walker",
+          "Piyush Mehta",
+          "Josef Koller"
+        ],
+        "year": 2014,
+        "container": "Journal of Spacecraft and Rockets",
+        "publisher": "American Institute of Aeronautics and Astronautics (AIAA)",
+        "url": "https://doi.org/10.2514/1.a32677",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 74,
+        "reference_count": 49
+      },
+      "source_url": "https://api.crossref.org/works/10.2514%2F1.a32677",
+      "retrieved_utc": "2026-12-16T22:23:03Z",
+      "status_checked_utc": "2026-12-16T22:23:03Z",
+      "response_sha256": "96b8b3c48e54cb262b43f14046dec9e596bbd6911b720a5ccfd55892c9c27ba3"
+    }
+  },
+  "entries": [
+    {
+      "key": "adbsatcode",
+      "source_path": "main.tex",
+      "line": 518,
+      "doi": null,
+      "arxiv_id": null,
+      "printed_authors": [
+        "ADBSat contributors"
+      ],
+      "printed_year": 2021,
+      "canonical_provider": "github_repository",
+      "registration_agency": null,
+      "queried_id": "https://github.com/nhcrisp/ADBSat",
+      "returned_id": "nhcrisp/ADBSat",
+      "source_url": "https://github.com/nhcrisp/ADBSat",
+      "retrieved_utc": "2026-12-16T22:25:12Z",
+      "status_checked_utc": "2026-12-16T22:25:12Z",
+      "canonical_authors": [
+        "ADBSat contributors"
+      ],
+      "canonical_year": 2021,
+      "status": "VERIFIED_NON_DOI_RECORD",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "anton2024roughness",
+      "source_path": "main.tex",
+      "line": 525,
+      "doi": null,
+      "arxiv_id": "2411.10874",
+      "printed_authors": [
+        "Sabin Viorel Anton",
+        "Bernardo Sousa Alves",
+        "Christian Siemes",
+        "Jose van den IJssel",
+        "Pieter N. A. M. Visser"
+      ],
+      "printed_year": 2024,
+      "canonical_provider": "arxiv",
+      "registration_agency": null,
+      "queried_id": "2411.10874",
+      "returned_id": "2411.10874v1",
+      "source_url": "https://export.arxiv.org/api/query?id_list=2411.10874",
+      "retrieved_utc": "2026-12-16T22:22:45Z",
+      "status_checked_utc": "2026-12-16T22:22:45Z",
+      "canonical_authors": [
+        "Sabin Viorel Anton",
+        "Bernardo Sousa Alves",
+        "Christian Siemes",
+        "Jose van den IJssel",
+        "Pieter N. A. M. Visser"
+      ],
+      "canonical_year": 2024,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "celestrak",
+      "source_path": "main.tex",
+      "line": 533,
+      "doi": null,
+      "arxiv_id": null,
+      "printed_authors": [
+        "CelesTrak"
+      ],
+      "printed_year": 2026,
+      "canonical_provider": "celestrak_portal",
+      "registration_agency": null,
+      "queried_id": "https://celestrak.org/SpaceData/SW-Last5Years.csv",
+      "returned_id": "SW-Last5Years.csv",
+      "source_url": "https://celestrak.org/SpaceData/SW-Last5Years.csv",
+      "retrieved_utc": "2026-12-16T22:25:12Z",
+      "status_checked_utc": "2026-12-16T22:25:12Z",
+      "canonical_authors": [
+        "CelesTrak"
+      ],
+      "canonical_year": 2026,
+      "status": "VERIFIED_NON_DOI_RECORD",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "cercignani1971",
+      "source_path": "main.tex",
+      "line": 538,
+      "doi": "10.1080/00411457108231440",
+      "arxiv_id": null,
+      "printed_authors": [
+        "C. Cercignani",
+        "M. Lampis"
+      ],
+      "printed_year": 1971,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1080/00411457108231440",
+      "returned_id": "10.1080/00411457108231440",
+      "source_url": "https://api.crossref.org/works/10.1080%2F00411457108231440",
+      "retrieved_utc": "2026-12-16T22:22:45Z",
+      "status_checked_utc": "2026-12-16T22:22:45Z",
+      "canonical_authors": [
+        "C. Cercignani",
+        "M. Lampis"
+      ],
+      "canonical_year": 1971,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "emmert2021",
+      "source_path": "main.tex",
+      "line": 545,
+      "doi": "10.1029/2020ea001321",
+      "arxiv_id": null,
+      "printed_authors": [
+        "J. T. Emmert",
+        "D. P. Drob",
+        "J. M. Picone",
+        "D. E. Siskind",
+        "M. Jones Jr.",
+        "M. G. Mlynczak"
+      ],
+      "printed_year": 2021,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2020ea001321",
+      "returned_id": "10.1029/2020ea001321",
+      "source_url": "https://api.crossref.org/works/10.1029%2F2020ea001321",
+      "retrieved_utc": "2026-12-16T22:22:46Z",
+      "status_checked_utc": "2026-12-16T22:22:46Z",
+      "canonical_authors": [
+        "J. T. Emmert",
+        "D. P. Drob",
+        "J. M. Picone",
+        "D. E. Siskind",
+        "M. Jones",
+        "M. G. Mlynczak",
+        "P. F. Bernath",
+        "X. Chu",
+        "E. Doornbos",
+        "B. Funke",
+        "L. P. Goncharenko",
+        "M. E. Hervig",
+        "M. J. Schwartz",
+        "P. E. Sheese",
+        "F. Vargas",
+        "B. P. Williams",
+        "T. Yuan"
+      ],
+      "canonical_year": 2021,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "emmert2022",
+      "source_path": "main.tex",
+      "line": 554,
+      "doi": "10.1029/2022ja030896",
+      "arxiv_id": null,
+      "printed_authors": [
+        "J. T. Emmert",
+        "M. Jones Jr.",
+        "D. E. Siskind",
+        "D. P. Drob",
+        "J. M. Picone",
+        "M. H. Stevens",
+        "S. M. Bailey",
+        "S. Bender",
+        "P. F. Bernath",
+        "B. Funke",
+        "M. E. Hervig",
+        "K. Perot"
+      ],
+      "printed_year": 2022,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2022ja030896",
+      "returned_id": "10.1029/2022ja030896",
+      "source_url": "https://api.crossref.org/works/10.1029%2F2022ja030896",
+      "retrieved_utc": "2026-12-16T22:22:47Z",
+      "status_checked_utc": "2026-12-16T22:22:47Z",
+      "canonical_authors": [
+        "J. T. Emmert",
+        "M. Jones",
+        "D. E. Siskind",
+        "D. P. Drob",
+        "J. M. Picone",
+        "M. H. Stevens",
+        "S. M. Bailey",
+        "S. Bender",
+        "P. F. Bernath",
+        "B. Funke",
+        "M. E. Hervig",
+        "K. P\u00e9rot"
+      ],
+      "canonical_year": 2022,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "gfzkp",
+      "source_path": "main.tex",
+      "line": 564,
+      "doi": null,
+      "arxiv_id": null,
+      "printed_authors": [
+        "GFZ German Research Centre for Geosciences"
+      ],
+      "printed_year": 2026,
+      "canonical_provider": "gfz_potsdam_portal",
+      "registration_agency": null,
+      "queried_id": "https://kp.gfz.de/",
+      "returned_id": "kp.gfz.de",
+      "source_url": "https://kp.gfz.de/",
+      "retrieved_utc": "2026-12-16T22:25:12Z",
+      "status_checked_utc": "2026-12-16T22:25:12Z",
+      "canonical_authors": [
+        "GFZ German Research Centre for Geosciences"
+      ],
+      "canonical_year": 2026,
+      "status": "VERIFIED_NON_DOI_RECORD",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "hart2018",
+      "source_path": "main.tex",
+      "line": 569,
+      "doi": "10.2514/1.a33606",
+      "arxiv_id": null,
+      "printed_authors": [
+        "Kenneth A. Hart",
+        "Kyle R. Simonis",
+        "Bradley A. Steinfeldt",
+        "Robert D. Braun"
+      ],
+      "printed_year": 2018,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.2514/1.a33606",
+      "returned_id": "10.2514/1.a33606",
+      "source_url": "https://api.crossref.org/works/10.2514%2F1.a33606",
+      "retrieved_utc": "2026-12-16T22:22:48Z",
+      "status_checked_utc": "2026-12-16T22:22:48Z",
+      "canonical_authors": [
+        "Kenneth A. Hart",
+        "Kyle R. Simonis",
+        "Bradley A. Steinfeldt",
+        "Robert D. Braun"
+      ],
+      "canonical_year": 2018,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "jin2015",
+      "source_path": "main.tex",
+      "line": 577,
+      "doi": "10.1016/j.proeng.2015.11.263",
+      "arxiv_id": null,
+      "printed_authors": [
+        "Xuhong Jin",
+        "Fei Huang",
+        "Xiaoli Cheng"
+      ],
+      "printed_year": 2015,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.proeng.2015.11.263",
+      "returned_id": "10.1016/j.proeng.2015.11.263",
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.proeng.2015.11.263",
+      "retrieved_utc": "2026-12-16T22:22:49Z",
+      "status_checked_utc": "2026-12-16T22:22:49Z",
+      "canonical_authors": [
+        "Xuhong Jin",
+        "Fei Huang",
+        "Xiaoli Cheng"
+      ],
+      "canonical_year": 2015,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "lord1991",
+      "source_path": "main.tex",
+      "line": 585,
+      "doi": "10.1063/1.858076",
+      "arxiv_id": null,
+      "printed_authors": [
+        "R. G. Lord"
+      ],
+      "printed_year": 1991,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1063/1.858076",
+      "returned_id": "10.1063/1.858076",
+      "source_url": "https://api.crossref.org/works/10.1063%2F1.858076",
+      "retrieved_utc": "2026-12-16T22:22:50Z",
+      "status_checked_utc": "2026-12-16T22:22:50Z",
+      "canonical_authors": [
+        "R. G. Lord"
+      ],
+      "canonical_year": 1991,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "macariorojas",
+      "source_path": "main.tex",
+      "line": 592,
+      "doi": "10.1016/j.asr.2018.02.022",
+      "arxiv_id": null,
+      "printed_authors": [
+        "A. Macario-Rojas",
+        "K. L. Smith",
+        "N. H. Crisp",
+        "P. C. E. Roberts"
+      ],
+      "printed_year": 2018,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.asr.2018.02.022",
+      "returned_id": "10.1016/j.asr.2018.02.022",
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.asr.2018.02.022",
+      "retrieved_utc": "2026-12-16T22:22:51Z",
+      "status_checked_utc": "2026-12-16T22:22:51Z",
+      "canonical_authors": [
+        "A. Macario-Rojas",
+        "K.L. Smith",
+        "N.H. Crisp",
+        "P.C.E. Roberts"
+      ],
+      "canonical_year": 2018,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "moe2005",
+      "source_path": "main.tex",
+      "line": 598,
+      "doi": "10.1016/j.pss.2005.03.005",
+      "arxiv_id": null,
+      "printed_authors": [
+        "Kenneth Moe",
+        "Mildred M. Moe"
+      ],
+      "printed_year": 2005,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.pss.2005.03.005",
+      "returned_id": "10.1016/j.pss.2005.03.005",
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.pss.2005.03.005",
+      "retrieved_utc": "2026-12-16T22:22:52Z",
+      "status_checked_utc": "2026-12-16T22:22:52Z",
+      "canonical_authors": [
+        "Kenneth Moe",
+        "Mildred M. Moe"
+      ],
+      "canonical_year": 2005,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "owen1998",
+      "source_path": "main.tex",
+      "line": 605,
+      "doi": "10.1006/jcom.1998.0487",
+      "arxiv_id": null,
+      "printed_authors": [
+        "Art B. Owen"
+      ],
+      "printed_year": 1998,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1006/jcom.1998.0487",
+      "returned_id": "10.1006/jcom.1998.0487",
+      "source_url": "https://api.crossref.org/works/10.1006%2Fjcom.1998.0487",
+      "retrieved_utc": "2026-12-16T22:22:53Z",
+      "status_checked_utc": "2026-12-16T22:22:53Z",
+      "canonical_authors": [
+        "Art B. Owen"
+      ],
+      "canonical_year": 1998,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "pethasethuraman2024",
+      "source_path": "main.tex",
+      "line": 612,
+      "doi": "10.1016/j.ast.2024.109644",
+      "arxiv_id": null,
+      "printed_authors": [
+        "Vignesh Ram Petha Sethuraman",
+        "Yosheph Yang",
+        "Hojun You",
+        "Jae Gang Kim"
+      ],
+      "printed_year": 2024,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.ast.2024.109644",
+      "returned_id": "10.1016/j.ast.2024.109644",
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.ast.2024.109644",
+      "retrieved_utc": "2026-12-16T22:22:54Z",
+      "status_checked_utc": "2026-12-16T22:22:54Z",
+      "canonical_authors": [
+        "Vignesh Ram Petha Sethuraman",
+        "Yosheph Yang",
+        "Hojun You",
+        "Jae Gang Kim"
+      ],
+      "canonical_year": 2024,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "pethasethuraman2026",
+      "source_path": "main.tex",
+      "line": 620,
+      "doi": null,
+      "arxiv_id": "2611.41043",
+      "printed_authors": [
+        "Vignesh Ram Petha Sethuraman",
+        "Wu Kexin",
+        "S. Ajith Kumar"
+      ],
+      "printed_year": 2026,
+      "canonical_provider": "arxiv",
+      "registration_agency": null,
+      "queried_id": "2611.41043",
+      "returned_id": "2611.41043v1",
+      "source_url": "https://export.arxiv.org/api/query?id_list=2611.41043",
+      "retrieved_utc": "2026-12-16T22:22:55Z",
+      "status_checked_utc": "2026-12-16T22:22:55Z",
+      "canonical_authors": [
+        "Vignesh Ram Petha Sethuraman",
+        "Kexin Wu",
+        "Ajith Kumar S"
+      ],
+      "canonical_year": 2026,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "picone2002",
+      "source_path": "main.tex",
+      "line": 627,
+      "doi": "10.1029/2002ja009430",
+      "arxiv_id": null,
+      "printed_authors": [
+        "J. M. Picone",
+        "A. E. Hedin",
+        "D. P. Drob",
+        "A. C. Aikin"
+      ],
+      "printed_year": 2002,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2002ja009430",
+      "returned_id": "10.1029/2002ja009430",
+      "source_url": "https://api.crossref.org/works/10.1029%2F2002ja009430",
+      "retrieved_utc": "2026-12-16T22:22:56Z",
+      "status_checked_utc": "2026-12-16T22:22:56Z",
+      "canonical_authors": [
+        "J. M. Picone",
+        "A. E. Hedin",
+        "D. P. Drob",
+        "A. C. Aikin"
+      ],
+      "canonical_year": 2002,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "pilinski2010",
+      "source_path": "main.tex",
+      "line": 635,
+      "doi": "10.2514/1.49330",
+      "arxiv_id": null,
+      "printed_authors": [
+        "Marcin D. Pilinski",
+        "Brian M. Argrow",
+        "Scott E. Palo"
+      ],
+      "printed_year": 2010,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.2514/1.49330",
+      "returned_id": "10.2514/1.49330",
+      "source_url": "https://api.crossref.org/works/10.2514%2F1.49330",
+      "retrieved_utc": "2026-12-16T22:22:57Z",
+      "status_checked_utc": "2026-12-16T22:22:57Z",
+      "canonical_authors": [
+        "Marcin D. Pilinski",
+        "Brian M. Argrow",
+        "Scott E. Palo"
+      ],
+      "canonical_year": 2010,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "schaaf1961",
+      "source_path": "main.tex",
+      "line": 642,
+      "doi": null,
+      "arxiv_id": null,
+      "printed_authors": [
+        "S. A. Schaaf",
+        "P. L. Chambre"
+      ],
+      "printed_year": 1961,
+      "canonical_provider": "publisher_catalogue",
+      "registration_agency": null,
+      "queried_id": "10.1515/9781400885800",
+      "returned_id": "10.1515/9781400885800",
+      "source_url": "https://api.crossref.org/works/10.1515%2F9781400885800",
+      "retrieved_utc": "2026-12-16T22:25:12Z",
+      "status_checked_utc": "2026-12-16T22:25:12Z",
+      "canonical_authors": [
+        "S. A. Schaaf",
+        "P. L. Chambr\u00e9"
+      ],
+      "canonical_year": 1961,
+      "status": "VERIFIED_NON_DOI_RECORD",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "sentman1961",
+      "source_path": "main.tex",
+      "line": 647,
+      "doi": "10.21236/ad0265409",
+      "arxiv_id": null,
+      "printed_authors": [
+        "L. H. Sentman"
+      ],
+      "printed_year": 1961,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.21236/ad0265409",
+      "returned_id": "10.21236/ad0265409",
+      "source_url": "https://api.crossref.org/works/10.21236%2Fad0265409",
+      "retrieved_utc": "2026-12-16T22:22:58Z",
+      "status_checked_utc": "2026-12-16T22:22:58Z",
+      "canonical_authors": [
+        "LEE H. SENTMAN"
+      ],
+      "canonical_year": 1961,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "shambaugh2024",
+      "source_path": "main.tex",
+      "line": 655,
+      "doi": null,
+      "arxiv_id": "2406.08342v1",
+      "printed_authors": [
+        "W. Scott Shambaugh"
+      ],
+      "printed_year": 2024,
+      "canonical_provider": "arxiv",
+      "registration_agency": null,
+      "queried_id": "2406.08342v1",
+      "returned_id": "2406.08342v1",
+      "source_url": "https://export.arxiv.org/api/query?id_list=2406.08342v1",
+      "retrieved_utc": "2026-12-16T22:22:59Z",
+      "status_checked_utc": "2026-12-16T22:22:59Z",
+      "canonical_authors": [
+        "W. Scott Shambaugh"
+      ],
+      "canonical_year": 2024,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "sinpetru2021method",
+      "source_path": "main.tex",
+      "line": 663,
+      "doi": "10.1016/j.cpc.2022.108326",
+      "arxiv_id": "2104.05543v2",
+      "printed_authors": [
+        "L. A. Sinpetru",
+        "N. H. Crisp",
+        "D. Mostaza-Prieto",
+        "S. Livadiotti",
+        "P. C. E. Roberts"
+      ],
+      "printed_year": 2022,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.cpc.2022.108326",
+      "returned_id": "10.1016/j.cpc.2022.108326",
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.cpc.2022.108326",
+      "retrieved_utc": "2026-12-16T22:23:00Z",
+      "status_checked_utc": "2026-12-16T22:23:00Z",
+      "canonical_authors": [
+        "Luciana A. Sinpetru",
+        "Nicholas H. Crisp",
+        "David Mostaza-Prieto",
+        "Sabrina Livadiotti",
+        "Peter C.E. Roberts"
+      ],
+      "canonical_year": 2022,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "sinpetru2021vandv",
+      "source_path": "main.tex",
+      "line": 672,
+      "doi": "10.1016/j.cpc.2022.108327",
+      "arxiv_id": "2110.06118v2",
+      "printed_authors": [
+        "L. A. Sinpetru",
+        "N. H. Crisp",
+        "P. C. E. Roberts",
+        "V. Sulliotti-Linner",
+        "V. Hanessian",
+        "G. Herdrich",
+        "F. Romano",
+        "D. Garcia-Alminana",
+        "S. Rodriguez-Donaire",
+        "S. Seminari"
+      ],
+      "printed_year": 2022,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/j.cpc.2022.108327",
+      "returned_id": "10.1016/j.cpc.2022.108327",
+      "source_url": "https://api.crossref.org/works/10.1016%2Fj.cpc.2022.108327",
+      "retrieved_utc": "2026-12-16T22:23:01Z",
+      "status_checked_utc": "2026-12-16T22:23:01Z",
+      "canonical_authors": [
+        "Luciana A. Sinpetru",
+        "Nicholas H. Crisp",
+        "Peter C.E. Roberts",
+        "Valeria Sulliotti-Linner",
+        "Virginia Hanessian",
+        "Georg H. Herdrich",
+        "Francesco Romano",
+        "Daniel Garcia-Almi\u00f1ana",
+        "S\u00edlvia Rodr\u00edguez-Donaire",
+        "Simon Seminari"
+      ],
+      "canonical_year": 2022,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "virtanen2020",
+      "source_path": "main.tex",
+      "line": 681,
+      "doi": "10.1038/s41592-019-0686-2",
+      "arxiv_id": null,
+      "printed_authors": [
+        "Pauli Virtanen",
+        "Ralf Gommers",
+        "Travis E. Oliphant",
+        "Matt Haberland",
+        "Tyler Reddy"
+      ],
+      "printed_year": 2020,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1038/s41592-019-0686-2",
+      "returned_id": "10.1038/s41592-019-0686-2",
+      "source_url": "https://api.crossref.org/works/10.1038%2Fs41592-019-0686-2",
+      "retrieved_utc": "2026-12-16T22:23:02Z",
+      "status_checked_utc": "2026-12-16T22:23:02Z",
+      "canonical_authors": [
+        "Pauli Virtanen",
+        "Ralf Gommers",
+        "Travis E. Oliphant",
+        "Matt Haberland",
+        "Tyler Reddy",
+        "David Cournapeau",
+        "Evgeni Burovski",
+        "Pearu Peterson",
+        "Warren Weckesser",
+        "Jonathan Bright",
+        "St\u00e9fan J. van der Walt",
+        "Matthew Brett",
+        "Joshua Wilson",
+        "K. Jarrod Millman",
+        "Nikolay Mayorov",
+        "Andrew R. J. Nelson",
+        "Eric Jones",
+        "Robert Kern",
+        "Eric Larson",
+        "C J Carey",
+        "\u0130lhan Polat",
+        "Yu Feng",
+        "Eric W. Moore",
+        "Jake VanderPlas",
+        "Denis Laxalde",
+        "Josef Perktold",
+        "Robert Cimrman",
+        "Ian Henriksen",
+        "E. A. Quintero",
+        "Charles R. Harris",
+        "Anne M. Archibald",
+        "Ant\u00f4nio H. Ribeiro",
+        "Fabian Pedregosa",
+        "Paul van Mulbregt",
+        "SciPy 1.0 Contributors",
+        "Aditya Vijaykumar",
+        "Alessandro Pietro Bardelli",
+        "Alex Rothberg",
+        "Andreas Hilboll",
+        "Andreas Kloeckner",
+        "Anthony Scopatz",
+        "Antony Lee",
+        "Ariel Rokem",
+        "C. Nathan Woods",
+        "Chad Fulton",
+        "Charles Masson",
+        "Christian H\u00e4ggstr\u00f6m",
+        "Clark Fitzgerald",
+        "David A. Nicholson",
+        "David R. Hagen",
+        "Dmitrii V. Pasechnik",
+        "Emanuele Olivetti",
+        "Eric Martin",
+        "Eric Wieser",
+        "Fabrice Silva",
+        "Felix Lenders",
+        "Florian Wilhelm",
+        "G. Young",
+        "Gavin A. Price",
+        "Gert-Ludwig Ingold",
+        "Gregory E. Allen",
+        "Gregory R. Lee",
+        "Herv\u00e9 Audren",
+        "Irvin Probst",
+        "J\u00f6rg P. Dietrich",
+        "Jacob Silterra",
+        "James T Webber",
+        "Janko Slavi\u010d",
+        "Joel Nothman",
+        "Johannes Buchner",
+        "Johannes Kulick",
+        "Johannes L. Sch\u00f6nberger",
+        "Jos\u00e9 Vin\u00edcius de Miranda Cardoso",
+        "Joscha Reimer",
+        "Joseph Harrington",
+        "Juan Luis Cano Rodr\u00edguez",
+        "Juan Nunez-Iglesias",
+        "Justin Kuczynski",
+        "Kevin Tritz",
+        "Martin Thoma",
+        "Matthew Newville",
+        "Matthias K\u00fcmmerer",
+        "Maximilian Bolingbroke",
+        "Michael Tartre",
+        "Mikhail Pak",
+        "Nathaniel J. Smith",
+        "Nikolai Nowaczyk",
+        "Nikolay Shebanov",
+        "Oleksandr Pavlyk",
+        "Per A. Brodtkorb",
+        "Perry Lee",
+        "Robert T. McGibbon",
+        "Roman Feldbauer",
+        "Sam Lewis",
+        "Sam Tygier",
+        "Scott Sievert",
+        "Sebastiano Vigna",
+        "Stefan Peterson",
+        "Surhud More",
+        "Tadeusz Pudlik",
+        "Takuya Oshima",
+        "Thomas J. Pingel",
+        "Thomas P. Robitaille",
+        "Thomas Spura",
+        "Thouis R. Jones",
+        "Tim Cera",
+        "Tim Leslie",
+        "Tiziano Zito",
+        "Tom Krauss",
+        "Utkarsh Upadhyay",
+        "Yaroslav O. Halchenko",
+        "Yoshiki V\u00e1zquez-Baeza"
+      ],
+      "canonical_year": 2020,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": [
+        {
+          "rule_id": "BIB-05",
+          "severity": "warning",
+          "key": "virtanen2020",
+          "kind": "PUBLICATION_CORRECTED",
+          "detail": "reference 'virtanen2020' (10.1038/s41592-019-0686-2) carries notice status 'corrected'"
+        }
+      ]
+    },
+    {
+      "key": "walker2014",
+      "source_path": "main.tex",
+      "line": 691,
+      "doi": "10.2514/1.a32677",
+      "arxiv_id": null,
+      "printed_authors": [
+        "Andrew Walker",
+        "Piyush Mehta",
+        "Josef Koller"
+      ],
+      "printed_year": 2014,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.2514/1.a32677",
+      "returned_id": "10.2514/1.a32677",
+      "source_url": "https://api.crossref.org/works/10.2514%2F1.a32677",
+      "retrieved_utc": "2026-12-16T22:23:03Z",
+      "status_checked_utc": "2026-12-16T22:23:03Z",
+      "canonical_authors": [
+        "Andrew Walker",
+        "Piyush Mehta",
+        "Josef Koller"
+      ],
+      "canonical_year": 2014,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "findings": [],
+  "warnings": [
+    {
+      "rule_id": "BIB-05",
+      "severity": "warning",
+      "key": "virtanen2020",
+      "kind": "PUBLICATION_CORRECTED",
+      "detail": "reference 'virtanen2020' (10.1038/s41592-019-0686-2) carries notice status 'corrected'"
+    }
+  ]
+}

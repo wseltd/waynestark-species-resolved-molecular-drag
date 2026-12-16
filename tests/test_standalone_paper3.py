@@ -432,6 +432,44 @@ def test_manuscript_1d_equations_and_appendix_moments_match_solver() -> None:
             assert math.isclose(comp_ms, comp_ref, rel_tol=1e-13, abs_tol=1e-16)
 
 
+def test_bibliography_verification_receipt_and_staleness_guard(tmp_path: Path) -> None:
+    """Verify Paper III's hash-bound bibliography receipt covers all 24/24 entries and
+    that ANY post-verification bibliography edit (e.g. 'Yuxin Yang', copied emmert2022,
+    or hijacked title) immediately invalidates the standalone release check.
+    """
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("verify_all_claims_mod", REPO / "verify_all_claims.py")
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    # 1. Live repository passes with 24/24 entries (20 DOI/arXiv + 4 substantiated non-DOI)
+    summary = mod.verify_bibliography_binding(REPO)
+    assert summary["total_entries"] == 24
+    assert summary["verified_entries"] == 24
+    assert summary["verified_doi_arxiv_entries"] == 20
+    assert summary["verified_non_doi_entries"] == 4
+    assert summary["unresolved_entries"] == 0
+
+    # 2. Mutating the bibliography after verification MUST fail even on a standalone copy
+    (tmp_path / "paper").mkdir()
+    (tmp_path / "evidence").mkdir()
+    orig_tex = (REPO / "paper/main.tex").read_text(encoding="utf-8")
+    orig_rec = (REPO / "evidence/BIBLIOGRAPHY_VERIFICATION.json").read_text(encoding="utf-8")
+    (tmp_path / "evidence/BIBLIOGRAPHY_VERIFICATION.json").write_text(orig_rec, encoding="utf-8")
+
+    for label, mutated in (
+        ("wrong_given_name", orig_tex.replace("Yosheph Yang", "Yuxin Yang")),
+        ("copied_emmert2022", orig_tex.replace("D.~E. Siskind, D.~P. Drob, J.~M. Picone, M.~H.\n  Stevens", "D.~P. Drob, J.~M. Picone, D.~E. Siskind, M.~G.\n  Mlynczak")),
+        ("hijacked_title", orig_tex.replace("An improved analytical method for rarefied aerothermodynamics", "Invented Study on Lunar Concrete")),
+    ):
+        assert mutated != orig_tex, f"mutation {label} did not alter text"
+        (tmp_path / "paper/main.tex").write_text(mutated, encoding="utf-8")
+        with pytest.raises(AssertionError, match="STALE_BIBLIOGRAPHY_RECEIPT"):
+            mod.verify_bibliography_binding(tmp_path)
+
+
 def test_verify_all_claims_passes() -> None:
     cp = subprocess.run([sys.executable, str(REPO / "verify_all_claims.py")], cwd=str(REPO), capture_output=True, text=True, check=True)
     assert "OVERALL: PASS" in cp.stdout

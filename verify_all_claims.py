@@ -7,6 +7,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 import sys
 
 REPO = Path(__file__).resolve().parent
@@ -26,6 +27,76 @@ from thermosphere_consequence.aerodynamics.parallel_cavity import (  # noqa: E40
 
 def _sha256(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def verify_bibliography_binding(repo_root: Path) -> dict:
+    """Verify paper/main.tex's printed bibliography against evidence/BIBLIOGRAPHY_VERIFICATION.json.
+
+    Any post-verification edit to paper/main.tex or its \\begin{thebibliography} block
+    immediately invalidates the receipt, and all 24/24 cited and printed entries must
+    match their verified canonical/substantiated records (identity check only; semantic
+    claim support remains separate).
+    """
+    tex_p = repo_root / "paper/main.tex"
+    rec_p = repo_root / "evidence/BIBLIOGRAPHY_VERIFICATION.json"
+    assert tex_p.is_file(), "Missing paper/main.tex"
+    assert rec_p.is_file(), "Missing evidence/BIBLIOGRAPHY_VERIFICATION.json"
+    tex_bytes = tex_p.read_bytes()
+    tex_text = tex_bytes.decode("utf-8")
+    rec = json.loads(rec_p.read_text(encoding="utf-8"))
+    assert rec.get("schema") == "ai-science-bibliography-receipt/1", "Unexpected bibliography receipt schema"
+    assert rec.get("status") == "PASS", f"Bibliography receipt status is {rec.get('status')!r}"
+
+    # 1. Cryptographic staleness check on paper/main.tex and the exact thebibliography block
+    fp = rec.get("input_fingerprints") or {}
+    rec_files = fp.get("files") or {}
+    live_tex_sha = hashlib.sha256(tex_bytes).hexdigest()
+    assert rec_files.get("main.tex") == live_tex_sha, (
+        "STALE_BIBLIOGRAPHY_RECEIPT: paper/main.tex changed after evidence/BIBLIOGRAPHY_VERIFICATION.json was generated"
+    )
+    bib_m = re.search(r"\\begin\{thebibliography\}.*?\\end\{thebibliography\}", tex_text, re.DOTALL)
+    assert bib_m is not None, "UNSUPPORTED_OR_UNPARSEABLE_BIBLIOGRAPHY: missing \\begin{thebibliography}"
+    live_bib_sha = hashlib.sha256(bib_m.group(0).encode("utf-8")).hexdigest()
+    assert fp.get("bibliography_block_sha256") == live_bib_sha, (
+        "STALE_BIBLIOGRAPHY_RECEIPT: \\begin{thebibliography} block changed after receipt generation"
+    )
+
+    # 2. Live parse of \bibitem keys and \cite* keys (100% bibliography coverage, zero undefined cites)
+    bib_block = bib_m.group(0)
+    parsed_keys = re.findall(r"\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}", bib_block)
+    assert parsed_keys, "UNSUPPORTED_OR_UNPARSEABLE_BIBLIOGRAPHY: zero \\bibitem entries parsed"
+    body_no_bib = tex_text[:bib_m.start()] + tex_text[bib_m.end():]
+    cite_re = re.compile(
+        r"\\(?:cite|citep|citet|citealp|citealt|citeauthor|citeyear|citeyearpar)\*?"
+        r"\s*(?:\[[^\]]*\]\s*){0,2}\{([^{}]+)\}",
+        re.IGNORECASE,
+    )
+    cited_keys = {k.strip() for m in cite_re.finditer(body_no_bib) for k in m.group(1).split(",") if k.strip()}
+    missing_cites = sorted(cited_keys - set(parsed_keys))
+    assert not missing_cites, f"UNDEFINED_CITATION_KEY: {missing_cites}"
+
+    # 3. Verify 100% per-entry coverage & zero unresolved/failed entries in receipt
+    entries = rec.get("entries") or []
+    rec_keys = [e.get("key") for e in entries]
+    assert set(rec_keys) == set(parsed_keys) and len(entries) == len(parsed_keys), (
+        f"Bibliography key set mismatch: parsed={len(parsed_keys)} vs receipt={len(entries)}"
+    )
+    summary = rec.get("summary") or {}
+    assert summary.get("total_entries") == len(parsed_keys) == 24
+    assert summary.get("verified_entries") == 24
+    assert summary.get("verified_doi_arxiv_entries") == 20
+    assert summary.get("verified_non_doi_entries") == 4
+    assert summary.get("unresolved_entries") == 0
+    assert summary.get("failed_entries") == 0
+    assert not rec.get("findings"), f"Bibliography receipt contains error findings: {rec.get('findings')}"
+    for ent in entries:
+        assert ent.get("status") in ("VERIFIED", "VERIFIED_NON_DOI_RECORD"), (
+            f"Entry {ent.get('key')!r} has non-verified status {ent.get('status')!r}"
+        )
+        assert ent.get("canonical_provider") and ent.get("source_url") and ent.get("retrieved_utc"), (
+            f"Entry {ent.get('key')!r} missing required provider provenance"
+        )
+    return summary
 
 
 def main() -> int:
@@ -153,12 +224,18 @@ def main() -> int:
         )
         assert expected_main_row in main_tex, f"Main Table 5 mismatch for {cid}: expected {expected_main_row}"
 
+    # 9. Hash-bound bibliography verification receipt (all 24/24 entries: 20 DOI/arXiv + 4 substantiated non-DOI)
+    bib_summary = verify_bibliography_binding(REPO)
+
     print(
         f"[PASS] manifest={checked} files | grazing={cd_graz:.8f} | "
         f"V3-full_0deg={float(v3f_0['delta_full_minus_pair_N']):.6e} N | "
         f"s40=+{float(hs40['v3_pair_excess_over_true_s_inf_pct']):.4f}% | "
         f"Yates C={pct_df:.4f}% dF ({pct_fq:.4f}% Fq) | "
-        f"pilot=36 cases (Main Table 5 9/9 & Table S3 18/18 rows verified)"
+        f"pilot=36 cases (Main Table 5 9/9 & Table S3 18/18 rows verified) | "
+        f"bibliography={bib_summary['verified_entries']}/{bib_summary['total_entries']} "
+        f"({bib_summary['verified_doi_arxiv_entries']} DOI/arXiv + "
+        f"{bib_summary['verified_non_doi_entries']} substantiated non-DOI, 0 unresolved)"
     )
     print("OVERALL: PASS")
     return 0
